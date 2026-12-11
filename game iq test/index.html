@@ -1,2199 +1,970 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iQtest - Đánh Giá Chỉ Số Thông Minh Chuẩn Quốc Tế</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #ffffff;
-            color: #0f172a;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .option-card {
-            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .option-card:hover {
-            border-color: #93c5fd;
-            background-color: #f8fafc;
-            transform: translateY(-1px);
-        }
-        .option-card.selected {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-            background-color: #f8fbff;
-        }
-        .option-card.selected .option-badge {
-            background-color: #2563eb;
-            color: #ffffff;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IQTest Pro — Đánh Giá Chỉ Số Thông Minh Quốc Tế</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .fade-in { animation: fadeIn 0.35s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .pulse-ring { animation: pulseRing 2s infinite; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-blue-100 selection:text-blue-900">
+<body class="min-h-screen flex flex-col">
 
-    <!-- ================= TOP HEADER ================= -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <!-- Brand Logo -->
-            <button type="button" id="logo-btn" class="flex items-center gap-2.5 text-left focus:outline-none group shrink-0 cursor-pointer">
-                <svg class="w-8 h-8 text-blue-600 transition-transform group-hover:scale-105" viewBox="0 0 36 36" fill="none">
-                    <path d="M17.5 6C12.2 6 8 9.8 8 14.8C8 17.5 9.2 19.9 11.2 21.5C11.6 21.8 11.8 22.3 11.8 22.8V26.5C11.8 27.6 12.7 28.5 13.8 28.5H17.5V6Z" fill="#2563EB"/>
-                    <path d="M19.5 6C24.8 6 29 9.8 29 14.8C29 17.5 27.8 19.9 25.8 21.5C25.4 21.8 25.2 22.3 25.2 22.8V26.5C25.2 27.6 24.3 28.5 23.2 28.5H19.5V6Z" fill="#3B82F6" fill-opacity="0.85"/>
-                    <circle cx="14" cy="13" r="1.4" fill="white"/>
-                    <circle cx="13.5" cy="17.5" r="1.4" fill="white"/>
-                    <circle cx="23" cy="13" r="1.4" fill="white"/>
-                    <circle cx="23.5" cy="17.5" r="1.4" fill="white"/>
-                </svg>
-                <span class="text-xl font-extrabold tracking-tight text-slate-900">iQtest</span>
-            </button>
-
-            <!-- Progress & Timer (Hidden on Start Screen) -->
-            <div id="quiz-status-bar" class="hidden flex-1 items-center gap-3 sm:gap-5 max-w-4xl mx-auto">
-                <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div id="progress-fill" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 4%;"></div>
-                </div>
-                <span id="progress-badge" class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-xs font-bold tracking-wide shrink-0">4%</span>
-                <span id="question-counter" class="hidden sm:inline-block text-xs sm:text-sm font-semibold text-slate-600 whitespace-nowrap shrink-0">Câu 1 / 25</span>
-                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-xs sm:text-sm shrink-0">
-                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="9"></circle>
-                        <path stroke-linecap="round" d="M12 7v5l3 2"></path>
-                    </svg>
-                    <span id="timer-display">25:00</span>
-                </div>
-            </div>
-
-            <!-- Right Controls -->
-            <div class="flex items-center gap-2 shrink-0">
-                <span id="ready-status-badge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold" data-i18n="readyStatus">
-                    Sẵn sàng • 25 câu • 25:00
-                </span>
-                <button type="button" id="lang-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition cursor-pointer">
-                    VI / EN
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- ================= MAIN CONTAINER ================= -->
-    <main class="flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
-        <!-- 1. START SCREEN + EXAM CODE LOOKUP -->
-        <section id="welcome-screen" class="max-w-3xl mx-auto text-center py-4 sm:py-8 w-full">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-5">
-                <span>🧠</span> <span data-i18n="badge">Bài đánh giá trí tuệ chuẩn hóa</span>
-            </div>
-            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4" data-i18n="welcomeTitle">
-                Khám phá chỉ số IQ thực sự của bạn
-            </h1>
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-7 max-w-2xl mx-auto" data-i18n="welcomeDesc">
-                Hệ thống thuật toán sinh đề tự động tạo ra 25 câu hỏi hoàn toàn mới trong mỗi lượt thi (gấp giấy đục lỗ, ma trận hình học Raven và quy luật dãy số). Hoàn thành trong 25 phút để nhận báo cáo IQ chuẩn quốc tế.
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-left">
-                <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-lg mb-3">25</div>
-                    <h3 class="font-bold text-slate-900 text-sm mb-1" data-i18n="feat1Title">25 câu ngẫu nhiên 100%</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed" data-i18n="feat1Desc">Thuật toán tự sinh biến thể câu hỏi & xáo trộn đáp án A–F không trùng lặp mỗi lần làm.</p>
-                </div>
-                <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-extrabold text-lg mb-3">25'</div>
-                    <h3 class="font-bold text-slate-900 text-sm mb-1" data-i18n="feat2Title">25 phút tiêu chuẩn</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed" data-i18n="feat2Desc">Thời gian chuẩn hóa giúp đánh giá độ chính xác và khả năng tập trung tư duy.</p>
-                </div>
-                <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-lg mb-3">IQ</div>
-                    <h3 class="font-bold text-slate-900 text-sm mb-1" data-i18n="feat3Title">Phân tích đa chiều</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed" data-i18n="feat3Desc">Xếp hạng phân vị dân số, biểu đồ 3 nhóm năng lực & giải thích quy luật từng câu.</p>
-                </div>
-            </div>
-
-            <button type="button" id="start-quiz-btn" class="inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-base sm:text-lg shadow-lg shadow-blue-600/25 transition transform active:scale-95 cursor-pointer mb-8">
-                <span data-i18n="startBtn">Bắt đầu làm bài ngay</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                </svg>
-            </button>
-
-            <!-- Lookup Box for Returning Users -->
-            <div class="max-w-lg mx-auto rounded-2xl border border-slate-200 bg-slate-50/80 p-5 text-left shadow-2xs">
-                <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">
-                    <span>🔍</span>
-                    <span data-i18n="lookupTitle">Tra cứu kết quả đã thi bằng Mã số</span>
-                </div>
-                <p class="text-xs text-slate-500 mb-3" data-i18n="lookupDesc">
-                    Nhập mã số bài thi đã được cấp (ví dụ: IQ849210) để xem lại bảng điểm IQ hoặc tiếp tục mở khóa báo cáo.
-                </p>
-                <form id="lookup-form" class="flex flex-col sm:flex-row gap-2.5">
-                    <input type="text" id="lookup-code-input" placeholder="Nhập mã số (VD: IQ849210)" maxlength="12"
-                           class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold uppercase tracking-wider text-slate-900 placeholder:font-normal placeholder:normal-case focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
-                    <button type="submit" id="lookup-submit-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer shrink-0">
-                        <span data-i18n="lookupBtn">Tra cứu kết quả</span>
-                    </button>
-                </form>
-                <p id="lookup-feedback" class="hidden mt-2.5 text-xs font-semibold"></p>
-            </div>
-        </section>
-
-        <!-- 2. ACTIVE QUIZ SCREEN -->
-        <section id="quiz-screen" class="hidden flex-col gap-6">
-            <div class="w-full rounded-2xl border border-slate-200/90 bg-white px-6 py-7 sm:px-10 sm:py-9 text-center shadow-2xs">
-                <h2 id="question-prompt" class="text-xl sm:text-2xl md:text-[26px] font-extrabold text-slate-900 tracking-tight leading-snug max-w-3xl mx-auto"></h2>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                <div class="lg:col-span-6 rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 flex items-center justify-center">
-                    <div id="visual-canvas" class="w-full h-full min-h-[290px] sm:min-h-[380px] rounded-xl bg-[#f1f6fd] flex items-center justify-center p-4 sm:p-6 overflow-hidden"></div>
-                </div>
-                <div id="options-grid" class="lg:col-span-6 grid grid-cols-2 gap-3.5 sm:gap-4"></div>
-            </div>
-        </section>
-
-        <!-- 3. STEP 1 PAYWALL: ANALYZING SCREEN -->
-        <section id="analyzing-screen" class="hidden flex-col items-center justify-center max-w-2xl mx-auto w-full py-8 px-2 text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold mb-4">
-                <span>Mã hồ sơ bài thi:</span>
-                <span id="ana-exam-code" class="text-blue-600 font-black">IQ000000</span>
-            </div>
-
-            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-2" data-i18n="anaTitle">
-                Đang phân tích kết quả trí tuệ của bạn...
-            </h2>
-            <p class="text-sm sm:text-base text-slate-500 mb-7" data-i18n="anaSub">
-                Hệ thống đang tổng hợp độ chính xác, tư duy không gian và năng lực nhận diện quy luật của bạn.
-            </p>
-
-            <div class="w-full bg-blue-50 border border-blue-100 rounded-2xl p-2 mb-6 relative overflow-hidden">
-                <div id="ana-progress-fill" class="h-10 bg-blue-200/80 rounded-xl transition-all duration-150" style="width: 0%;"></div>
-                <div class="absolute inset-0 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold text-blue-700">
-                    <svg class="w-4 h-4 animate-spin text-blue-600" fill="none" viewBox="0 0 24 24">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                    </svg>
-                    <span id="ana-status-label">Đang chấm 25 câu trả lời...</span>
-                    <span id="ana-percent-text">0%</span>
-                </div>
-            </div>
-
-            <div class="w-full rounded-2xl border border-slate-200 bg-white divide-y divide-slate-100 text-left shadow-xs mb-8">
-                <div class="p-4 flex items-center gap-3.5">
-                    <div id="ana-icon-1" class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center font-bold text-sm transition-colors">1</div>
-                    <div>
-                        <div class="font-bold text-slate-900 text-sm" data-i18n="anaStep1">Đang chấm 25 câu trả lời...</div>
-                        <div id="ana-sub-1" class="text-xs text-slate-400">Đang xử lý...</div>
-                    </div>
-                </div>
-                <div class="p-4 flex items-center gap-3.5">
-                    <div id="ana-icon-2" class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center font-bold text-sm transition-colors">2</div>
-                    <div>
-                        <div class="font-bold text-slate-900 text-sm" data-i18n="anaStep2">Phân tích mô hình tư duy...</div>
-                        <div id="ana-sub-2" class="text-xs text-slate-400">Đang chờ...</div>
-                    </div>
-                </div>
-                <div class="p-4 flex items-center gap-3.5">
-                    <div id="ana-icon-3" class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center font-bold text-sm transition-colors">3</div>
-                    <div>
-                        <div class="font-bold text-slate-900 text-sm" data-i18n="anaStep3">Lưu trữ hồ sơ & Tính toán IQ chuẩn...</div>
-                        <div id="ana-sub-3" class="text-xs text-slate-400">Đang chờ...</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 p-5 text-left">
-                <p class="text-xs sm:text-sm text-slate-700 italic mb-3 leading-relaxed">
-                    “Bài kiểm tra có độ phân hóa rất sát với các bài đánh giá tư duy chuẩn quốc tế. Phần giải thích từng câu gấp giấy và ma trận giúp mình hiểu rõ cách tư duy hình học hơn hẳn.”
-                </p>
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center">ML</div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-900">Minh Lâm • ⭐⭐⭐⭐⭐</div>
-                            <div class="text-[11px] text-slate-500">Hà Nội, Việt Nam</div>
-                        </div>
-                    </div>
-                    <div class="text-right">
-                        <div class="text-xs font-extrabold text-emerald-700">★ Trust 4.8/5</div>
-                        <div class="text-[11px] text-slate-400">38.452+ lượt đánh giá</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. STEP 2 PAYWALL: TEASER & GENIUS COMPARISON SCREEN -->
-        <section id="teaser-screen" class="hidden flex-col items-center justify-center max-w-4xl mx-auto w-full py-6 px-2 text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-extrabold mb-4">
-                <span>Mã số bài thi của bạn:</span>
-                <span id="teaser-exam-code" class="font-black">IQ000000</span>
-            </div>
-
-            <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight max-w-3xl mb-3" data-i18n="teaserTitle">
-                Chỉ số IQ của bạn có thể sánh ngang <span class="text-blue-600">những bộ óc vĩ đại nhất lịch sử</span>
-            </h2>
-            <p class="text-sm sm:text-base text-slate-500 max-w-xl mb-10" data-i18n="teaserSub">
-                Đối chiếu điểm số thực tế của bạn với các thiên tài huyền thoại và xem vị trí chính xác của bạn trên thang đo trí tuệ toàn cầu.
-            </p>
-
-            <!-- 5 Genius Avatars Row -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-5 items-center justify-center w-full max-w-3xl mb-10">
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-20 rounded-full bg-amber-900/90 border-2 border-amber-200 shadow-sm flex items-center justify-center text-amber-100 mb-2.5 overflow-hidden">
-                        <svg class="w-12 h-12 text-amber-200/90" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
-                    </div>
-                    <div class="font-extrabold text-slate-900 text-sm">Isaac Newton</div>
-                    <div class="text-xs text-slate-500">Toán học</div>
-                    <div class="text-xs font-extrabold text-blue-600 mt-0.5">IQ 190</div>
-                </div>
-
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-20 rounded-full bg-slate-700 border-2 border-slate-200 shadow-sm flex items-center justify-center text-slate-100 mb-2.5 overflow-hidden">
-                        <svg class="w-12 h-12 text-slate-200/90" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
-                    </div>
-                    <div class="font-extrabold text-slate-900 text-sm">Marie Curie</div>
-                    <div class="text-xs text-slate-500">Hóa học</div>
-                    <div class="text-xs font-extrabold text-blue-600 mt-0.5">IQ 180</div>
-                </div>
-
-                <div class="col-span-2 sm:col-span-1 flex flex-col items-center order-first sm:order-none my-2 sm:my-0">
-                    <div class="relative mb-2.5">
-                        <div class="w-28 h-28 rounded-full border-[3.5px] border-blue-600 bg-blue-50/60 shadow-lg shadow-blue-600/15 flex items-center justify-center">
-                            <span class="text-4xl font-black text-blue-600">?</span>
-                        </div>
-                        <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md absolute bottom-0 right-0 border-2 border-white">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <rect x="5" y="11" width="14" height="10" rx="2"></rect>
-                                <path d="M8 11V7a4 4 0 018 0v4"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="font-black text-blue-600 text-base">Bạn</div>
-                    <div class="text-xs text-slate-500">Kết quả thực tế</div>
-                    <div class="text-sm font-black text-blue-600 mt-0.5">IQ ???</div>
-                </div>
-
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-20 rounded-full bg-stone-700 border-2 border-stone-200 shadow-sm flex items-center justify-center text-stone-100 mb-2.5 overflow-hidden">
-                        <svg class="w-12 h-12 text-stone-200/90" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
-                    </div>
-                    <div class="font-extrabold text-slate-900 text-sm">Albert Einstein</div>
-                    <div class="text-xs text-slate-500">Vật lý học</div>
-                    <div class="text-xs font-extrabold text-blue-600 mt-0.5">IQ 160</div>
-                </div>
-
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-20 rounded-full bg-zinc-800 border-2 border-zinc-200 shadow-sm flex items-center justify-center text-zinc-100 mb-2.5 overflow-hidden">
-                        <svg class="w-12 h-12 text-zinc-200/90" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
-                    </div>
-                    <div class="font-extrabold text-slate-900 text-sm">Nikola Tesla</div>
-                    <div class="text-xs text-slate-500">Kỹ thuật điện</div>
-                    <div class="text-xs font-extrabold text-blue-600 mt-0.5">IQ 170</div>
-                </div>
-            </div>
-
-            <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-bold mb-4">
-                <span>🕒</span> <span data-i18n="teaserPromo">Ưu đãi ra mắt • Giảm 80% hôm nay</span>
-            </div>
-
-            <button type="button" id="unlock-cta-btn" class="inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-blue-600/25 transition transform active:scale-95 cursor-pointer">
-                <span data-i18n="teaserBtn">Mở khóa kết quả của tôi →</span>
-            </button>
-            <p class="text-xs text-slate-400 mt-3" data-i18n="teaserNote">Tự động mở khóa ngay sau khi chuyển khoản • Hỗ trợ duy trì hệ thống</p>
-        </section>
-
-        <!-- 5. STEP 3 PAYWALL: AUTO QR & SEPAY REALTIME VERIFICATION SCREEN -->
-        <section id="checkout-screen" class="hidden flex-col max-w-5xl mx-auto w-full py-4 px-2">
-            <div class="text-center mb-7">
-                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight" data-i18n="payTitle">
-                    Mở khóa báo cáo IQ & Hỗ trợ duy trì hệ thống
-                </h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1.5" data-i18n="paySub">
-                    Quét mã QR bên dưới (tự động điền sẵn số tiền 19.000đ và nội dung chuyển khoản) để hệ thống tự mở khóa tức thì
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Left Column: Auto QR Payment Box -->
-                <div class="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm">
-                    <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-lg bg-[#a50064] text-white font-black text-xs flex items-center justify-center">QR</span>
-                            <div>
-                                <span class="font-extrabold text-slate-900 text-sm sm:text-base block">Chuyển khoản MoMo / VietQR 24/7</span>
-                                <span class="text-[11px] text-slate-400">Hỗ trợ mọi ứng dụng Ngân hàng & Ví MoMo</span>
-                            </div>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">Tự động SePay</span>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-center gap-6">
-                        <!-- Auto Generated QR Image -->
-                        <div class="shrink-0 p-3.5 rounded-2xl border-2 border-blue-200 bg-blue-50/20 text-center">
-                            <img id="payment-qr-img" src="" alt="QR Chuyển Khoản" class="w-48 h-48 sm:w-52 sm:h-52 object-contain rounded-xl bg-white mx-auto shadow-2xs" />
-                            <div class="mt-2 text-[11px] font-bold text-blue-700">Quét mã để điền sẵn số tiền & nội dung</div>
-                        </div>
-
-                        <!-- Transfer Info & One-Tap Copy Buttons -->
-                        <div class="flex-1 w-full flex flex-col gap-2.5 text-left">
-                            <!-- Exam Code -->
-                            <div class="p-2.5 px-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-                                <div>
-                                    <div class="text-[11px] text-slate-500 font-medium">Mã số bài thi (Lưu để tra cứu lại)</div>
-                                    <div id="pay-exam-code" class="text-sm font-black text-slate-900 tracking-wide">IQ849210</div>
-                                </div>
-                                <button type="button" id="copy-exam-btn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition cursor-pointer shrink-0">
-                                    Sao chép
-                                </button>
-                            </div>
-
-                            <!-- Account Number -->
-                            <div class="p-2.5 px-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-                                <div class="min-w-0">
-                                    <div class="text-[11px] text-slate-500 font-medium">Số tài khoản nhận tiền (<span id="pay-acc-name">NGUYEN VAN PHUC</span>)</div>
-                                    <div id="pay-acc-num" class="text-sm font-extrabold text-slate-900 truncate">PSP2634517400000072</div>
-                                </div>
-                                <button type="button" id="copy-acc-btn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-blue-600 transition cursor-pointer shrink-0">
-                                    Sao chép
-                                </button>
-                            </div>
-
-                            <!-- Amount -->
-                            <div class="p-2.5 px-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-                                <div>
-                                    <div class="text-[11px] text-slate-500 font-medium">Số tiền chuyển khoản</div>
-                                    <div id="pay-amount-text" class="text-sm font-black text-emerald-700">19.000đ</div>
-                                </div>
-                                <button type="button" id="copy-amount-btn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition cursor-pointer shrink-0">
-                                    Sao chép
-                                </button>
-                            </div>
-
-                            <!-- Mandatory Transfer Memo -->
-                            <div class="p-2.5 px-3.5 rounded-xl bg-blue-50/80 border border-blue-200 flex items-center justify-between gap-2">
-                                <div>
-                                    <div class="text-[11px] text-blue-600 font-bold">Nội dung chuyển khoản (Bắt buộc)</div>
-                                    <div id="pay-transfer-code" class="text-base font-black text-blue-700 tracking-wider">IQ849210</div>
-                                </div>
-                                <button type="button" id="copy-code-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white transition cursor-pointer shrink-0">
-                                    Sao chép
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Realtime Polling Status & Manual Trigger Button -->
-                    <div class="mt-6 pt-5 border-t border-slate-100">
-                        <div class="mb-3.5 px-4 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 flex items-center justify-center gap-2.5 text-xs font-semibold text-amber-900">
-                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping shrink-0"></span>
-                            <span id="payment-status-msg">Đang chờ xác nhận giao dịch tự động từ SePay...</span>
-                        </div>
-
-                        <button type="button" id="confirm-paid-btn" class="w-full py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 transition transform active:scale-98 cursor-pointer">
-                            <span id="confirm-paid-text">Tôi đã chuyển khoản • Kiểm tra & Mở khóa</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Right Column: Order Summary & Trust Card -->
-                <div class="lg:col-span-5 flex flex-col gap-4">
-                    <div class="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-                        <div class="p-5 bg-blue-50/70 border-b border-blue-100 flex items-center justify-between">
-                            <div>
-                                <div class="font-extrabold text-slate-900 text-base">Báo cáo IQ đầy đủ</div>
-                                <div class="text-xs text-slate-500">Lưu trữ vĩnh viễn theo mã số bài thi</div>
-                            </div>
-                            <div class="text-right">
-                                <div id="pay-price-display" class="text-2xl font-black text-blue-600">19.000đ</div>
-                                <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-extrabold">MỞ KHÓA TRỌN ĐỜI</span>
-                            </div>
-                        </div>
-
-                        <div class="p-5">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Quyền lợi bao gồm</div>
-                            <ul class="flex flex-col gap-3 text-xs sm:text-sm font-medium text-slate-700">
-                                <li class="flex items-center gap-2.5">
-                                    <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                                    <span>Chỉ số IQ chính xác & xếp hạng phân vị Top %</span>
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                                    <span>Biểu đồ phân tích 3 nhóm năng lực tư duy</span>
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                                    <span>Đáp án đúng & giải thích logic toàn bộ 25 câu</span>
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                                    <span>Tra cứu lại kết quả mọi lúc bằng Mã số bài thi</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                        <p class="text-xs text-slate-600 italic leading-relaxed mb-3">
-                            “Quét mã QR xong khoảng 3 giây là trang web tự động mở khóa kết quả luôn, phần giải thích từng câu gấp giấy và ma trận rất dễ hiểu.”
-                        </p>
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">TH</div>
-                                <div>
-                                    <div class="text-xs font-bold text-slate-900">Thu Hà</div>
-                                    <div class="text-[11px] text-slate-400">TP. Hồ Chí Minh</div>
-                                </div>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-extrabold">IQ 128</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. UNLOCKED RESULT & EXPLANATIONS SCREEN -->
-        <section id="result-screen" class="hidden flex-col gap-8 max-w-4xl mx-auto w-full">
-            <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 text-center shadow-sm relative overflow-hidden">
-                <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-blue-500 via-indigo-600 to-emerald-500"></div>
-
-                <!-- Saved Exam Code Badge -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 mb-3">
-                    <span>Mã số bài thi:</span>
-                    <span id="result-exam-code" class="text-blue-600 font-black tracking-wider">IQ000000</span>
-                    <button type="button" id="copy-result-code-btn" class="ml-1 text-[11px] text-blue-600 underline hover:text-blue-800 cursor-pointer">Sao chép</button>
-                </div>
-
-                <p class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-1" data-i18n="resultSubtitle">Kết quả phân tích trí tuệ</p>
-                <div class="flex items-baseline justify-center gap-2 my-2">
-                    <span id="final-iq-score" class="text-6xl sm:text-7xl font-black text-slate-900 tracking-tight">118</span>
-                </div>
-                <div id="iq-classification" class="inline-block px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 font-bold text-sm mb-3">
-                    Trên mức trung bình (Top 15%)
-                </div>
-                <p id="iq-description" class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto mb-6 leading-relaxed"></p>
-
-                <!-- 3 Key Accuracy Metrics -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto mb-3">
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                        <div class="text-xs text-slate-500 font-medium mb-1" data-i18n="statCorrect">Số câu đúng</div>
-                        <div id="stat-correct" class="text-lg sm:text-xl font-extrabold text-emerald-600">0 / 25</div>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                        <div class="text-xs text-slate-500 font-medium mb-1" data-i18n="statAccuracy">Tỷ lệ chính xác</div>
-                        <div id="stat-accuracy" class="text-lg sm:text-xl font-extrabold text-slate-900">0%</div>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                        <div class="text-xs text-slate-500 font-medium mb-1" data-i18n="statPercentile">Xếp hạng phân vị</div>
-                        <div id="stat-percentile" class="text-lg sm:text-xl font-extrabold text-blue-600">Top 50%</div>
-                    </div>
-                </div>
-
-                <p id="stat-time-note" class="text-xs text-slate-400 font-medium mb-6">Thời gian hoàn thành: 00:00</p>
-
-                <!-- 3 Cognitive Category Breakdown Bars -->
-                <div id="category-breakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mb-7 text-left"></div>
-
-                <div class="flex flex-wrap items-center justify-center gap-3">
-                    <button type="button" id="retake-btn" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition shadow-md shadow-blue-600/20 cursor-pointer">
-                        <span>🔄</span> <span data-i18n="retakeBtn">Làm đề mới (Ngẫu nhiên)</span>
-                    </button>
-                    <button type="button" id="share-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition cursor-pointer">
-                        <span>📋</span> <span id="share-btn-text" data-i18n="shareBtn">Sao chép kết quả</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Detailed Answer Review -->
-            <div>
-                <h3 class="text-lg font-extrabold text-slate-900 mb-4" data-i18n="reviewTitle">Xem lại đáp án & Lời giải chi tiết từng câu</h3>
-                <div id="review-list" class="flex flex-col gap-4"></div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ================= BOTTOM NAVIGATION BAR ================= -->
-    <footer id="quiz-footer" class="hidden sticky bottom-0 z-20 bg-white/95 backdrop-blur-sm border-t border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-            <button type="button" id="prev-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-100 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                </svg>
-                <span data-i18n="prevBtn">Quay lại</span>
-            </button>
-
-            <div id="question-dots" class="hidden md:flex items-center flex-wrap justify-center gap-1.5 max-w-xl"></div>
-
-            <button type="button" id="next-btn" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition transform active:scale-95 shrink-0 cursor-pointer">
-                <span id="next-btn-text">Tiếp theo</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                </svg>
-            </button>
-        </div>
-    </footer>
-
-    <!-- ================= CUSTOM CONFIRMATION MODAL ================= -->
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-2" id="modal-title">Xác nhận nộp bài?</h3>
-            <p class="text-sm text-slate-600 mb-6" id="modal-desc">Bạn vẫn còn câu hỏi chưa trả lời. Bạn có chắc chắn muốn kết thúc và chấm điểm ngay bây giờ không?</p>
-            <div class="flex items-center justify-end gap-3">
-                <button type="button" id="modal-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">Tiếp tục làm</button>
-                <button type="button" id="modal-confirm" class="px-5 py-2 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white transition cursor-pointer">Nộp bài ngay</button>
-            </div>
-        </div>
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-lg shadow-sm">IQ</div>
+        <span class="font-extrabold text-xl tracking-tight text-slate-900">iQtest<span class="text-blue-600">.vn</span></span>
+      </div>
+      <div class="flex items-center gap-3 text-xs font-medium text-slate-500">
+        <span class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Hệ thống trực tuyến
+        </span>
+      </div>
     </div>
+  </header>
 
-    <!-- ================= APPLICATION LOGIC, SUPABASE & SEPAY INTEGRATION ================= -->
-    <script>
-    (function () {
-        'use strict';
+  <!-- Main Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
 
-        // =====================================================================
-        // 1. CẤU HÌNH DATABASE (SUPABASE) & THANH TOÁN (SEPAY / VIETQR / MOMO)
-        // =====================================================================
-        const SUPABASE_CONFIG = {
-            url: "",      // Dán Project URL của Supabase (VD: "https://abcxyz.supabase.co"). Để trống '' sẽ tự dùng localStorage.
-            anonKey: ""   // Dán anon public key của Supabase. Để trống '' sẽ tự dùng localStorage.
+    <!-- VIEW 1: LANDING & LOOKUP -->
+    <section id="view-home" class="fade-in space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center space-y-6">
+        <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-xs font-bold px-3.5 py-1.5 rounded-full">
+          CHUẨN ĐÁNH GIÁ TƯ DUY LOGIC & KHÔNG GIAN
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          Khám phá chỉ số <span class="text-blue-600">IQ thực sự</span> của bạn trong 15 phút
+        </h1>
+        <p class="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg">
+          Bộ đề 25 câu hỏi ngẫu nhiên không trùng lặp gồm 3 nhóm tư duy cốt lõi: Gấp giấy đục lỗ không gian, Ma trận hình học Raven và Quy luật dãy số.
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+            <div class="text-xl font-black text-slate-900">25</div>
+            <div class="text-xs text-slate-500 font-medium">Câu hỏi chuẩn</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+            <div class="text-xl font-black text-blue-600">15:00</div>
+            <div class="text-xs text-slate-500 font-medium">Thời gian làm bài</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+            <div class="text-xl font-black text-emerald-600">60–145</div>
+            <div class="text-xs text-slate-500 font-medium">Thang điểm IQ</div>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button onclick="startTest()" class="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg rounded-2xl shadow-lg shadow-blue-600/20 transition transform active:scale-95">
+            Bắt đầu làm bài ngay →
+          </button>
+        </div>
+      </div>
+
+      <!-- Lookup Saved Result Box -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Tra cứu kết quả đã thi bằng Mã số</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Nhập mã bài thi gồm 8 ký tự (ví dụ: <span class="font-mono font-semibold text-slate-700">IQ849210</span>) để xem lại báo cáo và lời giải.</p>
+          </div>
+          <div class="flex gap-2 w-full sm:w-auto">
+            <input id="lookup-code-input" type="text" maxlength="10" placeholder="Nhập mã IQxxxxxx..."
+              class="flex-1 sm:w-48 px-4 py-2.5 rounded-xl border border-slate-300 font-mono uppercase text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button id="lookup-btn" onclick="lookupResult()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl transition whitespace-nowrap">
+              Tra cứu
+            </button>
+          </div>
+        </div>
+        <p id="lookup-error" class="text-red-600 text-xs font-medium mt-2 hidden"></p>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ INTERFACE -->
+    <section id="view-quiz" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span id="quiz-progress-badge" class="bg-blue-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg">Câu 1 / 25</span>
+          <span id="quiz-category-label" class="text-xs sm:text-sm font-semibold text-slate-600">Tư duy không gian</span>
+        </div>
+        <div class="flex items-center gap-2 font-mono font-bold text-sm text-slate-800 bg-slate-100 px-3 py-1.5 rounded-lg">
+          <span>⏱</span>
+          <span id="quiz-timer">15:00</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+        <div id="quiz-progress-bar" class="bg-blue-600 h-full transition-all duration-300" style="width: 4%"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <h2 id="question-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+        <div id="question-visual" class="flex justify-center items-center py-2"></div>
+        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40">
+            ← Câu trước
+          </button>
+          <button id="btn-next" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: STEP 1 - ANALYZING SCREEN -->
+    <section id="view-analyzing" class="hidden fade-in">
+      <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm text-center max-w-2xl mx-auto space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+          Báo cáo <span class="text-blue-600">IQ của bạn</span> đang được tổng hợp
+        </h2>
+        <p class="text-sm text-slate-500">Hệ thống đang đối chiếu độ chính xác, độ khó từng dạng bài và thời gian phản xạ.</p>
+
+        <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4">
+          <div class="flex justify-between text-xs font-bold text-blue-700 mb-2">
+            <span id="analyze-status-text">Đang chấm điểm 25 câu trả lời...</span>
+            <span id="analyze-percent">0%</span>
+          </div>
+          <div class="w-full bg-blue-200/60 h-2.5 rounded-full overflow-hidden">
+            <div id="analyze-bar" class="bg-blue-600 h-full transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-left max-w-md mx-auto text-sm">
+          <div id="step-check-1" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold">1</span>
+            <span class="font-semibold text-slate-700">Kiểm tra đáp án & lưu mã hồ sơ</span>
+          </div>
+          <div id="step-check-2" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold">2</span>
+            <span class="font-semibold text-slate-700">Phân tích 3 nhóm tư duy chuyên sâu</span>
+          </div>
+          <div id="step-check-3" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold">3</span>
+            <span class="font-semibold text-slate-700">Chuẩn hóa chỉ số IQ theo thang quốc tế</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: STEP 2 - GENIUS COMPARISON LOCK -->
+    <section id="view-compare" class="hidden fade-in">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center space-y-8">
+        <div class="space-y-2">
+          <div class="inline-block bg-slate-100 text-slate-700 font-mono text-xs font-bold px-3 py-1 rounded-full">
+            MÃ BÀI THI CỦA BẠN: <span id="compare-exam-code" class="text-blue-600">IQ000000</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+            Chỉ số IQ của bạn có thể nằm trong nhóm <span class="text-blue-600">những bộ óc xuất sắc nhất</span>
+          </h2>
+          <p class="text-sm text-slate-500 max-w-xl mx-auto">
+            Xem vị trí của bạn trên thang đo trí tuệ toàn cầu cùng lời giải chi tiết từng câu hỏi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-5 gap-2 sm:gap-4 items-end max-w-2xl mx-auto pt-4">
+          <div class="flex flex-col items-center space-y-1.5">
+            <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-slate-200 flex items-center justify-center font-black text-slate-700 text-sm sm:text-base">IN</div>
+            <div class="text-xs font-bold text-slate-800">Newton</div>
+            <div class="text-[11px] font-extrabold text-blue-600">IQ 190</div>
+          </div>
+          <div class="flex flex-col items-center space-y-1.5">
+            <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-slate-200 flex items-center justify-center font-black text-slate-700 text-sm sm:text-base">MC</div>
+            <div class="text-xs font-bold text-slate-800">M. Curie</div>
+            <div class="text-[11px] font-extrabold text-blue-600">IQ 180</div>
+          </div>
+          <div class="flex flex-col items-center space-y-2 -mt-4">
+            <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-blue-50 border-4 border-blue-600 flex items-center justify-center font-black text-blue-600 text-2xl sm:text-3xl pulse-ring relative">
+              ?
+              <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center">🔒</span>
+            </div>
+            <div class="text-xs sm:text-sm font-black text-slate-900">Bạn</div>
+            <div class="text-xs font-black text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full">IQ ???</div>
+          </div>
+          <div class="flex flex-col items-center space-y-1.5">
+            <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-slate-200 flex items-center justify-center font-black text-slate-700 text-sm sm:text-base">AE</div>
+            <div class="text-xs font-bold text-slate-800">Einstein</div>
+            <div class="text-[11px] font-extrabold text-blue-600">IQ 160</div>
+          </div>
+          <div class="flex flex-col items-center space-y-1.5">
+            <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-slate-200 flex items-center justify-center font-black text-slate-700 text-sm sm:text-base">NT</div>
+            <div class="text-xs font-bold text-slate-800">Tesla</div>
+            <div class="text-[11px] font-extrabold text-blue-600">IQ 170</div>
+          </div>
+        </div>
+
+        <div class="pt-4 space-y-3">
+          <button onclick="goToPayment()" class="w-full sm:w-auto px-10 py-4 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg rounded-2xl shadow-lg shadow-blue-600/25 transition">
+            Mở khóa kết quả của tôi →
+          </button>
+          <p class="text-xs text-slate-400">Hỗ trợ kinh phí duy trì hệ thống chỉ 19.000đ • Mở khóa tự động ngay sau khi chuyển khoản</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: STEP 3 - PAYMENT QR & REALTIME SEPAY CHECK -->
+    <section id="view-payment" class="hidden fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: QR Code & Account Details -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-pink-600 bg-pink-50 px-2.5 py-1 rounded-md">Thanh toán QR tự động</span>
+              <h2 class="text-xl font-black text-slate-900 mt-1.5">Quét mã để mở khóa báo cáo IQ</h2>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-400">Phí duy trì</div>
+              <div class="text-2xl font-black text-blue-600">19.000đ</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-6 bg-slate-50 p-5 rounded-2xl border border-slate-200/80">
+            <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm shrink-0">
+              <img id="payment-qr-img" src="" alt="Mã QR Thanh Toán" class="w-44 h-44 object-contain" />
+            </div>
+            <div class="space-y-3 w-full text-sm">
+              <div>
+                <div class="text-xs text-slate-500">Ví điện tử / Tài khoản nhận</div>
+                <div class="font-bold text-slate-900 flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 mt-1">
+                  <span id="pay-account-display" class="font-mono text-pink-600 font-extrabold">PSP2634517400000072</span>
+                  <button onclick="copyText('PSP2634517400000072', this)" class="text-xs bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg font-semibold text-slate-700">Copy</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs text-slate-500">Số tiền chính xác</div>
+                <div class="font-bold text-slate-900 flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 mt-1">
+                  <span class="font-mono font-extrabold text-slate-900">19.000 VND</span>
+                  <button onclick="copyText('19000', this)" class="text-xs bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg font-semibold text-slate-700">Copy</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs text-slate-500">Nội dung chuyển khoản <span class="text-red-500 font-semibold">(Bắt buộc đúng mã này)</span></div>
+                <div class="font-bold text-slate-900 flex items-center justify-between bg-amber-50 px-3 py-2 rounded-xl border border-amber-300 mt-1">
+                  <span id="pay-memo-display" class="font-mono text-base font-black text-blue-700">IQ000000</span>
+                  <button onclick="copyCurrentMemo(this)" class="text-xs bg-blue-600 hover:bg-blue-700 px-2.5 py-1 rounded-lg font-semibold text-white">Copy mã</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Realtime Polling Indicator -->
+          <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin shrink-0"></div>
+              <div class="text-xs sm:text-sm text-blue-900 font-medium">
+                Đang tự động kiểm tra giao dịch từ hệ thống... Trang sẽ tự mở khóa ngay khi nhận được tiền.
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button id="btn-manual-check" onclick="manualVerifyPayment()" class="flex-1 py-3.5 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-sm transition">
+              Tôi đã chuyển khoản • Kiểm tra ngay
+            </button>
+            <button onclick="goHome()" class="py-3.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">
+              Lưu mã để xem sau
+            </button>
+          </div>
+          <p id="payment-feedback" class="text-xs font-medium text-amber-700 hidden"></p>
+        </div>
+
+        <!-- Right: Order Summary -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="bg-slate-900 text-white rounded-2xl p-5 space-y-2">
+            <div class="text-xs text-slate-400">Mã hồ sơ bài thi (hãy lưu lại để tra cứu)</div>
+            <div class="flex items-center justify-between">
+              <span id="summary-exam-code" class="font-mono text-2xl font-black tracking-wider text-amber-400">IQ000000</span>
+              <button onclick="copyCurrentMemo(this)" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg font-semibold">Lưu mã</button>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <h3 class="font-extrabold text-slate-900">Báo cáo mở khóa bao gồm:</h3>
+            <ul class="space-y-2.5 text-slate-600">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Chỉ số <strong>IQ chính xác</strong> cùng xếp hạng phần trăm dân số.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Biểu đồ phân tích 3 nhóm năng lực: Không gian, Ma trận & Số học.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span><strong>Đáp án & lời giải thích chi tiết</strong> cho toàn bộ 25 câu hỏi.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Tra cứu vĩnh viễn trên mọi thiết bị bằng mã <strong id="summary-inline-code">IQ000000</strong>.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: UNLOCKED FULL REPORT & EXPLANATIONS -->
+    <section id="view-result" class="hidden fade-in space-y-8">
+      <!-- Top Score Banner -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center space-y-4">
+        <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 text-xs font-bold px-3.5 py-1.5 rounded-full border border-emerald-200">
+          ✓ ĐÃ MỞ KHÓA BÁO CÁO • MÃ HỒ SƠ: <span id="res-exam-code" class="font-mono">IQ000000</span>
+        </div>
+        <div class="text-sm font-bold text-slate-500 uppercase tracking-wider">Chỉ số IQ của bạn là</div>
+        <div id="res-iq-score" class="text-6xl sm:text-7xl font-black text-blue-600 tracking-tight">124</div>
+        <div id="res-iq-rank" class="text-lg font-extrabold text-slate-900">Tư duy xuất sắc (Top 5% dân số)</div>
+        <p id="res-iq-desc" class="text-sm text-slate-600 max-w-xl mx-auto"></p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-3">
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <div id="res-correct-count" class="text-lg font-black text-emerald-600">0/25</div>
+            <div class="text-xs text-slate-500">Số câu đúng</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <div id="res-time-spent" class="text-lg font-black text-slate-900">00:00</div>
+            <div class="text-xs text-slate-500">Thời gian làm</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <div id="res-percentile" class="text-lg font-black text-blue-600">95%</div>
+            <div class="text-xs text-slate-500">Vượt qua</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+        <h3 class="text-lg font-extrabold text-slate-900">Phân tích 3 nhóm năng lực tư duy</h3>
+        <div id="res-categories" class="space-y-4"></div>
+      </div>
+
+      <!-- Detailed 25 Questions & Explanations -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-slate-900">Đáp án & Lời giải thích chi tiết (25 câu)</h3>
+          <button onclick="goHome()" class="text-xs font-bold text-blue-600 hover:underline">← Về trang chủ</button>
+        </div>
+        <div id="res-explanations-list" class="space-y-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CẤU HÌNH SUPABASE DATABASE & THANH TOÁN MOMO / SEPAY
+    // =========================================================================
+    const SUPABASE_CONFIG = {
+      url: "https://ixxpnxfypsusflzbuwnu.supabase.co",
+      anonKey: "sb_publishable_Qn-CJdnqQzeGqzA7Hn4VtA_HvV7V3rQ",
+      table: "iq_results"
+    };
+
+    const PAYMENT_CONFIG = {
+      momoAccount: "PSP2634517400000072",
+      amount: 19000,
+      // Nếu bạn liên kết thêm tài khoản ngân hàng với SePay, điền bankId & bankAccount để tạo VietQR chuẩn ngân hàng;
+      // Nếu để trống, hệ thống tự sinh mã QR thanh toán trực tiếp tới MoMo PSP2634517400000072 kèm nội dung chuyển khoản.
+      sepayBankId: "",       // Ví dụ: "MB" hoặc "VCB" hoặc "TPB"
+      sepayBankAccount: "",  // Ví dụ: "0987654321"
+      accountName: "IQTEST VIETNAM"
+    };
+
+    // =========================================================================
+    // 2. BỘ SINH 25 CÂU HỎI NGẪU NHIÊN VÔ HẠN
+    // =========================================================================
+    let questions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+    let timerInterval = null;
+    let timeLeft = 15 * 60;
+    let activeExamRecord = null;
+    let pollingInterval = null;
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Dạng 1: Gấp giấy đục lỗ (10 câu)
+    function generatePaperFoldingQuestion(idx) {
+      const patterns = [
+        {
+          name: "Gấp đôi ngang rồi gấp đôi dọc, đục 1 lỗ ở góc gấp",
+          foldDesc: "Tờ giấy vuông được gấp đôi từ trên xuống dưới, sau đó gấp đôi từ trái sang phải rồi đục 1 lỗ tròn.",
+          holesCorrect: [[30, 30], [70, 30], [30, 70], [70, 70]],
+          distractors: [
+            [[30, 30], [70, 30]],
+            [[50, 50]],
+            [[20, 20], [80, 80]]
+          ],
+          explanation: "Gấp đôi 2 lần tạo thành 4 lớp giấy chồng khít lên nhau. Khi đục 1 lỗ xuyên qua cả 4 lớp và mở ra, ta thu được 4 lỗ đối xứng qua hai trục ngang và dọc."
+        },
+        {
+          name: "Gấp chéo tam giác, đục 1 lỗ gần cạnh huyền",
+          foldDesc: "Tờ giấy vuông gấp chéo thành hình tam giác cân và đục 1 lỗ ở giữa nửa trên.",
+          holesCorrect: [[35, 35], [65, 65]],
+          distractors: [
+            [[35, 35], [65, 35], [35, 65], [65, 65]],
+            [[50, 25], [50, 75]],
+            [[35, 65], [65, 35]]
+          ],
+          explanation: "Gấp theo đường chéo chính tạo ra phép đối xứng trục qua đường chéo đó. Lỗ đục ở tọa độ (x, y) sẽ tạo thêm một lỗ đối xứng tại (y, x)."
+        },
+        {
+          name: "Gấp đôi dọc, đục 2 lỗ thẳng hàng",
+          foldDesc: "Tờ giấy vuông gấp đôi từ trái sang phải rồi đục 2 lỗ tròn ở nửa bên phải.",
+          holesCorrect: [[30, 30], [70, 30], [30, 70], [70, 70]],
+          distractors: [
+            [[70, 30], [70, 70]],
+            [[30, 50], [70, 50]],
+            [[25, 25], [50, 50], [75, 75]]
+          ],
+          explanation: "Gấp đôi theo trục dọc tạo 2 lớp giấy đối xứng trái - phải. Đục 2 lỗ trên 2 lớp sẽ cho tổng cộng 2 × 2 = 4 lỗ đối xứng qua trục giữa."
+        }
+      ];
+
+      const p = patterns[idx % patterns.length];
+      const renderPaperSVG = (holes) => {
+        const circles = holes.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="7" fill="#1e293b"/>`).join("");
+        return `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto border-2 border-slate-300 rounded-xl bg-white shadow-inner">
+          <line x1="50" y1="0" x2="50" y2="100" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+          <line x1="0" y1="50" x2="100" y2="50" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+          ${circles}
+        </svg>`;
+      };
+
+      const rawOptions = [
+        { html: renderPaperSVG(p.holesCorrect), isCorrect: true },
+        ...p.distractors.map(d => ({ html: renderPaperSVG(d), isCorrect: false }))
+      ];
+      const mixed = shuffle(rawOptions);
+
+      return {
+        category: "Tư duy không gian (Gấp giấy)",
+        title: `Câu ${idx + 1}: ${p.foldDesc} Hình nào dưới đây là tờ giấy sau khi mở ra hoàn toàn?`,
+        visualHtml: `<div class="bg-blue-50/60 border border-blue-100 rounded-2xl p-4 text-center text-xs text-blue-800 font-medium max-w-md">
+          Gợi ý hình dung: Mỗi lần gấp đôi sẽ nhân đôi số lớp giấy đối xứng qua nếp gấp.
+        </div>`,
+        options: mixed.map((o, i) => ({ label: String.fromCharCode(65 + i), html: o.html })),
+        correctIndex: mixed.findIndex(o => o.isCorrect),
+        explanation: p.explanation
+      };
+    }
+
+    // Dạng 2: Ma trận Raven 3x3 (8 câu)
+    function generateRavenQuestion(idx) {
+      const shapes = ["●", "▲", "■", "◆", "★"];
+      const baseShape = shapes[idx % shapes.length];
+      const step = (idx % 2 === 0) ? 1 : 2;
+
+      // Quy luật: Số lượng biểu tượng tăng dần theo hàng ngang +step
+      const grid = [
+        [1, 1 + step, 1 + 2 * step],
+        [2, 2 + step, 2 + 2 * step],
+        [3, 3 + step, "?"]
+      ];
+      const correctCount = 3 + 2 * step;
+
+      const buildGridHTML = () => {
+        const cells = grid.flat().map(val => {
+          if (val === "?") {
+            return `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-blue-50 border-2 border-dashed border-blue-500 flex items-center justify-center font-black text-blue-600 text-xl">?</div>`;
+          }
+          return `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-800 font-bold text-sm sm:text-base p-1 text-center leading-tight">${baseShape.repeat(val)}</div>`;
+        }).join("");
+        return `<div class="grid grid-cols-3 gap-2 bg-slate-100 p-3 rounded-2xl border border-slate-200">${cells}</div>`;
+      };
+
+      const candidateCounts = shuffle([
+        correctCount,
+        Math.max(1, correctCount - 1),
+        correctCount + 1,
+        correctCount + 2
+      ]);
+
+      return {
+        category: "Tư duy trừu tượng (Ma trận Raven)",
+        title: `Câu ${idx + 1}: Tìm quy luật biến đổi của các hình trong ma trận 3×3 dưới đây để điền vào dấu "?":`,
+        visualHtml: buildGridHTML(),
+        options: candidateCounts.map((cnt, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: `<div class="font-bold text-lg text-slate-800 tracking-wider">${baseShape.repeat(cnt)} <span class="text-xs text-slate-400 font-normal">(${cnt} hình)</span></div>`
+        })),
+        correctIndex: candidateCounts.indexOf(correctCount),
+        explanation: `Ở mỗi hàng ngang, số lượng biểu tượng ${baseShape} tăng thêm ${step} đơn vị từ trái sang phải. Hàng cuối bắt đầu với 3 hình → ${3 + step} hình → ô dấu "?" có ${correctCount} hình.`
+      };
+    }
+
+    // Dạng 3: Dãy số quy luật (7 câu)
+    function generateNumberSequenceQuestion(idx) {
+      const start = randInt(2, 9);
+      const diff = randInt(3, 7);
+      const type = idx % 3;
+      let seq = [];
+      let answer = 0;
+      let explanation = "";
+
+      if (type === 0) {
+        // Cấp số cộng tăng dần khoảng cách: +d, +(d+1), +(d+2)...
+        let cur = start;
+        seq.push(cur);
+        for (let i = 0; i < 4; i++) {
+          cur += (diff + i);
+          seq.push(cur);
+        }
+        answer = cur + (diff + 4);
+        explanation = `Khoảng cách giữa hai số liên tiếp tăng thêm 1 đơn vị sau mỗi bước (+${diff}, +${diff + 1}, +${diff + 2}, +${diff + 3}, +${diff + 4}). Số tiếp theo là ${cur} + ${diff + 4} = ${answer}.`;
+      } else if (type === 1) {
+        // Nhân 2 cộng k
+        const k = randInt(1, 3);
+        let cur = start;
+        seq.push(cur);
+        for (let i = 0; i < 4; i++) {
+          cur = cur * 2 + k;
+          seq.push(cur);
+        }
+        answer = cur * 2 + k;
+        explanation = `Quy luật: Số sau bằng số trước nhân 2 rồi cộng ${k}. Do đó số cần tìm là ${cur} × 2 + ${k} = ${answer}.`;
+      } else {
+        // Dãy Fibonacci biến thể
+        const a = randInt(2, 5);
+        const b = randInt(3, 7);
+        seq = [a, b, a + b, a + 2 * b, 2 * a + 3 * b];
+        answer = seq[3] + seq[4];
+        explanation = `Quy luật Fibonacci: Mỗi số kể từ số thứ ba bằng tổng hai số liền trước nó (${seq[3]} + ${seq[4]} = ${answer}).`;
+      }
+
+      const opts = shuffle([answer, answer + randInt(2, 5), Math.max(1, answer - randInt(2, 4)), answer + randInt(6, 10)]);
+
+      return {
+        category: "Tư duy logic số học",
+        title: `Câu ${idx + 1}: Số thích hợp tiếp theo trong dãy số quy luật dưới đây là bao nhiêu?`,
+        visualHtml: `<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-slate-100 px-5 py-4 rounded-2xl border border-slate-200 font-mono text-lg sm:text-2xl font-black text-slate-900">
+          ${seq.map(n => `<span class="bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-xs">${n}</span>`).join("")}
+          <span class="bg-blue-50 text-blue-600 px-4 py-2 rounded-xl border-2 border-dashed border-blue-500">?</span>
+        </div>`,
+        options: opts.map((val, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: `<span class="font-mono font-extrabold text-lg text-slate-900">${val}</span>`
+        })),
+        correctIndex: opts.indexOf(answer),
+        explanation
+      };
+    }
+
+    function buildFullExam() {
+      const list = [];
+      for (let i = 0; i < 10; i++) list.push(generatePaperFoldingQuestion(i));
+      for (let i = 10; i < 18; i++) list.push(generateRavenQuestion(i));
+      for (let i = 18; i < 25; i++) list.push(generateNumberSequenceQuestion(i));
+      return list;
+    }
+
+    // =========================================================================
+    // 3. ĐIỀU HƯỚNG & LUỒNG LÀM BÀI
+    // =========================================================================
+    function showView(viewId) {
+      ["view-home", "view-quiz", "view-analyzing", "view-compare", "view-payment", "view-result"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      stopPolling();
+      clearInterval(timerInterval);
+      showView("view-home");
+    }
+
+    function startTest() {
+      questions = buildFullExam();
+      userAnswers = new Array(questions.length).fill(null);
+      currentIndex = 0;
+      timeLeft = 15 * 60;
+      renderQuestion();
+      showView("view-quiz");
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+        const secs = String(timeLeft % 60).padStart(2, "0");
+        document.getElementById("quiz-timer").textContent = `${mins}:${secs}`;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          submitTest();
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      document.getElementById("quiz-progress-badge").textContent = `Câu ${currentIndex + 1} / ${questions.length}`;
+      document.getElementById("quiz-category-label").textContent = q.category;
+      document.getElementById("quiz-progress-bar").style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      document.getElementById("question-title").textContent = q.title;
+      document.getElementById("question-visual").innerHTML = q.visualHtml;
+
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = q.options.map((opt, idx) => {
+        const selected = userAnswers[currentIndex] === idx;
+        return `<button onclick="selectOption(${idx})" class="p-4 rounded-2xl border-2 text-left flex items-center gap-3.5 transition ${selected ? "border-blue-600 bg-blue-50/70 shadow-xs" : "border-slate-200 bg-white hover:border-blue-300"}">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-sm shrink-0 ${selected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700"}">${opt.label}</span>
+          <div class="flex-1">${opt.html}</div>
+        </button>`;
+      }).join("");
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      document.getElementById("btn-next").textContent = currentIndex === questions.length - 1 ? "Hoàn thành & Nộp bài ✓" : "Câu tiếp theo →";
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIndex] = optIdx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        submitTest();
+      }
+    }
+
+    // =========================================================================
+    // 4. LƯU DATABASE SUPABASE & CHẠY HIỆU ỨNG PHÂN TÍCH
+    // =========================================================================
+    async function submitTest() {
+      clearInterval(timerInterval);
+      showView("view-analyzing");
+
+      const examCode = "IQ" + String(randInt(100000, 999999));
+      let correctCount = 0;
+      const catStats = {
+        "Tư duy không gian (Gấp giấy)": { correct: 0, total: 10 },
+        "Tư duy trừu tượng (Ma trận Raven)": { correct: 0, total: 8 },
+        "Tư duy logic số học": { correct: 0, total: 7 }
+      };
+
+      const detailedQuestions = questions.map((q, idx) => {
+        const chosen = userAnswers[idx];
+        const isRight = chosen === q.correctIndex;
+        if (isRight) {
+          correctCount++;
+          catStats[q.category].correct++;
+        }
+        return {
+          title: q.title,
+          category: q.category,
+          userAnswerLabel: chosen !== null ? q.options[chosen].label : "Chưa chọn",
+          correctLabel: q.options[q.correctIndex].label,
+          isCorrect: isRight,
+          explanation: q.explanation
         };
+      });
 
-        const PAYMENT_CONFIG = {
-            bankId: "MB",                             // Mã ngân hàng liên kết SePay (MB, VCB, TCB, ACB, BIDV, TPB, VPB...)
-            accountNumber: "PSP2634517400000072",     // Số tài khoản nhận tiền hiển thị & tạo QR
-            accountName: "NGUYEN VAN PHUC",           // Tên chủ tài khoản (viết hoa không dấu)
-            amount: 19000,                            // Số tiền (VNĐ)
-            momoQrImage: "momo-qr.png"                // Ảnh QR dự phòng nếu cần
-        };
+      // Quy đổi điểm IQ (60 -> 145)
+      const iqScore = Math.round(65 + (correctCount / questions.length) * 80);
+      const timeSpent = 15 * 60 - timeLeft;
 
-        const LOCAL_STORAGE_KEY = 'iqtest_saved_exams_v2';
+      activeExamRecord = {
+        exam_code: examCode,
+        status: "pending",
+        amount: PAYMENT_CONFIG.amount,
+        iq_score: iqScore,
+        correct_count: correctCount,
+        total_questions: questions.length,
+        time_spent: timeSpent,
+        category_stats: catStats,
+        questions_data: detailedQuestions
+      };
 
-        // --- 2. I18N TRANSLATIONS ---
-        const I18N = {
-            vi: {
-                readyStatus: "Sẵn sàng • 25 câu • 25:00",
-                badge: "Bài đánh giá trí tuệ chuẩn hóa",
-                welcomeTitle: "Khám phá chỉ số IQ thực sự của bạn",
-                welcomeDesc: "Hệ thống thuật toán sinh đề tự động tạo ra 25 câu hỏi hoàn toàn mới trong mỗi lượt thi (gấp giấy đục lỗ, ma trận hình học Raven và quy luật dãy số). Hoàn thành trong 25 phút để nhận báo cáo IQ chuẩn quốc tế.",
-                feat1Title: "25 câu ngẫu nhiên 100%",
-                feat1Desc: "Thuật toán tự sinh biến thể câu hỏi & xáo trộn đáp án A–F không trùng lặp mỗi lần làm.",
-                feat2Title: "25 phút tiêu chuẩn",
-                feat2Desc: "Thời gian chuẩn hóa giúp đánh giá độ chính xác và khả năng tập trung tư duy.",
-                feat3Title: "Phân tích đa chiều",
-                feat3Desc: "Xếp hạng phân vị dân số, biểu đồ 3 nhóm năng lực & giải thích quy luật từng câu.",
-                startBtn: "Bắt đầu làm bài ngay",
-                lookupTitle: "Tra cứu kết quả đã thi bằng Mã số",
-                lookupDesc: "Nhập mã số bài thi đã được cấp (ví dụ: IQ849210) để xem lại bảng điểm IQ hoặc tiếp tục mở khóa báo cáo.",
-                lookupBtn: "Tra cứu kết quả",
-                prevBtn: "Quay lại",
-                nextBtn: "Tiếp theo",
-                finishBtn: "Hoàn thành",
-                questionLabel: "Câu",
-                ofLabel: "/",
-                resultSubtitle: "Kết quả phân tích trí tuệ",
-                statCorrect: "Số câu đúng",
-                statAccuracy: "Tỷ lệ chính xác",
-                statPercentile: "Xếp hạng phân vị",
-                timeNotePrefix: "Thời gian hoàn thành:",
-                retakeBtn: "Làm đề mới (Ngẫu nhiên)",
-                shareBtn: "Sao chép kết quả",
-                copiedBtn: "Đã sao chép!",
-                reviewTitle: "Xem lại đáp án & Lời giải chi tiết từng câu",
-                yourAnswer: "Bạn chọn:",
-                correctAnswer: "Đáp án đúng:",
-                unanswered: "Bỏ trống",
-                catPaper: "Tư duy không gian (Gấp giấy)",
-                catMatrix: "Tư duy trừu tượng (Ma trận)",
-                catSequence: "Tư duy logic toán học (Dãy số)",
-                promptPaper: "Tờ giấy được gấp lại sau đó đục lỗ. Hình mẫu các lỗ nào sẽ xuất hiện khi mở tờ giấy ra?",
-                promptMatrix: "Quan sát quy luật biến đổi của các hình trong ma trận 3×3. Hình nào thích hợp điền vào dấu hỏi chấm (?)?",
-                promptSequence: "Tìm quy luật của dãy số logic dưới đây và chọn số thích hợp điền vào vị trí dấu hỏi chấm (?).",
-                anaTitle: "Đang phân tích kết quả trí tuệ của bạn...",
-                anaSub: "Hệ thống đang tổng hợp độ chính xác, tư duy không gian và năng lực nhận diện quy luật của bạn.",
-                anaStep1: "Đang chấm 25 câu trả lời...",
-                anaStep2: "Phân tích mô hình tư duy...",
-                anaStep3: "Lưu trữ hồ sơ & Tính toán IQ chuẩn...",
-                teaserSub: "Đối chiếu điểm số thực tế của bạn với các thiên tài huyền thoại và xem vị trí chính xác của bạn trên thang đo trí tuệ toàn cầu.",
-                teaserPromo: "Ưu đãi ra mắt • Giảm 80% hôm nay",
-                teaserBtn: "Mở khóa kết quả của tôi →",
-                teaserNote: "Tự động mở khóa ngay sau khi chuyển khoản • Hỗ trợ duy trì hệ thống",
-                payTitle: "Mở khóa báo cáo IQ & Hỗ trợ duy trì hệ thống",
-                paySub: "Quét mã QR bên dưới (tự động điền sẵn số tiền 19.000đ và nội dung chuyển khoản) để hệ thống tự mở khóa tức thì"
-            },
-            en: {
-                readyStatus: "Ready • 25 Questions • 25:00",
-                badge: "Standardized Intelligence Assessment",
-                welcomeTitle: "Discover Your True IQ Score",
-                welcomeDesc: "Our procedural engine generates 25 brand-new questions on every attempt (paper folding, Raven's progressive matrices, and number sequences). Complete within 25 minutes for your full IQ report.",
-                feat1Title: "100% Randomized 25 Questions",
-                feat1Desc: "Algorithmic question generation & shuffled A–F options with zero repetition.",
-                feat2Title: "Standardized 25 Minutes",
-                feat2Desc: "Standardized time limit evaluating accuracy and cognitive focus.",
-                feat3Title: "Cognitive Breakdown",
-                feat3Desc: "Population percentile, 3 cognitive skill bars & step-by-step logic explanations.",
-                startBtn: "Start IQ Test Now",
-                lookupTitle: "Lookup Past Exam Result by Code",
-                lookupDesc: "Enter your exam code (e.g., IQ849210) to view your unlocked IQ report or resume payment.",
-                lookupBtn: "Lookup Result",
-                prevBtn: "Previous",
-                nextBtn: "Next",
-                finishBtn: "Finish",
-                questionLabel: "Question",
-                ofLabel: "/",
-                resultSubtitle: "Intelligence Assessment Report",
-                statCorrect: "Correct Answers",
-                statAccuracy: "Accuracy Rate",
-                statPercentile: "Percentile Rank",
-                timeNotePrefix: "Completion time:",
-                retakeBtn: "New Random Test",
-                shareBtn: "Copy Result",
-                copiedBtn: "Copied!",
-                reviewTitle: "Answer Review & Step-by-Step Explanations",
-                yourAnswer: "Your answer:",
-                correctAnswer: "Correct answer:",
-                unanswered: "Skipped",
-                catPaper: "Spatial Reasoning (Paper Folding)",
-                catMatrix: "Abstract Reasoning (Matrices)",
-                catSequence: "Mathematical Logic (Sequences)",
-                promptPaper: "The paper is folded then a hole is punched. Which pattern of holes appears when it is unfolded?",
-                promptMatrix: "Identify the pattern in the 3×3 matrix below. Which figure completes the missing piece (?)?",
-                promptSequence: "Find the logical rule in the number sequence below and select the missing number (?).",
-                anaTitle: "Analyzing your intelligence profile...",
-                anaSub: "We are combining your accuracy, spatial reasoning, and pattern recognition scores.",
-                anaStep1: "Scoring 25 answers...",
-                anaStep2: "Analyzing cognitive patterns...",
-                anaStep3: "Saving record & Calculating standardized IQ...",
-                teaserSub: "Compare your result with legendary geniuses and discover exactly where you stand on the global intelligence scale.",
-                teaserPromo: "Launch offer • Save 80% today",
-                teaserBtn: "Unlock my result →",
-                teaserNote: "Instant unlock upon transfer confirmation • Supports server maintenance",
-                payTitle: "Unlock your IQ report & Support maintenance",
-                paySub: "Scan the QR code below (pre-filled with 19,000 VND and your exam memo) for automatic unlock"
-            }
-        };
+      // Lưu đồng thời vào localStorage dự phòng và Supabase Database
+      localStorage.setItem(`iq_record_${examCode}`, JSON.stringify(activeExamRecord));
+      await saveRecordToSupabase(activeExamRecord);
 
-        // --- 3. APPLICATION STATE ---
-        let currentLang = 'vi';
-        let questions = [];
-        let currentIndex = 0;
-        let userAnswers = [];
-        let timerInterval = null;
-        let analyzingInterval = null;
-        let paymentPollingInterval = null;
-        const totalSeconds = 25 * 60;
-        let remainingSeconds = totalSeconds;
-        let activeExamRecord = null;
-        let pendingModalAction = null;
+      // Hiệu ứng thanh phân tích 0 -> 100%
+      let pct = 0;
+      const anim = setInterval(() => {
+        pct += 5;
+        if (pct > 100) pct = 100;
+        document.getElementById("analyze-bar").style.width = `${pct}%`;
+        document.getElementById("analyze-percent").textContent = `${pct}%`;
 
-        // --- 4. UTILITY HELPERS ---
-        function shuffleArray(arr) {
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                const temp = arr[i];
-                arr[i] = arr[j];
-                arr[j] = temp;
-            }
-            return arr;
+        if (pct >= 30) markAnalyzeStep("step-check-1");
+        if (pct >= 65) markAnalyzeStep("step-check-2");
+        if (pct >= 95) markAnalyzeStep("step-check-3");
+
+        if (pct === 100) {
+          clearInterval(anim);
+          setTimeout(() => {
+            document.getElementById("compare-exam-code").textContent = examCode;
+            showView("view-compare");
+          }, 400);
         }
-
-        function randInt(min, max) {
-            return Math.floor(Math.random() * (max - min + 1)) + min;
-        }
-
-        function pickRandom(arr) {
-            return arr[Math.floor(Math.random() * arr.length)];
-        }
-
-        function generateExamCode() {
-            return 'IQ' + randInt(100000, 999999);
-        }
-
-        function formatVND(amount) {
-            return Number(amount || 19000).toLocaleString('vi-VN') + 'đ';
-        }
-
-        function hasSupabaseConfigured() {
-            return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.url.trim() && SUPABASE_CONFIG.anonKey && SUPABASE_CONFIG.anonKey.trim());
-        }
-
-        // --- 5. DATABASE LAYER (SUPABASE REST API + LOCALSTORAGE FALLBACK) ---
-        function getAllLocalRecords() {
-            try {
-                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-                return raw ? JSON.parse(raw) : {};
-            } catch (e) {
-                return {};
-            }
-        }
-
-        function saveLocalRecord(record) {
-            try {
-                const all = getAllLocalRecords();
-                all[record.exam_code] = record;
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(all));
-            } catch (e) {
-                // Ignore storage quota errors
-            }
-        }
-
-        async function saveExamRecordToDB(record) {
-            saveLocalRecord(record);
-            if (!hasSupabaseConfigured()) return;
-
-            try {
-                const baseUrl = SUPABASE_CONFIG.url.replace(/\/$/, '');
-                await fetch(baseUrl + '/rest/v1/iq_results', {
-                    method: 'POST',
-                    headers: {
-                        apikey: SUPABASE_CONFIG.anonKey,
-                        Authorization: 'Bearer ' + SUPABASE_CONFIG.anonKey,
-                        'Content-Type': 'application/json',
-                        Prefer: 'resolution=merge-duplicates'
-                    },
-                    body: JSON.stringify(record)
-                });
-            } catch (err) {
-                // Fallback already saved in localStorage
-            }
-        }
-
-        async function fetchExamRecordFromDB(examCode) {
-            const cleanCode = String(examCode || '').trim().toUpperCase();
-            if (!cleanCode) return null;
-
-            const localMap = getAllLocalRecords();
-            let localRec = localMap[cleanCode] || null;
-
-            if (hasSupabaseConfigured()) {
-                try {
-                    const baseUrl = SUPABASE_CONFIG.url.replace(/\/$/, '');
-                    const res = await fetch(
-                        baseUrl + '/rest/v1/iq_results?exam_code=eq.' + encodeURIComponent(cleanCode) + '&select=*',
-                        {
-                            headers: {
-                                apikey: SUPABASE_CONFIG.anonKey,
-                                Authorization: 'Bearer ' + SUPABASE_CONFIG.anonKey
-                            }
-                        }
-                    );
-                    if (res.ok) {
-                        const rows = await res.json();
-                        if (Array.isArray(rows) && rows.length > 0) {
-                            const remoteRec = rows[0];
-                            // Merge if local had status='paid'
-                            if (localRec && localRec.status === 'paid' && remoteRec.status !== 'paid') {
-                                remoteRec.status = 'paid';
-                            }
-                            saveLocalRecord(remoteRec);
-                            return remoteRec;
-                        }
-                    }
-                } catch (err) {
-                    // Fallback to localRec
-                }
-            }
-            return localRec;
-        }
-
-        async function checkExamPaidStatusFromDB(examCode) {
-            const cleanCode = String(examCode || '').trim().toUpperCase();
-            const localMap = getAllLocalRecords();
-            if (localMap[cleanCode] && localMap[cleanCode].status === 'paid') {
-                return true;
-            }
-
-            if (hasSupabaseConfigured()) {
-                try {
-                    const baseUrl = SUPABASE_CONFIG.url.replace(/\/$/, '');
-                    const res = await fetch(
-                        baseUrl + '/rest/v1/iq_results?exam_code=eq.' + encodeURIComponent(cleanCode) + '&select=status',
-                        {
-                            headers: {
-                                apikey: SUPABASE_CONFIG.anonKey,
-                                Authorization: 'Bearer ' + SUPABASE_CONFIG.anonKey
-                            }
-                        }
-                    );
-                    if (res.ok) {
-                        const rows = await res.json();
-                        if (Array.isArray(rows) && rows.length > 0 && rows[0].status === 'paid') {
-                            if (localMap[cleanCode]) {
-                                localMap[cleanCode].status = 'paid';
-                                saveLocalRecord(localMap[cleanCode]);
-                            }
-                            return true;
-                        }
-                    }
-                } catch (err) {
-                    // Network retry on next tick
-                }
-            }
-            return false;
-        }
-
-        async function markExamPaidInDB(examCode) {
-            const cleanCode = String(examCode || '').trim().toUpperCase();
-            const localMap = getAllLocalRecords();
-            if (localMap[cleanCode]) {
-                localMap[cleanCode].status = 'paid';
-                localMap[cleanCode].paid_at = new Date().toISOString();
-                saveLocalRecord(localMap[cleanCode]);
-            }
-            if (activeExamRecord && activeExamRecord.exam_code === cleanCode) {
-                activeExamRecord.status = 'paid';
-            }
-
-            if (hasSupabaseConfigured()) {
-                try {
-                    const baseUrl = SUPABASE_CONFIG.url.replace(/\/$/, '');
-                    await fetch(
-                        baseUrl + '/rest/v1/iq_results?exam_code=eq.' + encodeURIComponent(cleanCode),
-                        {
-                            method: 'PATCH',
-                            headers: {
-                                apikey: SUPABASE_CONFIG.anonKey,
-                                Authorization: 'Bearer ' + SUPABASE_CONFIG.anonKey,
-                                'Content-Type': 'application/json'
-                            },
-                            body: JSON.stringify({
-                                status: 'paid',
-                                paid_at: new Date().toISOString()
-                            })
-                        }
-                    );
-                } catch (err) {
-                    // Saved locally
-                }
-            }
-        }
-
-        // --- 6. PROCEDURAL PAPER FOLDING GENERATOR (INFINITE 4x4 VARIANTS) ---
-        function holesKey(holes) {
-            const unique = [];
-            const seen = new Set();
-            holes.forEach(function (h) {
-                const k = h.r + ',' + h.c;
-                if (!seen.has(k)) {
-                    seen.add(k);
-                    unique.push(h);
-                }
-            });
-            unique.sort(function (a, b) {
-                return (a.r * 4 + a.c) - (b.r * 4 + b.c);
-            });
-            return unique.map(function (h) { return h.r + ':' + h.c; }).join('|');
-        }
-
-        function unfoldHoles(punchedHoles, folds) {
-            let current = punchedHoles.map(function (h) { return { r: h.r, c: h.c }; });
-            for (let i = folds.length - 1; i >= 0; i--) {
-                const fold = folds[i];
-                const next = [];
-                current.forEach(function (h) {
-                    next.push({ r: h.r, c: h.c });
-                    if (fold === 'up' || fold === 'down') next.push({ r: 3 - h.r, c: h.c });
-                    else if (fold === 'left' || fold === 'right') next.push({ r: h.r, c: 3 - h.c });
-                });
-                const seen = new Set();
-                current = [];
-                next.forEach(function (item) {
-                    const key = item.r + ',' + item.c;
-                    if (!seen.has(key)) {
-                        seen.add(key);
-                        current.push(item);
-                    }
-                });
-            }
-            return current;
-        }
-
-        function render4x4GridSVG(holes, size) {
-            const svgSize = size || 116;
-            const pad = 10;
-            const inner = svgSize - pad * 2;
-            const cell = inner / 4;
-            let lines = '';
-            for (let i = 1; i <= 3; i++) {
-                const pos = pad + i * cell;
-                lines += '<line x1="' + pos + '" y1="' + pad + '" x2="' + pos + '" y2="' + (pad + inner) + '" stroke="#94a3b8" stroke-width="1.1"/>';
-                lines += '<line x1="' + pad + '" y1="' + pos + '" x2="' + (pad + inner) + '" y2="' + pos + '" stroke="#94a3b8" stroke-width="1.1"/>';
-            }
-            let dots = '';
-            holes.forEach(function (h) {
-                const cx = pad + (h.c + 0.5) * cell;
-                const cy = pad + (h.r + 0.5) * cell;
-                dots += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (cell * 0.31) + '" fill="#0f172a"/>';
-            });
-            return '<svg viewBox="0 0 ' + svgSize + ' ' + svgSize + '" class="w-24 h-24 sm:w-28 sm:h-28">' +
-                '<rect x="' + pad + '" y="' + pad + '" width="' + inner + '" height="' + inner + '" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
-                lines + dots +
-                '</svg>';
-        }
-
-        function buildPaperFoldingSequenceSVG(folds, punchedHoles) {
-            const cell = 18;
-            let r0 = 0, r1 = 3, c0 = 0, c1 = 3;
-            const steps = [];
-
-            folds.forEach(function (dir) {
-                steps.push({ r0: r0, r1: r1, c0: c0, c1: c1, dir: dir, isFinal: false });
-                if (dir === 'up') r1 = Math.floor((r0 + r1) / 2);
-                else if (dir === 'down') r0 = Math.floor((r0 + r1) / 2) + 1;
-                else if (dir === 'left') c1 = Math.floor((c0 + c1) / 2);
-                else if (dir === 'right') c0 = Math.floor((c0 + c1) / 2) + 1;
-            });
-            steps.push({ r0: r0, r1: r1, c0: c0, c1: c1, dir: null, isFinal: true });
-
-            const stepWidths = steps.map(function (s) { return (s.c1 - s.c0 + 1) * cell; });
-            const arrowGap = 32;
-            const totalW = stepWidths.reduce(function (a, b) { return a + b; }, 0) + (steps.length - 1) * arrowGap + 24;
-            const totalH = 110;
-            let curX = 12;
-            let svgBody = '';
-
-            steps.forEach(function (st) {
-                const cols = st.c1 - st.c0 + 1;
-                const rows = st.r1 - st.r0 + 1;
-                const w = cols * cell;
-                const h = rows * cell;
-                const x = curX;
-                const y = (totalH - h) / 2;
-
-                svgBody += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>';
-
-                if (!st.isFinal) {
-                    if (st.dir === 'up') {
-                        svgBody += '<rect x="' + x + '" y="' + (y + h / 2) + '" width="' + w + '" height="' + (h / 2) + '" fill="#dbeafe"/>';
-                    } else if (st.dir === 'down') {
-                        svgBody += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (h / 2) + '" fill="#dbeafe"/>';
-                    } else if (st.dir === 'left') {
-                        svgBody += '<rect x="' + (x + w / 2) + '" y="' + y + '" width="' + (w / 2) + '" height="' + h + '" fill="#dbeafe"/>';
-                    } else if (st.dir === 'right') {
-                        svgBody += '<rect x="' + x + '" y="' + y + '" width="' + (w / 2) + '" height="' + h + '" fill="#dbeafe"/>';
-                    }
-                }
-
-                for (let c = 1; c < cols; c++) {
-                    svgBody += '<line x1="' + (x + c * cell) + '" y1="' + y + '" x2="' + (x + c * cell) + '" y2="' + (y + h) + '" stroke="#94a3b8" stroke-width="1"/>';
-                }
-                for (let r = 1; r < rows; r++) {
-                    svgBody += '<line x1="' + x + '" y1="' + (y + r * cell) + '" x2="' + (x + w) + '" y2="' + (y + r * cell) + '" stroke="#94a3b8" stroke-width="1"/>';
-                }
-
-                svgBody += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="none" stroke="#0f172a" stroke-width="2"/>';
-
-                if (!st.isFinal) {
-                    const cx = x + w / 2;
-                    const cy = y + h / 2;
-                    if (st.dir === 'up' || st.dir === 'down') {
-                        svgBody += '<line x1="' + (x - 4) + '" y1="' + cy + '" x2="' + (x + w + 4) + '" y2="' + cy + '" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>';
-                        if (st.dir === 'up') {
-                            svgBody += '<line x1="' + cx + '" y1="' + (y + h - 4) + '" x2="' + cx + '" y2="' + (y + 8) + '" stroke="#2563eb" stroke-width="2.5"/>';
-                            svgBody += '<polygon points="' + cx + ',' + (y + 2) + ' ' + (cx - 6) + ',' + (y + 11) + ' ' + (cx + 6) + ',' + (y + 11) + '" fill="#2563eb"/>';
-                        } else {
-                            svgBody += '<line x1="' + cx + '" y1="' + (y + 4) + '" x2="' + cx + '" y2="' + (y + h - 8) + '" stroke="#2563eb" stroke-width="2.5"/>';
-                            svgBody += '<polygon points="' + cx + ',' + (y + h - 2) + ' ' + (cx - 6) + ',' + (y + h - 11) + ' ' + (cx + 6) + ',' + (y + h - 11) + '" fill="#2563eb"/>';
-                        }
-                    } else {
-                        svgBody += '<line x1="' + cx + '" y1="' + (y - 4) + '" x2="' + cx + '" y2="' + (y + h + 4) + '" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>';
-                        if (st.dir === 'right') {
-                            svgBody += '<line x1="' + (x + 4) + '" y1="' + cy + '" x2="' + (x + w - 8) + '" y2="' + cy + '" stroke="#2563eb" stroke-width="2.5"/>';
-                            svgBody += '<polygon points="' + (x + w - 2) + ',' + cy + ' ' + (x + w - 11) + ',' + (cy - 6) + ' ' + (x + w - 11) + ',' + (cy + 6) + '" fill="#2563eb"/>';
-                        } else {
-                            svgBody += '<line x1="' + (x + w - 4) + '" y1="' + cy + '" x2="' + (x + 8) + '" y2="' + cy + '" stroke="#2563eb" stroke-width="2.5"/>';
-                            svgBody += '<polygon points="' + (x + 2) + ',' + cy + ' ' + (x + 11) + ',' + (cy - 6) + ' ' + (x + 11) + ',' + (cy + 6) + '" fill="#2563eb"/>';
-                        }
-                    }
-
-                    const ax1 = x + w + 6;
-                    const ax2 = ax1 + arrowGap - 14;
-                    const ay = totalH / 2;
-                    svgBody += '<line x1="' + ax1 + '" y1="' + ay + '" x2="' + (ax2 - 4) + '" y2="' + ay + '" stroke="#0f172a" stroke-width="2.2"/>';
-                    svgBody += '<polygon points="' + (ax2 + 2) + ',' + ay + ' ' + (ax2 - 6) + ',' + (ay - 5) + ' ' + (ax2 - 6) + ',' + (ay + 5) + '" fill="#0f172a"/>';
-                } else {
-                    punchedHoles.forEach(function (ph) {
-                        const hx = x + (ph.c - st.c0 + 0.5) * cell;
-                        const hy = y + (ph.r - st.r0 + 0.5) * cell;
-                        svgBody += '<circle cx="' + hx + '" cy="' + hy + '" r="' + (cell * 0.31) + '" fill="#0f172a"/>';
-                    });
-                }
-
-                curX += w + arrowGap;
-            });
-
-            return '<svg viewBox="0 0 ' + totalW + ' ' + totalH + '" class="w-full max-w-[460px] h-auto">' + svgBody + '</svg>';
-        }
-
-        function generatePaperFoldingQuestion() {
-            const vFolds = ['up', 'down'];
-            const hFolds = ['left', 'right'];
-            const numFolds = Math.random() < 0.35 ? 2 : 3;
-            const folds = [];
-
-            if (numFolds === 2) {
-                if (Math.random() < 0.5) {
-                    folds.push(pickRandom(vFolds), pickRandom(hFolds));
-                } else {
-                    folds.push(pickRandom(hFolds), pickRandom(vFolds));
-                }
-            } else {
-                const startVert = Math.random() < 0.65;
-                if (startVert) {
-                    folds.push(pickRandom(vFolds), pickRandom(hFolds), pickRandom(vFolds));
-                } else {
-                    folds.push(pickRandom(hFolds), pickRandom(vFolds), pickRandom(hFolds));
-                }
-            }
-
-            let r0 = 0, r1 = 3, c0 = 0, c1 = 3;
-            folds.forEach(function (dir) {
-                if (dir === 'up') r1 = Math.floor((r0 + r1) / 2);
-                else if (dir === 'down') r0 = Math.floor((r0 + r1) / 2) + 1;
-                else if (dir === 'left') c1 = Math.floor((c0 + c1) / 2);
-                else if (dir === 'right') c0 = Math.floor((c0 + c1) / 2) + 1;
-            });
-
-            const availCells = [];
-            for (let r = r0; r <= r1; r++) {
-                for (let c = c0; c <= c1; c++) {
-                    availCells.push({ r: r, c: c });
-                }
-            }
-            shuffleArray(availCells);
-            const numPunches = (availCells.length >= 2 && Math.random() < 0.35) ? 2 : 1;
-            const punchedHoles = availCells.slice(0, numPunches);
-
-            const correctHoles = unfoldHoles(punchedHoles, folds);
-            const usedKeys = new Set([holesKey(correctHoles)]);
-            const distractorSets = [];
-
-            const wrongFolds1 = folds.slice(0, folds.length - 1);
-            const d1 = unfoldHoles(punchedHoles, wrongFolds1);
-            if (!usedKeys.has(holesKey(d1))) {
-                usedKeys.add(holesKey(d1));
-                distractorSets.push(d1);
-            }
-
-            const mirrorH = correctHoles.map(function (h) { return { r: h.r, c: 3 - h.c }; });
-            if (!usedKeys.has(holesKey(mirrorH))) {
-                usedKeys.add(holesKey(mirrorH));
-                distractorSets.push(mirrorH);
-            }
-
-            const mirrorV = correctHoles.map(function (h) { return { r: 3 - h.r, c: h.c }; });
-            if (!usedKeys.has(holesKey(mirrorV))) {
-                usedKeys.add(holesKey(mirrorV));
-                distractorSets.push(mirrorV);
-            }
-
-            let guard = 0;
-            while (distractorSets.length < 5 && guard < 120) {
-                guard++;
-                const candidate = correctHoles.map(function (h) { return { r: h.r, c: h.c }; });
-                const mode = randInt(1, 3);
-                if (mode === 1 && candidate.length > 1) {
-                    candidate.splice(randInt(0, candidate.length - 1), 1);
-                } else if (mode === 2) {
-                    candidate.push({ r: randInt(0, 3), c: randInt(0, 3) });
-                } else {
-                    const idx = randInt(0, candidate.length - 1);
-                    candidate[idx] = {
-                        r: (candidate[idx].r + pickRandom([1, 2, 3])) % 4,
-                        c: (candidate[idx].c + pickRandom([1, 2, 3])) % 4
-                    };
-                }
-                const k = holesKey(candidate);
-                if (!usedKeys.has(k) && candidate.length > 0) {
-                    usedKeys.add(k);
-                    distractorSets.push(candidate);
-                }
-            }
-
-            const allOptions = [{ holes: correctHoles, isCorrect: true }].concat(
-                distractorSets.slice(0, 5).map(function (hs) { return { holes: hs, isCorrect: false }; })
-            );
-            shuffleArray(allOptions);
-            const correctIndex = allOptions.findIndex(function (o) { return o.isCorrect; });
-
-            const dirNamesVi = { up: 'gấp đôi lên trên', down: 'gấp đôi xuống dưới', left: 'gấp đôi sang trái', right: 'gấp đôi sang phải' };
-            const dirNamesEn = { up: 'folded up', down: 'folded down', left: 'folded left', right: 'folded right' };
-
-            return {
-                type: 'paper',
-                promptKey: 'promptPaper',
-                visualSVG: buildPaperFoldingSequenceSVG(folds, punchedHoles),
-                optionsSVG: allOptions.map(function (o) { return render4x4GridSVG(o.holes, 116); }),
-                correctIndex: correctIndex,
-                explanation: {
-                    vi: 'Tờ giấy trải qua ' + folds.length + ' bước gấp (' + folds.map(function (f) { return dirNamesVi[f]; }).join(' → ') + '). Khi mở ngược lại từng nếp gấp theo trục đối xứng, ' + punchedHoles.length + ' lỗ đục phản xạ thành ' + correctHoles.length + ' lỗ đối xứng.',
-                    en: 'The paper undergoes ' + folds.length + ' folds (' + folds.map(function (f) { return dirNamesEn[f]; }).join(' → ') + '). Unfolding symmetrically mirrors the ' + punchedHoles.length + ' punched hole(s) into ' + correctHoles.length + ' symmetrical holes.'
-                }
-            };
-        }
-
-        // --- 7. PROCEDURAL RAVEN'S 3x3 MATRIX GENERATOR ---
-        function drawMatrixCellContent(cellSpec) {
-            if (!cellSpec) {
-                return '<text x="35" y="43" text-anchor="middle" font-size="26" font-weight="900" fill="#2563eb">?</text>';
-            }
-
-            if (cellSpec.kind === 'clock') {
-                const rad1 = (cellSpec.a1 - 90) * Math.PI / 180;
-                const x1 = 35 + 22 * Math.cos(rad1);
-                const y1 = 35 + 22 * Math.sin(rad1);
-                return '<circle cx="35" cy="35" r="25" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>' +
-                    '<line x1="35" y1="35" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>' +
-                    '<circle cx="35" cy="35" r="3.5" fill="#0f172a"/>';
-            }
-
-            if (cellSpec.kind === 'shapes') {
-                const n = cellSpec.count;
-                const shape = cellSpec.shape;
-                const fill = cellSpec.filled ? '#0f172a' : '#ffffff';
-                const positions = {
-                    1: [[35, 35]],
-                    2: [[23, 35], [47, 35]],
-                    3: [[35, 21], [22, 46], [48, 46]],
-                    4: [[23, 23], [47, 23], [23, 47], [47, 47]],
-                    5: [[21, 21], [49, 21], [35, 35], [21, 49], [49, 49]],
-                    6: [[22, 18], [48, 18], [22, 35], [48, 35], [22, 52], [48, 52]]
-                };
-                const pts = positions[n] || positions[1];
-                return pts.map(function (pt) {
-                    const cx = pt[0], cy = pt[1];
-                    if (shape === 'circle') {
-                        return '<circle cx="' + cx + '" cy="' + cy + '" r="6.8" fill="' + fill + '" stroke="#0f172a" stroke-width="2.2"/>';
-                    }
-                    if (shape === 'square') {
-                        return '<rect x="' + (cx - 6.5) + '" y="' + (cy - 6.5) + '" width="13" height="13" rx="1.5" fill="' + fill + '" stroke="#0f172a" stroke-width="2.2"/>';
-                    }
-                    if (shape === 'triangle') {
-                        return '<polygon points="' + cx + ',' + (cy - 7.5) + ' ' + (cx - 7.5) + ',' + (cy + 6.5) + ' ' + (cx + 7.5) + ',' + (cy + 6.5) + '" fill="' + fill + '" stroke="#0f172a" stroke-width="2.2"/>';
-                    }
-                    return '<polygon points="' + cx + ',' + (cy - 8) + ' ' + (cx + 7.5) + ',' + cy + ' ' + cx + ',' + (cy + 8) + ' ' + (cx - 7.5) + ',' + cy + '" fill="' + fill + '" stroke="#0f172a" stroke-width="2.2"/>';
-                }).join('');
-            }
-
-            if (cellSpec.kind === 'xor') {
-                const segs = cellSpec.segs;
-                let s = '<circle cx="35" cy="35" r="3" fill="#0f172a"/>';
-                if (segs[0]) s += '<line x1="35" y1="35" x2="35" y2="11" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>';
-                if (segs[1]) s += '<line x1="35" y1="35" x2="59" y2="35" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>';
-                if (segs[2]) s += '<line x1="35" y1="35" x2="35" y2="59" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>';
-                if (segs[3]) s += '<line x1="35" y1="35" x2="11" y2="35" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>';
-                if (segs[4]) s += '<line x1="18" y1="18" x2="52" y2="52" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/>';
-                if (segs[5]) s += '<line x1="52" y1="18" x2="18" y2="52" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/>';
-                return s;
-            }
-            return '';
-        }
-
-        function renderMatrixBoardSVG(grid) {
-            let cellsSVG = '';
-            for (let r = 0; r < 3; r++) {
-                for (let c = 0; c < 3; c++) {
-                    const x = 10 + c * 76;
-                    const y = 10 + r * 76;
-                    const isMissing = (r === 2 && c === 2);
-                    cellsSVG += '<g transform="translate(' + x + ',' + y + ')">' +
-                        '<rect x="0" y="0" width="70" height="70" rx="10" fill="' + (isMissing ? '#eff6ff' : '#ffffff') + '" stroke="' + (isMissing ? '#2563eb' : '#cbd5e1') + '" stroke-width="' + (isMissing ? '2.2' : '1.5') + '" ' + (isMissing ? 'stroke-dasharray="5,3"' : '') + '/>' +
-                        drawMatrixCellContent(isMissing ? null : grid[r][c]) +
-                        '</g>';
-                }
-            }
-            return '<svg viewBox="0 0 242 242" class="w-60 h-60 sm:w-72 sm:h-72">' + cellsSVG + '</svg>';
-        }
-
-        function renderMatrixOptionSVG(spec) {
-            return '<svg viewBox="0 0 70 70" class="w-20 h-20 sm:w-24 sm:h-24">' +
-                '<rect x="2" y="2" width="66" height="66" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>' +
-                drawMatrixCellContent(spec) +
-                '</svg>';
-        }
-
-        function generateRavenMatrixQuestion() {
-            const subType = randInt(1, 3);
-
-            if (subType === 1) {
-                const stepH = pickRandom([45, 90, 135, -45, -90]);
-                const stepV = pickRandom([45, 90, -45]);
-                const startA = randInt(0, 7) * 45;
-                const grid = [];
-                for (let r = 0; r < 3; r++) {
-                    const row = [];
-                    for (let c = 0; c < 3; c++) {
-                        const a1 = ((startA + c * stepH + r * stepV) % 360 + 360) % 360;
-                        row.push({ kind: 'clock', a1: a1 });
-                    }
-                    grid.push(row);
-                }
-                const correct = grid[2][2];
-                const angles = [0, 45, 90, 135, 180, 225, 270, 315].filter(function (a) { return a !== correct.a1; });
-                shuffleArray(angles);
-                const opts = [correct].concat(angles.slice(0, 5).map(function (a) { return { kind: 'clock', a1: a }; }));
-                shuffleArray(opts);
-                const correctIndex = opts.findIndex(function (o) { return o.a1 === correct.a1; });
-
-                return {
-                    type: 'matrix',
-                    promptKey: 'promptMatrix',
-                    visualSVG: renderMatrixBoardSVG(grid),
-                    optionsSVG: opts.map(renderMatrixOptionSVG),
-                    correctIndex: correctIndex,
-                    explanation: {
-                        vi: 'Theo từng hàng ngang, kim xoay thêm ' + stepH + '°; theo từng cột dọc, kim xoay thêm ' + stepV + '°. Ô cuối cùng có góc ' + correct.a1 + '°.',
-                        en: 'Across each row the hand rotates by ' + stepH + '°, and down each column by ' + stepV + '°, resulting in ' + correct.a1 + '° at the bottom-right.'
-                    }
-                };
-            }
-
-            if (subType === 2) {
-                const shapes = shuffleArray(['circle', 'square', 'triangle', 'diamond']).slice(0, 3);
-                const baseCounts = shuffleArray([1, 2, 3, 4]);
-                const rowOffsets = [0, 1, 2];
-                const filledRow = [true, false, true];
-                const grid = [];
-
-                for (let r = 0; r < 3; r++) {
-                    const row = [];
-                    for (let c = 0; c < 3; c++) {
-                        row.push({
-                            kind: 'shapes',
-                            shape: shapes[(r + c) % 3],
-                            count: Math.min(6, baseCounts[c] + rowOffsets[r]),
-                            filled: filledRow[(r + c) % 3]
-                        });
-                    }
-                    grid.push(row);
-                }
-
-                const correct = grid[2][2];
-                const used = new Set([correct.shape + '-' + correct.count + '-' + correct.filled]);
-                const distractors = [];
-                while (distractors.length < 5) {
-                    const cand = {
-                        kind: 'shapes',
-                        shape: pickRandom(['circle', 'square', 'triangle', 'diamond']),
-                        count: randInt(1, 6),
-                        filled: Math.random() < 0.5
-                    };
-                    const k = cand.shape + '-' + cand.count + '-' + cand.filled;
-                    if (!used.has(k)) {
-                        used.add(k);
-                        distractors.push(cand);
-                    }
-                }
-                const opts = [correct].concat(distractors);
-                shuffleArray(opts);
-                const correctIndex = opts.findIndex(function (o) {
-                    return o.shape === correct.shape && o.count === correct.count && o.filled === correct.filled;
-                });
-
-                return {
-                    type: 'matrix',
-                    promptKey: 'promptMatrix',
-                    visualSVG: renderMatrixBoardSVG(grid),
-                    optionsSVG: opts.map(renderMatrixOptionSVG),
-                    correctIndex: correctIndex,
-                    explanation: {
-                        vi: 'Mỗi hàng và cột chứa đủ 3 loại hình khối khác nhau, đồng thời số lượng hình tăng đều +1 qua từng hàng/cột. Ô trống cần ' + correct.count + ' hình.',
-                        en: 'Each row and column contains all 3 distinct shapes while the element count increments by +1 across rows and columns, requiring ' + correct.count + ' shapes.'
-                    }
-                };
-            }
-
-            const grid = [];
-            for (let r = 0; r < 3; r++) {
-                const s1 = Array.from({ length: 6 }, function () { return Math.random() < 0.5 ? 1 : 0; });
-                const s2 = Array.from({ length: 6 }, function () { return Math.random() < 0.5 ? 1 : 0; });
-                if (s1.every(function (v) { return v === 0; })) s1[0] = 1;
-                if (s2.every(function (v) { return v === 0; })) s2[1] = 1;
-                const s3 = s1.map(function (v, idx) { return v ^ s2[idx]; });
-                if (s3.every(function (v) { return v === 0; })) {
-                    s1[2] = 1;
-                    s2[2] = 0;
-                    s3[2] = 1;
-                }
-                grid.push([
-                    { kind: 'xor', segs: s1 },
-                    { kind: 'xor', segs: s2 },
-                    { kind: 'xor', segs: s3 }
-                ]);
-            }
-
-            const correct = grid[2][2];
-            const used = new Set([correct.segs.join('')]);
-            const distractors = [];
-            while (distractors.length < 5) {
-                const candSegs = Array.from({ length: 6 }, function () { return Math.random() < 0.5 ? 1 : 0; });
-                if (candSegs.every(function (v) { return v === 0; })) candSegs[0] = 1;
-                const k = candSegs.join('');
-                if (!used.has(k)) {
-                    used.add(k);
-                    distractors.push({ kind: 'xor', segs: candSegs });
-                }
-            }
-            const opts = [correct].concat(distractors);
-            shuffleArray(opts);
-            const correctIndex = opts.findIndex(function (o) { return o.segs.join('') === correct.segs.join(''); });
-
-            return {
-                type: 'matrix',
-                promptKey: 'promptMatrix',
-                visualSVG: renderMatrixBoardSVG(grid),
-                optionsSVG: opts.map(renderMatrixOptionSVG),
-                correctIndex: correctIndex,
-                explanation: {
-                    vi: 'Quy luật chồng hình loại trừ (XOR): Chồng ô thứ nhất và ô thứ hai của mỗi hàng, các nét trùng nhau bị triệt tiêu, chỉ giữ lại các nét xuất hiện ở một trong hai ô.',
-                    en: 'XOR Overlay Rule: Superimposing the 1st and 2nd cells in each row cancels out overlapping segments and keeps only non-overlapping segments.'
-                }
-            };
-        }
-
-        // --- 8. PROCEDURAL NUMBER SEQUENCE GENERATOR ---
-        function renderSequenceBoardSVG(seq) {
-            const boxes = seq.map(function (val) {
-                const isQ = (val === '?');
-                return '<div class="px-3.5 py-2.5 sm:px-5 sm:py-3.5 rounded-xl border-2 ' + (isQ ? 'border-blue-600 bg-blue-50 text-blue-600' : 'border-slate-300 bg-white text-slate-900') + ' font-black text-xl sm:text-3xl shadow-2xs min-w-[54px] sm:min-w-[68px] text-center">' + val + '</div>';
-            }).join('<span class="text-slate-400 font-bold text-lg">→</span>');
-
-            return '<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-2">' + boxes + '</div>';
-        }
-
-        function renderNumberOptionSVG(num) {
-            return '<span class="text-2xl sm:text-3xl font-black text-slate-900">' + num + '</span>';
-        }
-
-        function generateNumberSequenceQuestion() {
-            const patternType = randInt(1, 5);
-            let seq = [];
-            let answer = 0;
-            let expVi = '';
-            let expEn = '';
-
-            if (patternType === 1) {
-                const start = randInt(2, 15);
-                const d0 = randInt(2, 6);
-                const dd = randInt(2, 4);
-                seq = [start];
-                let cur = start;
-                let step = d0;
-                for (let i = 0; i < 5; i++) {
-                    cur += step;
-                    seq.push(cur);
-                    step += dd;
-                }
-                answer = seq[5];
-                seq[5] = '?';
-                expVi = 'Khoảng cách giữa hai số liên tiếp tăng dần thêm +' + dd + ' sau mỗi bước (bắt đầu từ +' + d0 + ').';
-                expEn = 'The difference between consecutive terms increases by +' + dd + ' at each step (starting at +' + d0 + ').';
-            } else if (patternType === 2) {
-                const a = randInt(2, 7);
-                const b = randInt(3, 9);
-                seq = [a, b];
-                for (let i = 2; i < 6; i++) {
-                    seq.push(seq[i - 1] + seq[i - 2]);
-                }
-                answer = seq[5];
-                seq[5] = '?';
-                expVi = 'Quy luật Fibonacci mở rộng: Mỗi số đứng sau bằng tổng của 2 số đứng liền trước nó (' + seq[3] + ' + ' + seq[4] + ' = ' + answer + ').';
-                expEn = 'Generalized Fibonacci rule: Each term equals the sum of the two preceding terms (' + seq[3] + ' + ' + seq[4] + ' = ' + answer + ').';
-            } else if (patternType === 3) {
-                const start = randInt(2, 6);
-                const add = randInt(1, 5);
-                seq = [start];
-                for (let i = 1; i < 6; i++) {
-                    seq.push(seq[i - 1] * 2 + add);
-                }
-                answer = seq[5];
-                seq[5] = '?';
-                expVi = 'Mỗi số tiếp theo được tính bằng công thức: (Số liền trước × 2) + ' + add + '.';
-                expEn = 'Each subsequent term follows the formula: (Previous term × 2) + ' + add + '.';
-            } else if (patternType === 4) {
-                const k = randInt(2, 5);
-                const c = randInt(-3, 7);
-                seq = [];
-                for (let n = k; n < k + 6; n++) {
-                    seq.push(n * n + c);
-                }
-                answer = seq[5];
-                seq[5] = '?';
-                expVi = 'Dãy số bình phương dịch chuyển: n² ' + (c >= 0 ? '+ ' + c : '- ' + Math.abs(c)) + ' với n tăng từ ' + k + ' đến ' + (k + 5) + '.';
-                expEn = 'Shifted square sequence: n² ' + (c >= 0 ? '+ ' + c : '- ' + Math.abs(c)) + ' for n from ' + k + ' to ' + (k + 5) + '.';
-            } else {
-                const s1 = randInt(3, 12);
-                const d1 = randInt(3, 8);
-                const s2 = randInt(40, 70);
-                const d2 = randInt(4, 9);
-                seq = [s1, s2, s1 + d1, s2 - d2, s1 + 2 * d1, s2 - 2 * d2];
-                answer = seq[5];
-                seq[5] = '?';
-                expVi = 'Dãy số đan xen 2 quy luật: Vị trí lẻ tăng thêm +' + d1 + ', vị trí chẵn giảm đi -' + d2 + '.';
-                expEn = 'Alternating dual sequence: Odd positions increase by +' + d1 + ', while even positions decrease by -' + d2 + '.';
-            }
-
-            const usedNums = new Set([answer]);
-            const distractors = [];
-            const offsets = [-12, -8, -5, -3, -2, -1, 1, 2, 3, 4, 6, 9, 14];
-            shuffleArray(offsets);
-            for (let i = 0; i < offsets.length && distractors.length < 5; i++) {
-                const cand = answer + offsets[i];
-                if (cand > 0 && !usedNums.has(cand)) {
-                    usedNums.add(cand);
-                    distractors.push(cand);
-                }
-            }
-
-            const allNums = [answer].concat(distractors);
-            shuffleArray(allNums);
-            const correctIndex = allNums.indexOf(answer);
-
-            return {
-                type: 'sequence',
-                promptKey: 'promptSequence',
-                visualSVG: renderSequenceBoardSVG(seq),
-                optionsSVG: allNums.map(renderNumberOptionSVG),
-                correctIndex: correctIndex,
-                explanation: { vi: expVi, en: expEn }
-            };
-        }
-
-        // --- 9. BUILD FULL 25-QUESTION EXAM ---
-        function buildFullExam() {
-            const exam = [];
-            for (let i = 0; i < 10; i++) exam.push(generatePaperFoldingQuestion());
-            for (let i = 0; i < 8; i++) exam.push(generateRavenMatrixQuestion());
-            for (let i = 0; i < 7; i++) exam.push(generateNumberSequenceQuestion());
-            return shuffleArray(exam);
-        }
-
-        // --- 10. SCREEN NAVIGATION & QUIZ RENDERING ---
-        function hideAllMainScreens() {
-            const screens = [
-                'welcome-screen',
-                'quiz-screen',
-                'analyzing-screen',
-                'teaser-screen',
-                'checkout-screen',
-                'result-screen'
-            ];
-            screens.forEach(function (id) {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.classList.add('hidden');
-                    el.classList.remove('flex');
-                }
-            });
-            document.getElementById('quiz-footer').classList.add('hidden');
-            document.getElementById('quiz-status-bar').classList.add('hidden');
-            document.getElementById('quiz-status-bar').classList.remove('flex');
-        }
-
-        function startQuiz() {
-            clearInterval(analyzingInterval);
-            clearInterval(paymentPollingInterval);
-            questions = buildFullExam();
-            currentIndex = 0;
-            userAnswers = new Array(questions.length).fill(null);
-            remainingSeconds = totalSeconds;
-            activeExamRecord = null;
-
-            hideAllMainScreens();
-            document.getElementById('ready-status-badge').classList.add('hidden');
-
-            document.getElementById('quiz-status-bar').classList.remove('hidden');
-            document.getElementById('quiz-status-bar').classList.add('flex');
-            document.getElementById('quiz-screen').classList.remove('hidden');
-            document.getElementById('quiz-screen').classList.add('flex');
-            document.getElementById('quiz-footer').classList.remove('hidden');
-
-            startTimer();
-            renderQuestion();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function startTimer() {
-            clearInterval(timerInterval);
-            updateTimerDisplay();
-            timerInterval = setInterval(function () {
-                remainingSeconds--;
-                updateTimerDisplay();
-                if (remainingSeconds <= 0) {
-                    clearInterval(timerInterval);
-                    submitQuiz();
-                }
-            }, 1000);
-        }
-
-        function updateTimerDisplay() {
-            const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
-            const secs = Math.max(0, remainingSeconds) % 60;
-            document.getElementById('timer-display').textContent =
-                String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-        }
-
-        function renderQuestion() {
-            const q = questions[currentIndex];
-            const total = questions.length;
-            const t = I18N[currentLang];
-
-            const pct = Math.round(((currentIndex + 1) / total) * 100);
-            document.getElementById('progress-fill').style.width = pct + '%';
-            document.getElementById('progress-badge').textContent = pct + '%';
-            document.getElementById('question-counter').textContent =
-                t.questionLabel + ' ' + (currentIndex + 1) + ' ' + t.ofLabel + ' ' + total;
-
-            document.getElementById('question-prompt').textContent = t[q.promptKey];
-            document.getElementById('visual-canvas').innerHTML = q.visualSVG;
-
-            const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-            const optionsGrid = document.getElementById('options-grid');
-            optionsGrid.innerHTML = '';
-
-            q.optionsSVG.forEach(function (optSVG, idx) {
-                const isSelected = userAnswers[currentIndex] === idx;
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.className = 'option-card ' + (isSelected ? 'selected' : '') + ' relative rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-4 flex items-center justify-center min-h-[120px] sm:min-h-[135px] focus:outline-none cursor-pointer';
-                card.innerHTML =
-                    '<span class="option-badge absolute left-3 sm:left-4 w-7 h-7 rounded-full bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center transition-colors">' +
-                    letters[idx] +
-                    '</span>' +
-                    '<div class="pl-6 flex items-center justify-center">' + optSVG + '</div>';
-                card.addEventListener('click', function () {
-                    selectOption(idx);
-                });
-                optionsGrid.appendChild(card);
-            });
-
-            document.getElementById('prev-btn').disabled = (currentIndex === 0);
-            const nextBtnText = document.getElementById('next-btn-text');
-            const nextBtn = document.getElementById('next-btn');
-
-            if (currentIndex === total - 1) {
-                nextBtnText.textContent = t.finishBtn;
-                nextBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
-                nextBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-            } else {
-                nextBtnText.textContent = t.nextBtn;
-                nextBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
-                nextBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
-            }
-
-            renderQuestionDots();
-        }
-
-        function renderQuestionDots() {
-            const dotsContainer = document.getElementById('question-dots');
-            dotsContainer.innerHTML = '';
-            questions.forEach(function (_, idx) {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                const isCurrent = idx === currentIndex;
-                const isAnswered = userAnswers[idx] !== null;
-
-                let cls = 'w-2.5 h-2.5 rounded-full transition-all cursor-pointer ';
-                if (isCurrent) cls += 'bg-blue-600 scale-125 ring-2 ring-blue-200';
-                else if (isAnswered) cls += 'bg-blue-300 hover:bg-blue-400';
-                else cls += 'bg-slate-200 hover:bg-slate-300';
-
-                dot.className = cls;
-                dot.title = (currentLang === 'vi' ? 'Câu ' : 'Question ') + (idx + 1);
-                dot.addEventListener('click', function () {
-                    currentIndex = idx;
-                    renderQuestion();
-                });
-                dotsContainer.appendChild(dot);
-            });
-        }
-
-        function selectOption(optionIdx) {
-            userAnswers[currentIndex] = optionIdx;
-            renderQuestion();
-        }
-
-        function handlePrev() {
-            if (currentIndex > 0) {
-                currentIndex--;
-                renderQuestion();
-            }
-        }
-
-        function handleNext() {
-            if (currentIndex < questions.length - 1) {
-                currentIndex++;
-                renderQuestion();
-            } else {
-                const unansweredCount = userAnswers.filter(function (a) { return a === null; }).length;
-                if (unansweredCount > 0) {
-                    openModal(
-                        currentLang === 'vi' ? 'Xác nhận hoàn thành bài thi?' : 'Submit your test?',
-                        currentLang === 'vi'
-                            ? 'Bạn còn ' + unansweredCount + ' câu chưa chọn đáp án. Bạn có muốn nộp bài và phân tích kết quả ngay bây giờ không?'
-                            : 'You still have ' + unansweredCount + ' unanswered question(s). Do you want to finish and score now?',
-                        submitQuiz
-                    );
-                } else {
-                    submitQuiz();
-                }
-            }
-        }
-
-        // --- 11. BUILD EXAM RECORD & 3-STEP PAYWALL FLOW ---
-        function buildExamRecord() {
-            const total = questions.length;
-            let correctCount = 0;
-            const categoryStats = {
-                paper: { correct: 0, total: 0 },
-                matrix: { correct: 0, total: 0 },
-                sequence: { correct: 0, total: 0 }
-            };
-
-            const detailedQuestions = questions.map(function (q, idx) {
-                const uAns = userAnswers[idx];
-                const isCorrect = uAns === q.correctIndex;
-                if (isCorrect) correctCount++;
-
-                if (categoryStats[q.type]) {
-                    categoryStats[q.type].total++;
-                    if (isCorrect) categoryStats[q.type].correct++;
-                }
-
-                return {
-                    type: q.type,
-                    promptKey: q.promptKey,
-                    visualSVG: q.visualSVG,
-                    correctOptionSVG: q.optionsSVG[q.correctIndex],
-                    userAnswer: uAns,
-                    correctIndex: q.correctIndex,
-                    explanation: q.explanation
-                };
-            });
-
-            // Pure Linear Accuracy IQ Score (0/25 -> 60, 25/25 -> 145)
-            const iqScore = Math.round(60 + (correctCount / total) * 85);
-            const timeSpent = Math.max(1, totalSeconds - remainingSeconds);
-            const examCode = generateExamCode();
-
-            return {
-                exam_code: examCode,
-                status: 'pending',
-                amount: PAYMENT_CONFIG.amount,
-                iq_score: iqScore,
-                correct_count: correctCount,
-                total_questions: total,
-                time_spent: timeSpent,
-                category_stats: categoryStats,
-                questions_data: detailedQuestions,
-                created_at: new Date().toISOString()
-            };
-        }
-
-        async function submitQuiz() {
-            clearInterval(timerInterval);
-            closeModal();
-
-            activeExamRecord = buildExamRecord();
-            saveExamRecordToDB(activeExamRecord);
-            startAnalyzingStep();
-        }
-
-        function startAnalyzingStep() {
-            hideAllMainScreens();
-            document.getElementById('ready-status-badge').classList.remove('hidden');
-            document.getElementById('ana-exam-code').textContent = activeExamRecord.exam_code;
-
-            const screen = document.getElementById('analyzing-screen');
-            screen.classList.remove('hidden');
-            screen.classList.add('flex');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            const fillEl = document.getElementById('ana-progress-fill');
-            const pctEl = document.getElementById('ana-percent-text');
-            const statusEl = document.getElementById('ana-status-label');
-
-            [1, 2, 3].forEach(function (num) {
-                const icon = document.getElementById('ana-icon-' + num);
-                const sub = document.getElementById('ana-sub-' + num);
-                icon.className = 'w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center font-bold text-sm transition-colors';
-                icon.textContent = String(num);
-                sub.textContent = currentLang === 'vi' ? 'Đang xử lý...' : 'Processing...';
-                sub.className = 'text-xs text-slate-400';
-            });
-
-            let progress = 0;
-            clearInterval(analyzingInterval);
-            analyzingInterval = setInterval(function () {
-                progress += 2;
-                if (progress > 100) progress = 100;
-
-                fillEl.style.width = progress + '%';
-                pctEl.textContent = progress + '%';
-
-                if (progress >= 25) {
-                    markStepDone(1, currentLang === 'vi' ? 'Đã rà soát 25/25 câu trả lời' : 'Reviewed 25/25 answers');
-                    statusEl.textContent = currentLang === 'vi' ? 'Phân tích mô hình tư duy...' : 'Analyzing cognitive patterns...';
-                }
-                if (progress >= 60) {
-                    markStepDone(2, currentLang === 'vi' ? 'Hoàn tất phân tích tư duy không gian & logic' : 'Cognitive pattern analysis complete');
-                    statusEl.textContent = currentLang === 'vi' ? 'Lưu trữ hồ sơ & Tính toán IQ chuẩn...' : 'Saving record & Calculating IQ...';
-                }
-                if (progress >= 92) {
-                    markStepDone(3, currentLang === 'vi' ? 'Đã lưu mã hồ sơ ' + activeExamRecord.exam_code : 'Saved code ' + activeExamRecord.exam_code);
-                    statusEl.textContent = currentLang === 'vi' ? 'Hoàn tất phân tích!' : 'Analysis complete!';
-                }
-
-                if (progress >= 100) {
-                    clearInterval(analyzingInterval);
-                    setTimeout(function () {
-                        showTeaserStep();
-                    }, 350);
-                }
-            }, 60);
-        }
-
-        function markStepDone(stepNum, doneText) {
-            const icon = document.getElementById('ana-icon-' + stepNum);
-            const sub = document.getElementById('ana-sub-' + stepNum);
-            if (!icon.classList.contains('bg-emerald-100')) {
-                icon.className = 'w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-extrabold text-sm transition-colors';
-                icon.textContent = '✓';
-                sub.textContent = doneText;
-                sub.className = 'text-xs font-semibold text-emerald-600';
-            }
-        }
-
-        function showTeaserStep() {
-            hideAllMainScreens();
-            document.getElementById('teaser-exam-code').textContent = activeExamRecord.exam_code;
-            const screen = document.getElementById('teaser-screen');
-            screen.classList.remove('hidden');
-            screen.classList.add('flex');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function buildDynamicQRUrl(examCode) {
-            const amount = PAYMENT_CONFIG.amount || 19000;
-            const acc = PAYMENT_CONFIG.accountNumber;
-            const bank = PAYMENT_CONFIG.bankId;
-            const name = PAYMENT_CONFIG.accountName;
-
-            // VietQR API automatically embeds accountNumber, amount & transfer memo (examCode)
-            if (bank && acc) {
-                return 'https://img.vietqr.io/image/' + encodeURIComponent(bank) + '-' + encodeURIComponent(acc) +
-                    '-compact2.png?amount=' + encodeURIComponent(amount) +
-                    '&addInfo=' + encodeURIComponent(examCode) +
-                    '&accountName=' + encodeURIComponent(name);
-            }
-            const qrPayload = 'STK: ' + acc + ' | Ten: ' + name + ' | So tien: ' + amount + ' | Noi dung: ' + examCode;
-            return 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=' + encodeURIComponent(qrPayload);
-        }
-
-        function showCheckoutStep() {
-            if (!activeExamRecord) return;
-            hideAllMainScreens();
-            clearInterval(paymentPollingInterval);
-
-            const code = activeExamRecord.exam_code;
-            const formattedPrice = formatVND(PAYMENT_CONFIG.amount);
-
-            document.getElementById('pay-exam-code').textContent = code;
-            document.getElementById('pay-acc-name').textContent = PAYMENT_CONFIG.accountName;
-            document.getElementById('pay-acc-num').textContent = PAYMENT_CONFIG.accountNumber;
-            document.getElementById('pay-amount-text').textContent = formattedPrice;
-            document.getElementById('pay-price-display').textContent = formattedPrice;
-            document.getElementById('pay-transfer-code').textContent = code;
-
-            const qrImg = document.getElementById('payment-qr-img');
-            const fallbackGenericQR = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=' +
-                encodeURIComponent('TK: ' + PAYMENT_CONFIG.accountNumber + ' | So tien: ' + PAYMENT_CONFIG.amount + ' | Noi dung: ' + code);
-
-            qrImg.onerror = function () {
-                this.onerror = null;
-                this.src = fallbackGenericQR;
-            };
-            qrImg.src = buildDynamicQRUrl(code);
-
-            const confirmBtn = document.getElementById('confirm-paid-btn');
-            confirmBtn.disabled = false;
-            document.getElementById('confirm-paid-text').textContent = currentLang === 'vi'
-                ? 'Tôi đã chuyển khoản • Kiểm tra & Mở khóa'
-                : 'I have transferred • Verify & Unlock';
-            document.getElementById('payment-status-msg').textContent = currentLang === 'vi'
-                ? 'Đang chờ xác nhận giao dịch tự động từ SePay...'
-                : 'Waiting for automatic SePay transaction confirmation...';
-
-            const screen = document.getElementById('checkout-screen');
-            screen.classList.remove('hidden');
-            screen.classList.add('flex');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            // Start polling Supabase every 3 seconds for automatic unlock
-            startPaymentPolling(code);
-        }
-
-        function startPaymentPolling(examCode) {
-            clearInterval(paymentPollingInterval);
-            paymentPollingInterval = setInterval(async function () {
-                const isPaid = await checkExamPaidStatusFromDB(examCode);
-                if (isPaid) {
-                    clearInterval(paymentPollingInterval);
-                    if (activeExamRecord) activeExamRecord.status = 'paid';
-                    renderUnlockedReportFromRecord(activeExamRecord);
-                }
-            }, 3000);
-        }
-
-        async function handleManualCheckPayment() {
-            if (!activeExamRecord) return;
-            const confirmBtn = document.getElementById('confirm-paid-btn');
-            const btnText = document.getElementById('confirm-paid-text');
-            const statusMsg = document.getElementById('payment-status-msg');
-            const code = activeExamRecord.exam_code;
-
-            confirmBtn.disabled = true;
-            btnText.textContent = currentLang === 'vi' ? 'Đang kiểm tra giao dịch...' : 'Verifying payment...';
-            statusMsg.textContent = currentLang === 'vi'
-                ? 'Đang đối soát nội dung "' + code + '" trên hệ thống...'
-                : 'Checking memo "' + code + '"...';
-
-            const isPaidRemote = await checkExamPaidStatusFromDB(code);
-            if (isPaidRemote) {
-                clearInterval(paymentPollingInterval);
-                activeExamRecord.status = 'paid';
-                renderUnlockedReportFromRecord(activeExamRecord);
-                return;
-            }
-
-            // If Supabase is not configured yet, allow smooth local demo unlock
-            if (!hasSupabaseConfigured()) {
-                setTimeout(async function () {
-                    clearInterval(paymentPollingInterval);
-                    await markExamPaidInDB(code);
-                    renderUnlockedReportFromRecord(activeExamRecord);
-                }, 1400);
-                return;
-            }
-
-            // If Supabase IS configured, keep waiting for real SePay webhook confirmation
-            setTimeout(function () {
-                confirmBtn.disabled = false;
-                btnText.textContent = currentLang === 'vi'
-                    ? 'Tôi đã chuyển khoản • Kiểm tra & Mở khóa'
-                    : 'I have transferred • Verify & Unlock';
-                statusMsg.textContent = currentLang === 'vi'
-                    ? 'Hệ thống đang chờ SePay ghi nhận giao dịch "' + code + '" (thường mất 3–10 giây sau khi chuyển)...'
-                    : 'Still awaiting SePay webhook for "' + code + '" (usually takes 3–10s after transfer)...';
-            }, 1200);
-        }
-
-        // --- 12. RENDER UNLOCKED REPORT FROM RECORD ---
-        function renderUnlockedReportFromRecord(record) {
-            if (!record) return;
-            activeExamRecord = record;
-            clearInterval(paymentPollingInterval);
-
-            const total = record.total_questions || 25;
-            const correctCount = record.correct_count || 0;
-            const iqScore = record.iq_score || 60;
-            const timeSpent = record.time_spent || 0;
-
-            const mins = Math.floor(timeSpent / 60);
-            const secs = timeSpent % 60;
-            const formattedTime = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-            const accuracyPct = Math.round((correctCount / total) * 100);
-
-            let classification = '';
-            let desc = '';
-            let percentile = '';
-
-            if (correctCount >= 23) {
-                classification = currentLang === 'vi' ? 'Thiên tài / Xuất chúng (Top 0.5%)' : 'Genius / Exceptional (Top 0.5%)';
-                percentile = 'Top 0.5%';
-                desc = currentLang === 'vi'
-                    ? 'Khả năng suy luận không gian đa chiều và nhận diện quy luật logic của bạn đạt ngưỡng xuất sắc hiếm có.'
-                    : 'Your multidimensional spatial reasoning and abstract pattern recognition are at an exceptionally rare level.';
-            } else if (correctCount >= 19) {
-                classification = currentLang === 'vi' ? 'Trí tuệ vượt trội (Top 2%)' : 'Superior Intelligence (Top 2%)';
-                percentile = 'Top 2%';
-                desc = currentLang === 'vi'
-                    ? 'Bạn sở hữu tư duy phân tích sắc bén và khả năng giải quyết vấn đề trừu tượng vượt trội hơn 98% dân số.'
-                    : 'You possess sharp analytical thinking and abstract problem-solving abilities outperforming 98% of the population.';
-            } else if (correctCount >= 15) {
-                classification = currentLang === 'vi' ? 'Trên mức trung bình (Top 15%)' : 'Above Average (Top 15%)';
-                percentile = 'Top 15%';
-                desc = currentLang === 'vi'
-                    ? 'Nền tảng tư duy logic, hình học không gian và nhận diện quy luật của bạn vững vàng hơn đa số mọi người.'
-                    : 'Your logical reasoning, spatial visualization, and pattern recognition skills are stronger than most people.';
-            } else if (correctCount >= 10) {
-                classification = currentLang === 'vi' ? 'Trí tuệ trung bình chuẩn (Top 50%)' : 'Average Intelligence (Top 50%)';
-                percentile = 'Top 50%';
-                desc = currentLang === 'vi'
-                    ? 'Chỉ số IQ của bạn nằm đúng trong ngưỡng tiêu chuẩn phổ biến của dân số trưởng thành.'
-                    : 'Your IQ score falls right within the standard adult population range.';
-            } else if (correctCount >= 5) {
-                classification = currentLang === 'vi' ? 'Dưới mức trung bình (Top 75%)' : 'Below Average (Top 75%)';
-                percentile = 'Top 75%';
-                desc = currentLang === 'vi'
-                    ? 'Bạn đã nắm được một số quy luật cơ bản. Hãy luyện tập thêm các dạng gấp giấy và ma trận để cải thiện điểm số!'
-                    : 'You grasped several basic patterns. Practice more paper-folding and matrix puzzles to boost your score!';
-            } else {
-                classification = currentLang === 'vi' ? 'Cần rèn luyện thêm (Dưới mức chuẩn)' : 'Needs Practice (Below Standard)';
-                percentile = correctCount === 0
-                    ? (currentLang === 'vi' ? 'Cần rèn luyện' : 'Needs Practice')
-                    : (currentLang === 'vi' ? 'Dưới chuẩn' : 'Below Standard');
-                desc = currentLang === 'vi'
-                    ? 'Bài kiểm tra chưa phản ánh hết năng lực hoặc bạn bỏ qua nhiều câu. Hãy xem lời giải bên dưới và thử lại đề mới nhé!'
-                    : 'This attempt had very few correct answers. Review the step-by-step explanations below and try a fresh test!';
-            }
-
-            const t = I18N[currentLang];
-            document.getElementById('result-exam-code').textContent = record.exam_code;
-            document.getElementById('final-iq-score').textContent = iqScore;
-            document.getElementById('iq-classification').textContent = classification;
-            document.getElementById('iq-description').textContent = desc;
-            document.getElementById('stat-correct').textContent = correctCount + ' / ' + total;
-            document.getElementById('stat-accuracy').textContent = accuracyPct + '%';
-            document.getElementById('stat-percentile').textContent = percentile;
-            document.getElementById('stat-time-note').textContent = t.timeNotePrefix + ' ' + formattedTime;
-
-            const cStats = record.category_stats || {
-                paper: { correct: 0, total: 10 },
-                matrix: { correct: 0, total: 8 },
-                sequence: { correct: 0, total: 7 }
-            };
-            const labelsMap = {
-                paper: t.catPaper,
-                matrix: t.catMatrix,
-                sequence: t.catSequence
-            };
-
-            document.getElementById('category-breakdown').innerHTML = ['paper', 'matrix', 'sequence'].map(function (key) {
-                const cat = cStats[key] || { correct: 0, total: 0 };
-                const pct = cat.total > 0 ? Math.round((cat.correct / cat.total) * 100) : 0;
-                return '<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2">' +
-                    '<div class="flex items-start justify-between gap-2 text-xs font-bold text-slate-700 leading-snug">' +
-                    '<span>' + labelsMap[key] + '</span>' +
-                    '<span class="text-blue-600 whitespace-nowrap shrink-0">' + cat.correct + '/' + cat.total + ' (' + pct + '%)</span>' +
-                    '</div>' +
-                    '<div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">' +
-                    '<div class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width: ' + pct + '%"></div>' +
-                    '</div>' +
-                    '</div>';
-            }).join('');
-
-            const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-            const qList = record.questions_data || [];
-            document.getElementById('review-list').innerHTML = qList.map(function (q, idx) {
-                const uAns = q.userAnswer;
-                const isCorrect = uAns === q.correctIndex;
-                const statusBadge = isCorrect
-                    ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold shrink-0">✓ ' + (currentLang === 'vi' ? 'Đúng' : 'Correct') + '</span>'
-                    : '<span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold shrink-0">✕ ' + (currentLang === 'vi' ? 'Sai' : 'Incorrect') + '</span>';
-
-                return '<div class="rounded-2xl border ' + (isCorrect ? 'border-slate-200' : 'border-red-200 bg-red-50/10') + ' bg-white p-5">' +
-                    '<div class="flex items-start justify-between gap-3 mb-3">' +
-                    '<span class="font-extrabold text-slate-900 text-sm sm:text-base">' + t.questionLabel + ' ' + (idx + 1) + ': ' + t[q.promptKey] + '</span>' +
-                    statusBadge +
-                    '</div>' +
-                    '<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">' +
-                    '<div class="md:col-span-5 bg-[#f1f6fd] rounded-xl p-3 flex items-center justify-center">' + q.visualSVG + '</div>' +
-                    '<div class="md:col-span-7 flex flex-col gap-3">' +
-                    '<div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">' +
-                    '<span class="px-3 py-1.5 rounded-lg bg-slate-100 font-semibold text-slate-700">' + t.yourAnswer + ' <strong>' + (uAns !== null && uAns !== undefined ? letters[uAns] : t.unanswered) + '</strong></span>' +
-                    '<span class="px-3 py-1.5 rounded-lg bg-emerald-50 font-semibold text-emerald-700">' + t.correctAnswer + ' <strong>' + letters[q.correctIndex] + '</strong></span>' +
-                    '</div>' +
-                    '<div class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/70">' +
-                    '<div class="w-16 h-16 shrink-0 flex items-center justify-center bg-white rounded-lg border border-slate-200 p-1">' + q.correctOptionSVG + '</div>' +
-                    '<p class="text-xs sm:text-sm text-slate-600 leading-relaxed"><strong class="text-slate-900">' + (currentLang === 'vi' ? 'Giải thích:' : 'Explanation:') + '</strong> ' + q.explanation[currentLang] + '</p>' +
-                    '</div>' +
-                    '</div>' +
-                    '</div>' +
-                    '</div>';
-            }).join('');
-
-            hideAllMainScreens();
-            document.getElementById('ready-status-badge').classList.remove('hidden');
-            document.getElementById('result-screen').classList.remove('hidden');
-            document.getElementById('result-screen').classList.add('flex');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // --- 13. EXAM CODE LOOKUP HANDLER ---
-        async function handleLookupSubmit(e) {
-            e.preventDefault();
-            const inputEl = document.getElementById('lookup-code-input');
-            const feedbackEl = document.getElementById('lookup-feedback');
-            const submitBtn = document.getElementById('lookup-submit-btn');
-
-            const rawCode = inputEl.value.trim().toUpperCase();
-            if (!rawCode) {
-                feedbackEl.textContent = currentLang === 'vi' ? 'Vui lòng nhập mã số bài thi (VD: IQ849210).' : 'Please enter an exam code (e.g., IQ849210).';
-                feedbackEl.className = 'mt-2.5 text-xs font-semibold text-red-600';
-                feedbackEl.classList.remove('hidden');
-                return;
-            }
-
-            submitBtn.disabled = true;
-            feedbackEl.textContent = currentLang === 'vi' ? 'Đang tìm kiếm hồ sơ "' + rawCode + '"...' : 'Searching for "' + rawCode + '"...';
-            feedbackEl.className = 'mt-2.5 text-xs font-semibold text-blue-600';
-            feedbackEl.classList.remove('hidden');
-
-            const record = await fetchExamRecordFromDB(rawCode);
-            submitBtn.disabled = false;
-
-            if (!record) {
-                feedbackEl.textContent = currentLang === 'vi'
-                    ? 'Không tìm thấy mã bài thi "' + rawCode + '". Vui lòng kiểm tra lại chính xác mã số.'
-                    : 'Exam code "' + rawCode + '" not found. Please check your code.';
-                feedbackEl.className = 'mt-2.5 text-xs font-semibold text-red-600';
-                return;
-            }
-
-            feedbackEl.classList.add('hidden');
-            activeExamRecord = record;
-
-            if (record.status === 'paid') {
-                renderUnlockedReportFromRecord(record);
-            } else {
-                showCheckoutStep();
-            }
-        }
-
-        // --- 14. MODAL, LANGUAGE & CLIPBOARD ---
-        function applyTranslations() {
-            const t = I18N[currentLang];
-            document.querySelectorAll('[data-i18n]').forEach(function (el) {
-                const key = el.getAttribute('data-i18n');
-                if (t[key]) el.textContent = t[key];
-            });
-        }
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'vi' ? 'en' : 'vi';
-            applyTranslations();
-            if (!document.getElementById('quiz-screen').classList.contains('hidden')) {
-                renderQuestion();
-            } else if (!document.getElementById('result-screen').classList.contains('hidden') && activeExamRecord) {
-                renderUnlockedReportFromRecord(activeExamRecord);
-            }
-        }
-
-        function copyTextWithFeedback(textToCopy, btnEl) {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = textToCopy;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            if (btnEl) {
-                const orig = btnEl.textContent;
-                btnEl.textContent = currentLang === 'vi' ? 'Đã chép ✓' : 'Copied ✓';
-                setTimeout(function () { btnEl.textContent = orig; }, 1800);
-            }
-        }
-
-        function copyShareResult() {
-            const iq = document.getElementById('final-iq-score').textContent;
-            const correct = document.getElementById('stat-correct').textContent;
-            const code = activeExamRecord ? activeExamRecord.exam_code : '';
-            const text = currentLang === 'vi'
-                ? '🧠 Tôi vừa đạt chỉ số IQ ' + iq + ' (Đúng ' + correct + ' câu • Mã hồ sơ: ' + code + ') trên iQtest!'
-                : '🧠 I just scored an IQ of ' + iq + ' (' + correct + ' correct • Code: ' + code + ') on iQtest!';
-
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            const btnSpan = document.getElementById('share-btn-text');
-            btnSpan.textContent = I18N[currentLang].copiedBtn;
-            setTimeout(function () {
-                btnSpan.textContent = I18N[currentLang].shareBtn;
-            }, 2000);
-        }
-
-        function openModal(title, desc, onConfirm) {
-            document.getElementById('modal-title').textContent = title;
-            document.getElementById('modal-desc').textContent = desc;
-            document.getElementById('modal-cancel').textContent = currentLang === 'vi' ? 'Tiếp tục làm' : 'Keep Working';
-            document.getElementById('modal-confirm').textContent = currentLang === 'vi' ? 'Đồng ý' : 'Confirm';
-            pendingModalAction = onConfirm;
-            const modal = document.getElementById('confirm-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('confirm-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            pendingModalAction = null;
-        }
-
-        function resetToHome() {
-            clearInterval(timerInterval);
-            clearInterval(analyzingInterval);
-            clearInterval(paymentPollingInterval);
-            closeModal();
-            hideAllMainScreens();
-            document.getElementById('ready-status-badge').classList.remove('hidden');
-            document.getElementById('welcome-screen').classList.remove('hidden');
-        }
-
-        // --- 15. INITIALIZATION ---
-        document.addEventListener('DOMContentLoaded', function () {
-            document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
-            document.getElementById('retake-btn').addEventListener('click', startQuiz);
-            document.getElementById('prev-btn').addEventListener('click', handlePrev);
-            document.getElementById('next-btn').addEventListener('click', handleNext);
-            document.getElementById('lang-btn').addEventListener('click', toggleLanguage);
-            document.getElementById('share-btn').addEventListener('click', copyShareResult);
-            document.getElementById('lookup-form').addEventListener('submit', handleLookupSubmit);
-
-            // Paywall Flow & Copy Buttons
-            document.getElementById('unlock-cta-btn').addEventListener('click', showCheckoutStep);
-            document.getElementById('confirm-paid-btn').addEventListener('click', handleManualCheckPayment);
-            document.getElementById('copy-exam-btn').addEventListener('click', function () {
-                if (activeExamRecord) copyTextWithFeedback(activeExamRecord.exam_code, this);
-            });
-            document.getElementById('copy-acc-btn').addEventListener('click', function () {
-                copyTextWithFeedback(PAYMENT_CONFIG.accountNumber, this);
-            });
-            document.getElementById('copy-amount-btn').addEventListener('click', function () {
-                copyTextWithFeedback(String(PAYMENT_CONFIG.amount), this);
-            });
-            document.getElementById('copy-code-btn').addEventListener('click', function () {
-                if (activeExamRecord) copyTextWithFeedback(activeExamRecord.exam_code, this);
-            });
-            document.getElementById('copy-result-code-btn').addEventListener('click', function () {
-                if (activeExamRecord) copyTextWithFeedback(activeExamRecord.exam_code, this);
-            });
-
-            document.getElementById('modal-cancel').addEventListener('click', closeModal);
-            document.getElementById('modal-confirm').addEventListener('click', function () {
-                if (pendingModalAction) pendingModalAction();
-                closeModal();
-            });
-            document.getElementById('logo-btn').addEventListener('click', function () {
-                if (!document.getElementById('quiz-screen').classList.contains('hidden')) {
-                    openModal(
-                        currentLang === 'vi' ? 'Thoát bài kiểm tra?' : 'Exit current test?',
-                        currentLang === 'vi' ? 'Tiến trình làm bài hiện tại sẽ không được lưu.' : 'Your current progress will be lost.',
-                        resetToHome
-                    );
-                } else {
-                    resetToHome();
-                }
-            });
-
-            applyTranslations();
+      }, 90);
+    }
+
+    function markAnalyzeStep(stepId) {
+      const el = document.getElementById(stepId);
+      el.classList.remove("bg-slate-50", "border-slate-100");
+      el.classList.add("bg-emerald-50", "border-emerald-200");
+      el.querySelector("span").classList.remove("bg-slate-200", "text-slate-500");
+      el.querySelector("span").classList.add("bg-emerald-600", "text-white");
+      el.querySelector("span").textContent = "✓";
+    }
+
+    async function saveRecordToSupabase(record) {
+      try {
+        await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(record)
         });
-    })();
-    </script>
+      } catch (e) {
+        console.warn("Supabase insert fallback to local:", e);
+      }
+    }
+
+    async function fetchRecordFromSupabase(examCode) {
+      try {
+        const res = await fetch(
+          `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?exam_code=eq.${encodeURIComponent(examCode)}&select=*`,
+          {
+            headers: {
+              apikey: SUPABASE_CONFIG.anonKey,
+              Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`
+            }
+          }
+        );
+        if (res.ok) {
+          const rows = await res.json();
+          if (rows && rows.length > 0) return rows[0];
+        }
+      } catch (e) {
+        console.warn("Supabase fetch error:", e);
+      }
+      const local = localStorage.getItem(`iq_record_${examCode}`);
+      return local ? JSON.parse(local) : null;
+    }
+
+    // =========================================================================
+    // 5. THANH TOÁN QR & KIỂM TRA GIAO DỊCH SEPAY REALTIME
+    // =========================================================================
+    function goToPayment() {
+      if (!activeExamRecord) return;
+      const code = activeExamRecord.exam_code;
+
+      document.getElementById("pay-memo-display").textContent = code;
+      document.getElementById("summary-exam-code").textContent = code;
+      document.getElementById("summary-inline-code").textContent = code;
+      document.getElementById("payment-feedback").classList.add("hidden");
+
+      // Sinh QR động kèm sẵn số tiền 19.000 và nội dung chuyển khoản = mã số bài thi
+      let qrUrl = "";
+      if (PAYMENT_CONFIG.sepayBankId && PAYMENT_CONFIG.sepayBankAccount) {
+        document.getElementById("pay-account-display").textContent = `${PAYMENT_CONFIG.sepayBankId} - ${PAYMENT_CONFIG.sepayBankAccount}`;
+        qrUrl = `https://img.vietqr.io/image/${PAYMENT_CONFIG.sepayBankId}-${PAYMENT_CONFIG.sepayBankAccount}-compact2.png?amount=${PAYMENT_CONFIG.amount}&addInfo=${encodeURIComponent(code)}&accountName=${encodeURIComponent(PAYMENT_CONFIG.accountName)}`;
+      } else {
+        document.getElementById("pay-account-display").textContent = PAYMENT_CONFIG.momoAccount;
+        const qrPayload = `MOMO|${PAYMENT_CONFIG.momoAccount}|${PAYMENT_CONFIG.amount}|${code}`;
+        qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(qrPayload)}`;
+      }
+      document.getElementById("payment-qr-img").src = qrUrl;
+
+      showView("view-payment");
+      startPollingPaymentStatus(code);
+    }
+
+    function startPollingPaymentStatus(examCode) {
+      stopPolling();
+      pollingInterval = setInterval(async () => {
+        const latest = await fetchRecordFromSupabase(examCode);
+        if (latest && latest.status === "paid") {
+          stopPolling();
+          activeExamRecord = latest;
+          localStorage.setItem(`iq_record_${examCode}`, JSON.stringify(latest));
+          renderUnlockedResult(latest);
+        }
+      }, 3000);
+    }
+
+    function stopPolling() {
+      if (pollingInterval) {
+        clearInterval(pollingInterval);
+        pollingInterval = null;
+      }
+    }
+
+    async function manualVerifyPayment() {
+      if (!activeExamRecord) return;
+      const btn = document.getElementById("btn-manual-check");
+      const fb = document.getElementById("payment-feedback");
+      btn.disabled = true;
+      btn.textContent = "Đang đối soát giao dịch...";
+
+      const latest = await fetchRecordFromSupabase(activeExamRecord.exam_code);
+      btn.disabled = false;
+      btn.textContent = "Tôi đã chuyển khoản • Kiểm tra ngay";
+
+      if (latest && latest.status === "paid") {
+        stopPolling();
+        activeExamRecord = latest;
+        renderUnlockedResult(latest);
+      } else {
+        fb.textContent = `Chưa ghi nhận giao dịch cho mã ${activeExamRecord.exam_code}. Vui lòng kiểm tra đúng nội dung chuyển khoản "${activeExamRecord.exam_code}" và số tiền 19.000đ, sau đó đợi 5–10 giây để ngân hàng đồng bộ.`;
+        fb.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 6. TRA CỨU MÃ SỐ & HIỂN THỊ BÁO CÁO ĐÃ MỞ KHÓA
+    // =========================================================================
+    async function lookupResult() {
+      const input = document.getElementById("lookup-code-input");
+      const errEl = document.getElementById("lookup-error");
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        errEl.textContent = "Vui lòng nhập mã số bài thi (ví dụ: IQ849210).";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      const btn = document.getElementById("lookup-btn");
+      btn.textContent = "Đang tìm...";
+      btn.disabled = true;
+
+      const record = await fetchRecordFromSupabase(code);
+      btn.textContent = "Tra cứu";
+      btn.disabled = false;
+
+      if (!record) {
+        errEl.textContent = `Không tìm thấy hồ sơ bài thi nào có mã "${code}". Vui lòng kiểm tra lại.`;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      activeExamRecord = record;
+      if (record.status === "paid") {
+        renderUnlockedResult(record);
+      } else {
+        goToPayment();
+      }
+    }
+
+    function renderUnlockedResult(record) {
+      document.getElementById("res-exam-code").textContent = record.exam_code;
+      document.getElementById("res-iq-score").textContent = record.iq_score;
+      document.getElementById("res-correct-count").textContent = `${record.correct_count}/${record.total_questions}`;
+
+      const mins = String(Math.floor((record.time_spent || 0) / 60)).padStart(2, "0");
+      const secs = String((record.time_spent || 0) % 60).padStart(2, "0");
+      document.getElementById("res-time-spent").textContent = `${mins}:${secs}`;
+
+      let rankLabel = "Mức trung bình chuẩn";
+      let percentile = "55%";
+      let desc = "Bạn sở hữu khả năng xử lý thông tin ổn định và giải quyết tốt các quy luật logic cơ bản.";
+      if (record.iq_score >= 130) {
+        rankLabel = "Tư duy thiên tài (Top 2% dân số)";
+        percentile = "98%";
+        desc = "Khả năng suy luận trừu tượng, nhận diện quy luật không gian và tốc độ xử lý logic của bạn đạt ngưỡng xuất sắc.";
+      } else if (record.iq_score >= 115) {
+        rankLabel = "Trí tuệ vượt trội (Top 10% dân số)";
+        percentile = "90%";
+        desc = "Bạn có tư duy phân tích sắc bén, nhạy bén với cấu trúc hình học và chuỗi quy luật phức tạp.";
+      } else if (record.iq_score >= 100) {
+        rankLabel = "Trên mức trung bình (Top 30% dân số)";
+        percentile = "72%";
+        desc = "Năng lực tư duy logic cân bằng, hoàn thành tốt các bài toán suy luận quy luật trong giới hạn thời gian.";
+      }
+
+      document.getElementById("res-iq-rank").textContent = rankLabel;
+      document.getElementById("res-percentile").textContent = percentile;
+      document.getElementById("res-iq-desc").textContent = desc;
+
+      // Render 3 nhóm năng lực
+      const catContainer = document.getElementById("res-categories");
+      const stats = record.category_stats || {};
+      catContainer.innerHTML = Object.entries(stats).map(([name, val]) => {
+        const pct = Math.round((val.correct / val.total) * 100);
+        return `<div>
+          <div class="flex justify-between text-sm font-bold mb-1.5">
+            <span class="text-slate-800">${name}</span>
+            <span class="text-blue-600">${val.correct}/${val.total} câu (${pct}%)</span>
+          </div>
+          <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div class="bg-blue-600 h-full rounded-full" style="width: ${pct}%"></div>
+          </div>
+        </div>`;
+      }).join("");
+
+      // Render 25 lời giải thích
+      const expContainer = document.getElementById("res-explanations-list");
+      const qList = record.questions_data || [];
+      expContainer.innerHTML = qList.map((item, i) => `
+        <div class="p-4 rounded-2xl border ${item.isCorrect ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30"} space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <div class="font-bold text-sm text-slate-900">${item.title}</div>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0 ${item.isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">
+              ${item.isCorrect ? "Đúng" : "Sai"}
+            </span>
+          </div>
+          <div class="text-xs text-slate-600 flex flex-wrap gap-4">
+            <span>Bạn chọn: <strong>${item.userAnswerLabel}</strong></span>
+            <span>Đáp án đúng: <strong class="text-emerald-700">${item.correctLabel}</strong></span>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80">
+            <strong>Giải thích:</strong> ${item.explanation}
+          </div>
+        </div>
+      `).join("");
+
+      showView("view-result");
+    }
+
+    // =========================================================================
+    // 7. TIỆN ÍCH SAO CHÉP
+    // =========================================================================
+    function copyText(text, btnEl) {
+      navigator.clipboard.writeText(text);
+      const old = btnEl.textContent;
+      btnEl.textContent = "Đã chép ✓";
+      setTimeout(() => (btnEl.textContent = old), 1500);
+    }
+
+    function copyCurrentMemo(btnEl) {
+      if (!activeExamRecord) return;
+      copyText(activeExamRecord.exam_code, btnEl);
+    }
+  </script>
 </body>
 </html>
