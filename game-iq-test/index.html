@@ -8,13 +8,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .fade-in { animation: fadeIn 0.35s ease-out forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .pulse-ring { animation: pulseRing 2s infinite; }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
       70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
       100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover {
+      border-color: #93c5fd;
+      background-color: #f8fafc;
+      transform: translateY(-1px);
+    }
+    .option-card.selected {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.18);
     }
   </style>
 </head>
@@ -22,12 +35,32 @@
 
   <!-- Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-lg shadow-sm">IQ</div>
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="goHome()">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-lg shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7zm2 14h-4v-1h4v1zm0-2.14-.5.35V14h-3v-.21l-.5-.35A4.98 4.98 0 0 1 7 9a5 5 0 0 1 10 0 4.98 4.98 0 0 1-3 4.86zM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1z"/></svg>
+        </div>
         <span class="font-extrabold text-xl tracking-tight text-slate-900">iQtest<span class="text-blue-600">.io.vn</span></span>
       </div>
-      <div class="flex items-center gap-3 text-xs font-medium text-slate-500">
+
+      <!-- Quiz Top Progress Bar (Visible only during quiz) -->
+      <div id="header-quiz-bar" class="hidden flex-1 max-w-2xl items-center gap-4">
+        <div class="flex items-center gap-2 flex-1">
+          <span id="header-pct-badge" class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0">0%</span>
+          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+            <div id="header-progress-fill" class="bg-blue-600 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="header-q-count" class="text-xs sm:text-sm font-semibold text-slate-600">Câu hỏi 1 trong 25</span>
+          <div class="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full font-mono font-bold text-xs sm:text-sm">
+            <span>⏱</span>
+            <span id="quiz-timer">15:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="header-status-badge" class="flex items-center gap-3 text-xs font-medium text-slate-500">
         <span class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Hệ thống trực tuyến
         </span>
@@ -36,25 +69,25 @@
   </header>
 
   <!-- Main Container -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
 
     <!-- VIEW 1: LANDING & LOOKUP -->
-    <section id="view-home" class="fade-in space-y-8">
+    <section id="view-home" class="fade-in max-w-4xl mx-auto space-y-8">
       <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center space-y-6">
         <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-xs font-bold px-3.5 py-1.5 rounded-full">
-          CHUẨN ĐÁNH GIÁ TƯ DUY LOGIC & KHÔNG GIAN
+          CHUẨN ĐÁNH GIÁ TƯ DUY LOGIC & KHÔNG GIAN QUỐC TẾ
         </div>
         <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
           Khám phá chỉ số <span class="text-blue-600">IQ thực sự</span> của bạn trong 15 phút
         </h1>
         <p class="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg">
-          Bộ đề 25 câu hỏi ngẫu nhiên không trùng lặp gồm 3 nhóm tư duy cốt lõi: Gấp giấy đục lỗ không gian, Ma trận hình học Raven và Quy luật dãy số.
+          Bộ đề 25 câu hỏi trực quan chuẩn Raven & Không gian 3D với 6 lựa chọn mỗi câu giúp đo lường chính xác khả năng suy luận logic của bạn.
         </p>
 
         <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
           <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
             <div class="text-xl font-black text-slate-900">25</div>
-            <div class="text-xs text-slate-500 font-medium">Câu hỏi chuẩn</div>
+            <div class="text-xs text-slate-500 font-medium">Câu hỏi hình học</div>
           </div>
           <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
             <div class="text-xl font-black text-blue-600">15:00</div>
@@ -92,44 +125,45 @@
       </div>
     </section>
 
-    <!-- VIEW 2: QUIZ INTERFACE -->
-    <section id="view-quiz" class="hidden fade-in space-y-6">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span id="quiz-progress-badge" class="bg-blue-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg">Câu 1 / 25</span>
-          <span id="quiz-category-label" class="text-xs sm:text-sm font-semibold text-slate-600">Tư duy không gian</span>
+    <!-- VIEW 2: QUIZ INTERFACE (6 OPTIONS + VISUAL MATRIX) -->
+    <section id="view-quiz" class="hidden fade-in space-y-5">
+      <!-- Top Prompt Banner -->
+      <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-xs text-center">
+        <h2 id="question-title" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+          Hình nào hoàn thành mẫu?
+        </h2>
+      </div>
+
+      <!-- Split 2-Column Content: Left Visual Matrix/3D, Right 6 Options (A-F) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Left Column (Matrix / Diagram) -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-xs flex items-center justify-center">
+          <div id="question-visual" class="w-full flex items-center justify-center"></div>
         </div>
-        <div class="flex items-center gap-2 font-mono font-bold text-sm text-slate-800 bg-slate-100 px-3 py-1.5 rounded-lg">
-          <span>⏱</span>
-          <span id="quiz-timer">15:00</span>
+
+        <!-- Right Column (6 Options Grid A-F) -->
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div id="options-grid" class="grid grid-cols-2 gap-3.5 h-full"></div>
         </div>
       </div>
 
-      <!-- Progress Bar -->
-      <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-        <div id="quiz-progress-bar" class="bg-blue-600 h-full transition-all duration-300" style="width: 4%"></div>
-      </div>
-
-      <!-- Question Card -->
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-        <h2 id="question-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
-        <div id="question-visual" class="flex justify-center items-center py-2"></div>
-        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-
-        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-          <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40">
-            ← Câu trước
-          </button>
-          <button id="btn-next" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
-            Câu tiếp theo →
-          </button>
+      <!-- Bottom Navigation Bar -->
+      <div class="flex items-center justify-between pt-2">
+        <button id="btn-prev" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl text-slate-600 font-semibold text-sm hover:bg-slate-200/60 disabled:opacity-35 transition flex items-center gap-1.5">
+          <span>‹</span> Trước
+        </button>
+        <div class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+          Chọn một đáp án (A–F) để tiếp tục
         </div>
+        <button id="btn-next" onclick="nextQuestion()" class="px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-1.5">
+          <span>Tiếp theo</span> <span>›</span>
+        </button>
       </div>
     </section>
 
     <!-- VIEW 3: STEP 1 - ANALYZING SCREEN -->
-    <section id="view-analyzing" class="hidden fade-in">
-      <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm text-center max-w-2xl mx-auto space-y-6">
+    <section id="view-analyzing" class="hidden fade-in max-w-2xl mx-auto">
+      <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm text-center space-y-6">
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
           Báo cáo <span class="text-blue-600">IQ của bạn</span> đang được tổng hợp
         </h2>
@@ -163,7 +197,7 @@
     </section>
 
     <!-- VIEW 4: STEP 2 - GENIUS COMPARISON LOCK -->
-    <section id="view-compare" class="hidden fade-in">
+    <section id="view-compare" class="hidden fade-in max-w-4xl mx-auto">
       <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center space-y-8">
         <div class="space-y-2">
           <div class="inline-block bg-slate-100 text-slate-700 font-mono text-xs font-bold px-3 py-1 rounded-full">
@@ -218,7 +252,7 @@
     </section>
 
     <!-- VIEW 5: STEP 3 - PAYMENT QR & REALTIME SEPAY CHECK -->
-    <section id="view-payment" class="hidden fade-in">
+    <section id="view-payment" class="hidden fade-in max-w-5xl mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Left: QR Code & Account Details -->
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
@@ -299,7 +333,7 @@
             <h3 class="font-extrabold text-slate-900">Báo cáo mở khóa bao gồm:</h3>
             <ul class="space-y-2.5 text-slate-600">
               <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Chỉ số <strong>IQ chính xác</strong> cùng xếp hạng phần trăm dân số.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Biểu đồ phân tích 3 nhóm năng lực: Không gian, Ma trận & Số học.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Biểu đồ phân tích 3 nhóm năng lực: Không gian, Ma trận & Trừu tượng.</span></li>
               <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span><strong>Đáp án & lời giải thích chi tiết</strong> cho toàn bộ 25 câu hỏi.</span></li>
               <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Tra cứu vĩnh viễn trên mọi thiết bị bằng mã <strong id="summary-inline-code">IQ000000</strong>.</span></li>
             </ul>
@@ -309,7 +343,7 @@
     </section>
 
     <!-- VIEW 6: UNLOCKED FULL REPORT & EXPLANATIONS -->
-    <section id="view-result" class="hidden fade-in space-y-8">
+    <section id="view-result" class="hidden fade-in max-w-4xl mx-auto space-y-8">
       <!-- Top Score Banner -->
       <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center space-y-4">
         <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 text-xs font-bold px-3.5 py-1.5 rounded-full border border-emerald-200">
@@ -372,7 +406,7 @@
     };
 
     // =========================================================================
-    // 2. BỘ SINH 25 CÂU HỎI NGẪU NHIÊN VÔ HẠN
+    // 2. BỘ SINH 25 CÂU HỎI TRỰC QUAN 6 ĐÁP ÁN (A-F) CHUẨN QUỐC TẾ
     // =========================================================================
     let questions = [];
     let userAnswers = [];
@@ -395,172 +429,541 @@
       return copy;
     }
 
-    // Dạng 1: Gấp giấy đục lỗ (10 câu)
-    function generatePaperFoldingQuestion(idx) {
-      const patterns = [
+    // Helper dựng khung lưới 3x3 giống giao diện mẫu
+    function buildMatrix3x3HTML(cellsHTML) {
+      return `<div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 w-full max-w-[420px] mx-auto">
+        ${cellsHTML.map((inner, idx) => {
+          if (idx === 8) {
+            return `<div class="aspect-square rounded-2xl bg-slate-100/90 flex items-center justify-center font-black text-blue-600 text-3xl sm:text-4xl shadow-2xs">?</div>`;
+          }
+          return `<div class="aspect-square rounded-2xl bg-slate-100/90 p-2 sm:p-3 flex items-center justify-center">${inner}</div>`;
+        }).join("")}
+      </div>`;
+    }
+
+    // DẠNG 1: VÒNG TRÒN 8 MÚI XOAY CHẤM XANH (Giống ảnh 1)
+    function genPieSectorQuestion(seed) {
+      const startSec = seed % 8;
+      const rowStep = (seed % 2 === 0) ? 2 : 3;
+      const colStep = (seed % 3) + 1;
+
+      const drawPie = (sectorIdx) => {
+        const s = ((sectorIdx % 8) + 8) % 8;
+        const angleDeg = s * 45 + 22.5;
+        const rad = (angleDeg * Math.PI) / 180;
+        const dx = 50 + 27 * Math.cos(rad);
+        const dy = 50 + 27 * Math.sin(rad);
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+          <line x1="50" y1="10" x2="50" y2="90" stroke="#0f172a" stroke-width="2.6"/>
+          <line x1="10" y1="50" x2="90" y2="50" stroke="#0f172a" stroke-width="2.6"/>
+          <line x1="21.7" y1="21.7" x2="78.3" y2="78.3" stroke="#0f172a" stroke-width="2.6"/>
+          <line x1="78.3" y1="21.7" x2="21.7" y2="78.3" stroke="#0f172a" stroke-width="2.6"/>
+          <circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="5.5" fill="#2563eb"/>
+        </svg>`;
+      };
+
+      const cells = [];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          cells.push(drawPie(startSec + r * rowStep + c * colStep));
+        }
+      }
+      const correctSec = ((startSec + 2 * rowStep + 2 * colStep) % 8 + 8) % 8;
+      const distractorSecs = shuffle([0, 1, 2, 3, 4, 5, 6, 7].filter(x => x !== correctSec)).slice(0, 5);
+      const allSecs = shuffle([correctSec, ...distractorSecs]);
+
+      return {
+        category: "Tư duy ma trận hình học",
+        title: "Hình nào hoàn thành mẫu?",
+        visualHtml: buildMatrix3x3HTML(cells),
+        options: allSecs.map((sec, i) => ({ label: String.fromCharCode(65 + i), html: drawPie(sec) })),
+        correctIndex: allSecs.indexOf(correctSec),
+        explanation: `Ở mỗi hàng ngang, chấm xanh di chuyển theo chiều kim đồng hồ thêm ${colStep} múi (mỗi múi 45°); ở mỗi cột dọc, chấm xanh tiến thêm ${rowStep} múi.`
+      };
+    }
+
+    // DẠNG 2: MŨI TÊN XOAY + CHẤM GÓC (Giống ảnh 2)
+    function genArrowDotsQuestion(seed) {
+      const baseAngles = [0, 45, 90]; // Lên, chéo 45, sang phải
+      const dotSets = [
+        [0, 2],       // 2 chấm đối diện
+        [0, 1, 3],    // 3 chấm
+        [0, 1, 2, 3]  // 4 chấm đủ 4 góc
+      ];
+      const shift = seed % 3;
+
+      const drawArrowDots = (angleDeg, dots) => {
+        const corners = [
+          [20, 20], // TL
+          [80, 20], // TR
+          [80, 80], // BR
+          [20, 80]  // BL
+        ];
+        const dotsSvg = dots.map(idx => {
+          const [cx, cy] = corners[idx];
+          return `<circle cx="${cx}" cy="${cy}" r="5" fill="#0f172a"/>`;
+        }).join("");
+
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+          ${dotsSvg}
+          <g transform="rotate(${angleDeg} 50 50)">
+            <polygon points="50,24 68,46 57,46 57,74 43,74 43,46 32,46" fill="#2563eb"/>
+          </g>
+        </svg>`;
+      };
+
+      const cells = [];
+      for (let r = 0; r < 3; r++) {
+        const rowDots = dotSets[(r + shift) % 3];
+        for (let c = 0; c < 3; c++) {
+          cells.push(drawArrowDots(baseAngles[c], rowDots));
+        }
+      }
+
+      const targetAngle = baseAngles[2];
+      const targetDots = dotSets[(2 + shift) % 3];
+      const candidates = [
+        { angle: targetAngle, dots: targetDots, ok: true },
+        { angle: baseAngles[1], dots: targetDots, ok: false },
+        { angle: targetAngle, dots: [0, 1], ok: false },
+        { angle: targetAngle, dots: [1, 2], ok: false },
+        { angle: baseAngles[0], dots: [0, 2], ok: false },
+        { angle: baseAngles[1], dots: [0, 1, 2], ok: false }
+      ];
+      const mixed = shuffle(candidates);
+
+      return {
+        category: "Tư duy ma trận hình học",
+        title: "Hình nào hoàn thành mẫu?",
+        visualHtml: buildMatrix3x3HTML(cells),
+        options: mixed.map((item, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: drawArrowDots(item.angle, item.dots)
+        })),
+        correctIndex: mixed.findIndex(x => x.ok),
+        explanation: `Theo từng cột từ trái sang phải, mũi tên xoay góc 0° → 45° → 90°. Theo từng hàng ngang, số lượng chấm đen ở các góc giữ nguyên nên ô "?" có mũi tên hướng sang phải kèm ${targetDots.length} chấm góc.`
+      };
+    }
+
+    // DẠNG 3: ĐẾM KHỐI LẬP PHƯƠNG 3D ISOMETRIC (Giống ảnh 3)
+    function genCubeStackQuestion(seed) {
+      // Ma trận chiều cao cột trên lưới 2x2 hoặc 3x2 (từ sau ra trước, trái sang phải)
+      const configs = [
+        { heights: [[2, 2], [2, 1]], total: 7, desc: "Hàng sau có 2 cột cao 2 tầng (4 khối), hàng trước bên trái cao 2 tầng (2 khối) và bên phải cao 1 tầng (1 khối). Tổng cộng: 4 + 2 + 1 = 7 khối." },
+        { heights: [[3, 2], [2, 1]], total: 8, desc: "Góc sau cao 3 tầng (3 khối), hai cột kế bên cao 2 tầng (4 khối), cột trước cùng cao 1 tầng (1 khối). Tổng cộng: 3 + 2 + 2 + 1 = 8 khối." },
+        { heights: [[2, 1], [2, 1]], total: 6, desc: "Hai cột bên trái đều cao 2 tầng (4 khối), hai cột bên phải cao 1 tầng (2 khối). Tổng cộng: 4 + 2 = 6 khối." },
+        { heights: [[3, 3], [2, 1]], total: 9, desc: "Hai cột hàng sau đều cao 3 tầng (6 khối), hàng trước gồm 1 cột 2 tầng và 1 cột 1 tầng (3 khối). Tổng cộng: 6 + 3 = 9 khối." },
+        { heights: [[3, 2], [3, 2]], total: 10, desc: "Hai cột bên trái đều cao 3 tầng (6 khối), hai cột bên phải đều cao 2 tầng (4 khối). Tổng cộng: 6 + 4 = 10 khối." }
+      ];
+      const cfg = configs[seed % configs.length];
+
+      const renderIsometricCubes = (heights) => {
+        const w = 24, h = 14, zH = 24;
+        const ox = 110, oy = 52;
+        let polys = "";
+
+        const drawCube = (gx, gy, gz) => {
+          const cx = ox + (gx - gy) * w;
+          const cy = oy + (gx + gy) * h - gz * zH;
+          const top = `${cx},${cy - h} ${cx + w},${cy} ${cx},${cy + h} ${cx - w},${cy}`;
+          const left = `${cx - w},${cy} ${cx},${cy + h} ${cx},${cy + h + zH} ${cx - w},${cy + zH}`;
+          const right = `${cx},${cy + h} ${cx + w},${cy} ${cx + w},${cy + zH} ${cx},${cy + h + zH}`;
+          return `
+            <polygon points="${left}" fill="#64748b" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="${right}" fill="#0f172a" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="${top}" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+          `;
+        };
+
+        for (let gy = 0; gy < heights.length; gy++) {
+          for (let gx = 0; gx < heights[gy].length; gx++) {
+            for (let gz = 0; gz < heights[gy][gx]; gz++) {
+              polys += drawCube(gx, gy, gz);
+            }
+          }
+        }
+
+        return `<div class="w-full h-full min-h-[260px] rounded-2xl bg-slate-100/90 flex items-center justify-center p-4">
+          <svg viewBox="0 0 220 185" class="w-full max-w-[270px] h-auto drop-shadow-xs">${polys}</svg>
+        </div>`;
+      };
+
+      const ans = cfg.total;
+      const optionsNums = shuffle([ans, ans - 1, ans + 1, ans + 2, Math.max(3, ans - 2), ans + 3]);
+
+      return {
+        category: "Tư duy không gian 3D",
+        title: "Có bao nhiêu khối trong chồng? (một số bị ẩn sau những khối khác)",
+        visualHtml: renderIsometricCubes(cfg.heights),
+        options: optionsNums.map((num, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: `<span class="font-extrabold text-xl sm:text-2xl text-slate-900">${num}</span>`
+        })),
+        correctIndex: optionsNums.indexOf(ans),
+        explanation: cfg.desc
+      };
+    }
+
+    // DẠNG 4: MA TRẬN HÌNH HỌC + SỐ CHẤM TĂNG DẦN (Giống ảnh 4)
+    function genShapeAndDotsQuestion(seed) {
+      const shapes = ["circle", "triangle", "square"];
+      const shift = seed % 3;
+
+      const drawShapeDots = (shape, dotCount, color = "#2563eb") => {
+        const dotCoords = [[22, 22], [78, 22], [22, 78], [78, 78]];
+        const dotsSvg = dotCoords.slice(0, dotCount).map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="5" fill="#0f172a"/>`).join("");
+        let shapeSvg = "";
+        if (shape === "circle") shapeSvg = `<circle cx="50" cy="52" r="21" fill="${color}"/>`;
+        if (shape === "triangle") shapeSvg = `<polygon points="50,30 73,71 27,71" fill="${color}"/>`;
+        if (shape === "square") shapeSvg = `<rect x="30" y="32" width="40" height="40" fill="${color}"/>`;
+        if (shape === "pentagon") shapeSvg = `<polygon points="50,28 73,45 64,72 36,72 27,45" fill="#64748b"/>`;
+
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+          ${dotsSvg}${shapeSvg}
+        </svg>`;
+      };
+
+      const cells = [];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const sh = shapes[(r + c + shift) % 3];
+          const dc = c + 1;
+          cells.push(drawShapeDots(sh, dc));
+        }
+      }
+
+      const targetShape = shapes[(2 + 2 + shift) % 3];
+      const targetDots = 3;
+      const otherShapes = shapes.filter(s => s !== targetShape);
+
+      const candidates = shuffle([
+        { shape: targetShape, dots: 3, color: "#2563eb", ok: true },
+        { shape: targetShape, dots: 2, color: "#2563eb", ok: false },
+        { shape: targetShape, dots: 1, color: "#2563eb", ok: false },
+        { shape: otherShapes[0], dots: 3, color: "#2563eb", ok: false },
+        { shape: otherShapes[1], dots: 2, color: "#2563eb", ok: false },
+        { shape: "pentagon", dots: 3, color: "#64748b", ok: false }
+      ]);
+
+      return {
+        category: "Tư duy ma trận hình học",
+        title: "Hình nào hoàn thành mẫu?",
+        visualHtml: buildMatrix3x3HTML(cells),
+        options: candidates.map((item, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: drawShapeDots(item.shape, item.dots, item.color)
+        })),
+        correctIndex: candidates.findIndex(x => x.ok),
+        explanation: `Mỗi hàng và mỗi cột đều chứa đủ 3 hình (Tròn, Tam giác, Vuông) không lặp lại. Số chấm đen tăng từ 1 → 2 → 3 theo từng cột từ trái sang phải.`
+      };
+    }
+
+    // DẠNG 5: GIAO ĐIỂM HÌNH TRÒN & HÌNH VUÔNG (Giống ảnh 5 & 8)
+    function genVennDotQuestion(seed) {
+      // Vị trí chấm xanh: 0 = chỉ trong vuông, 1 = vùng giao nhau, 2 = chỉ trong tròn
+      const colModes = [0, 1, 2];
+      const shift = seed % 3;
+
+      const drawVenn = (mode, variant = 0) => {
+        const rOff = (variant % 2 === 0) ? 0 : 3;
+        let dot = `<circle cx="66" cy="56" r="4.5" fill="#2563eb"/>`; // chỉ trong vuông
+        if (mode === 1) dot = `<circle cx="52" cy="54" r="4.5" fill="#2563eb"/>`; // vùng giao nhau
+        if (mode === 2) dot = `<circle cx="33" cy="48" r="4.5" fill="#2563eb"/>`; // chỉ trong tròn
+        if (mode === 3) dot = `<circle cx="24" cy="82" r="4.5" fill="#2563eb"/>`; // ngoài cả 2 (nhiễu)
+        if (mode === 4) dot = `<circle cx="62" cy="20" r="4.5" fill="#2563eb"/>`; // ngoài trên (nhiễu)
+        if (mode === 5) dot = `<circle cx="36" cy="24" r="4.5" fill="#2563eb"/>`; // ngoài trái trên (nhiễu)
+
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+          <circle cx="${42 + rOff}" cy="46" r="24" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+          <rect x="44" y="38" width="36" height="36" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+          ${dot}
+        </svg>`;
+      };
+
+      const cells = [];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const m = colModes[(c + shift) % 3];
+          cells.push(drawVenn(m, r + c));
+        }
+      }
+
+      const targetMode = colModes[(2 + shift) % 3];
+      const allModes = shuffle([0, 1, 2, 3, 4, 5]);
+
+      return {
+        category: "Tư duy logic không gian",
+        title: "Hình nào hoàn thành mẫu?",
+        visualHtml: buildMatrix3x3HTML(cells),
+        options: allModes.map((m, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: drawVenn(m, 0)
+        })),
+        correctIndex: allModes.indexOf(targetMode),
+        explanation: `Quy luật dựa trên miền chứa chấm xanh: ở mỗi hàng ngang, chấm xanh lần lượt nằm ở 3 vùng phân biệt (chỉ trong hình vuông, vùng giao nhau giữa hai hình, và chỉ trong hình tròn).`
+      };
+    }
+
+    // DẠNG 6: GẤP GIẤY 2 LẦN & ĐỤC LỖ LƯỚI 4x4 (Giống ảnh 6)
+    function genPaperGridFoldQuestion(seed) {
+      const holePatterns = [
         {
-          foldDesc: "Tờ giấy vuông được gấp đôi từ trên xuống dưới, sau đó gấp đôi từ trái sang phải rồi đục 1 lỗ tròn.",
-          holesCorrect: [[30, 30], [70, 30], [30, 70], [70, 70]],
+          // Đục góc trên trái ô 2x2 sau khi gấp đôi ngang + dọc -> 4 lỗ giữa lưới 4x4
+          punch: [0, 0],
+          correct: [[1, 1], [2, 1], [1, 2], [2, 2]],
           distractors: [
-            [[30, 30], [70, 30]],
-            [[50, 50]],
-            [[20, 20], [80, 80]]
+            [[1, 2], [2, 2]],
+            [[1, 1], [2, 1], [1, 2], [3, 2]],
+            [[2, 1], [2, 2]],
+            [[1, 1], [2, 1], [1, 2]],
+            [[2, 1], [1, 2], [2, 2]]
           ],
-          explanation: "Gấp đôi 2 lần tạo thành 4 lớp giấy chồng khít lên nhau. Khi đục 1 lỗ xuyên qua cả 4 lớp và mở ra, ta thu được 4 lỗ đối xứng qua hai trục ngang và dọc."
+          exp: "Tờ giấy vuông 4×4 gấp đôi từ trái sang phải rồi gấp đôi từ trên xuống dưới tạo thành 4 lớp chồng khít. Đục 1 lỗ ở góc trong cùng sẽ tạo 4 lỗ đối xứng quanh tâm tờ giấy."
         },
         {
-          foldDesc: "Tờ giấy vuông gấp chéo thành hình tam giác cân và đục 1 lỗ ở giữa nửa trên.",
-          holesCorrect: [[35, 35], [65, 65]],
+          // Đục góc ngoài cùng -> 4 lỗ ở 4 góc tờ giấy
+          punch: [1, 0],
+          correct: [[0, 1], [3, 1], [0, 2], [3, 2]],
           distractors: [
-            [[35, 35], [65, 35], [35, 65], [65, 65]],
-            [[50, 25], [50, 75]],
-            [[35, 65], [65, 35]]
+            [[0, 1], [3, 1]],
+            [[0, 1], [3, 1], [0, 2]],
+            [[1, 1], [2, 1], [1, 2], [2, 2]],
+            [[0, 0], [3, 0], [0, 3], [3, 3]],
+            [[3, 1], [3, 2]]
           ],
-          explanation: "Gấp theo đường chéo chính tạo ra phép đối xứng trục qua đường chéo đó. Lỗ đục ở tọa độ (x, y) sẽ tạo thêm một lỗ đối xứng tại (y, x)."
-        },
-        {
-          foldDesc: "Tờ giấy vuông gấp đôi từ trái sang phải rồi đục 2 lỗ tròn ở nửa bên phải.",
-          holesCorrect: [[30, 30], [70, 30], [30, 70], [70, 70]],
-          distractors: [
-            [[70, 30], [70, 70]],
-            [[30, 50], [70, 50]],
-            [[25, 25], [50, 50], [75, 75]]
-          ],
-          explanation: "Gấp đôi theo trục dọc tạo 2 lớp giấy đối xứng trái - phải. Đục 2 lỗ trên 2 lớp sẽ cho tổng cộng 2 × 2 = 4 lỗ đối xứng qua trục giữa."
+          exp: "Gấp đôi 2 lần theo hai trục đối xứng vuông góc. Lỗ đục ở mép ngoài của phần gấp sẽ nhân lên thành 4 lỗ đối xứng ở hai biên trái – phải khi mở ra hoàn toàn."
         }
       ];
 
-      const p = patterns[idx % patterns.length];
-      const renderPaperSVG = (holes) => {
-        const circles = holes.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="7" fill="#1e293b"/>`).join("");
-        return `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto border-2 border-slate-300 rounded-xl bg-white shadow-inner">
-          <line x1="50" y1="0" x2="50" y2="100" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
-          <line x1="0" y1="50" x2="100" y2="50" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+      const pat = holePatterns[seed % holePatterns.length];
+
+      const draw4x4Grid = (holes) => {
+        let gridLines = "";
+        for (let i = 1; i < 4; i++) {
+          const p = 14 + i * 18;
+          gridLines += `<line x1="${p}" y1="14" x2="${p}" y2="86" stroke="#94a3b8" stroke-width="1.3"/>`;
+          gridLines += `<line x1="14" y1="${p}" x2="86" y2="${p}" stroke="#94a3b8" stroke-width="1.3"/>`;
+        }
+        const circles = holes.map(([gx, gy]) => {
+          const cx = 14 + gx * 18 + 9;
+          const cy = 14 + gy * 18 + 9;
+          return `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#0f172a"/>`;
+        }).join("");
+
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[82px] max-h-[82px]">
+          ${gridLines}
+          <rect x="14" y="14" width="72" height="72" rx="3" fill="none" stroke="#0f172a" stroke-width="2.8"/>
           ${circles}
         </svg>`;
       };
 
-      const rawOptions = [
-        { html: renderPaperSVG(p.holesCorrect), isCorrect: true },
-        ...p.distractors.map(d => ({ html: renderPaperSVG(d), isCorrect: false }))
-      ];
-      const mixed = shuffle(rawOptions);
+      const visualDiagram = `<div class="w-full h-full min-h-[260px] rounded-2xl bg-slate-100/90 flex items-center justify-center p-4">
+        <svg viewBox="0 0 320 120" class="w-full max-w-[340px] h-auto">
+          <!-- Step 1: 4x4 grid with fold right arrow -->
+          <rect x="14" y="24" width="36" height="72" fill="#dbeafe"/>
+          <line x1="32" y1="24" x2="32" y2="96" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="68" y1="24" x2="68" y2="96" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="14" y1="42" x2="86" y2="42" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="14" y1="60" x2="86" y2="60" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="14" y1="78" x2="86" y2="78" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="14" y="24" width="72" height="72" rx="3" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+          <line x1="50" y1="14" x2="50" y2="106" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4,3"/>
+          <path d="M32 60 H66 M58 52 L68 60 L58 68" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-      return {
-        category: "Tư duy không gian (Gấp giấy)",
-        title: `Câu ${idx + 1}: ${p.foldDesc} Hình nào dưới đây là tờ giấy sau khi mở ra hoàn toàn?`,
-        visualHtml: `<div class="bg-blue-50/60 border border-blue-100 rounded-2xl p-4 text-center text-xs text-blue-800 font-medium max-w-md">
-          Gợi ý hình dung: Mỗi lần gấp đôi sẽ nhân đôi số lớp giấy đối xứng qua nếp gấp.
-        </div>`,
-        options: mixed.map((o, i) => ({ label: String.fromCharCode(65 + i), html: o.html })),
-        correctIndex: mixed.findIndex(o => o.isCorrect),
-        explanation: p.explanation
-      };
-    }
+          <!-- Arrow 1 -->
+          <path d="M98 60 H116 M110 54 L117 60 L110 66" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-    // Dạng 2: Ma trận Raven 3x3 (8 câu)
-    function generateRavenQuestion(idx) {
-      const shapes = ["●", "▲", "■", "◆", "★"];
-      const baseShape = shapes[idx % shapes.length];
-      const step = (idx % 2 === 0) ? 1 : 2;
+          <!-- Step 2: 2x4 grid with fold down arrow -->
+          <rect x="132" y="24" width="36" height="36" fill="#dbeafe"/>
+          <line x1="150" y1="24" x2="150" y2="96" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="132" y1="42" x2="168" y2="42" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="132" y1="78" x2="168" y2="78" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="132" y="24" width="36" height="72" rx="3" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+          <line x1="122" y1="60" x2="178" y2="60" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4,3"/>
+          <path d="M150 42 V76 M142 68 L150 78 L158 68" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-      const grid = [
-        [1, 1 + step, 1 + 2 * step],
-        [2, 2 + step, 2 + 2 * step],
-        [3, 3 + step, "?"]
-      ];
-      const correctCount = 3 + 2 * step;
+          <!-- Arrow 2 -->
+          <path d="M188 60 H206 M200 54 L207 60 L200 66" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-      const buildGridHTML = () => {
-        const cells = grid.flat().map(val => {
-          if (val === "?") {
-            return `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-blue-50 border-2 border-dashed border-blue-500 flex items-center justify-center font-black text-blue-600 text-xl">?</div>`;
-          }
-          return `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-800 font-bold text-sm sm:text-base p-1 text-center leading-tight">${baseShape.repeat(val)}</div>`;
-        }).join("");
-        return `<div class="grid grid-cols-3 gap-2 bg-slate-100 p-3 rounded-2xl border border-slate-200">${cells}</div>`;
-      };
+          <!-- Step 3: 2x2 folded square with punch hole -->
+          <line x1="240" y1="42" x2="240" y2="78" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="222" y1="60" x2="258" y2="60" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="222" y="42" width="36" height="36" rx="3" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+          <circle cx="${231 + pat.punch[0] * 18}" cy="${51 + pat.punch[1] * 18}" r="5.5" fill="#0f172a"/>
+        </svg>
+      </div>`;
 
-      const candidateCounts = shuffle([
-        correctCount,
-        Math.max(1, correctCount - 1),
-        correctCount + 1,
-        correctCount + 2
+      const optionsRaw = shuffle([
+        { holes: pat.correct, ok: true },
+        ...pat.distractors.map(h => ({ holes: h, ok: false }))
       ]);
 
       return {
-        category: "Tư duy trừu tượng (Ma trận Raven)",
-        title: `Câu ${idx + 1}: Tìm quy luật biến đổi của các hình trong ma trận 3×3 dưới đây để điền vào dấu "?":`,
-        visualHtml: buildGridHTML(),
-        options: candidateCounts.map((cnt, i) => ({
+        category: "Tư duy không gian (Gấp giấy)",
+        title: "Giấy được gập lại rồi một lỗ được đục. Hình dạng của các lỗ xuất hiện khi nó được mở ra là gì?",
+        visualHtml: visualDiagram,
+        options: optionsRaw.map((o, i) => ({
           label: String.fromCharCode(65 + i),
-          html: `<div class="font-bold text-lg text-slate-800 tracking-wider">${baseShape.repeat(cnt)} <span class="text-xs text-slate-400 font-normal">(${cnt} hình)</span></div>`
+          html: draw4x4Grid(o.holes)
         })),
-        correctIndex: candidateCounts.indexOf(correctCount),
-        explanation: `Ở mỗi hàng ngang, số lượng biểu tượng ${baseShape} tăng thêm ${step} đơn vị từ trái sang phải. Hàng cuối bắt đầu với 3 hình → ${3 + step} hình → ô dấu "?" có ${correctCount} hình.`
+        correctIndex: optionsRaw.findIndex(x => x.ok),
+        explanation: pat.exp
       };
     }
 
-    // Dạng 3: Dãy số quy luật (7 câu)
-    function generateNumberSequenceQuestion(idx) {
-      const start = randInt(2, 9);
-      const diff = randInt(3, 7);
-      const type = idx % 3;
-      let seq = [];
-      let answer = 0;
-      let explanation = "";
+    // DẠNG 7: MA TRẬN NGÔI NHÀ HỌA TIẾT MÁI & THÂN (Giống ảnh 7)
+    function genHousePatternQuestion(seed) {
+      const roofs = ["stripes", "white", "waves"];
+      const bodies = ["solid", "hline", "dots"];
+      const s1 = seed % 3;
+      const s2 = (seed + 1) % 3;
 
-      if (type === 0) {
-        let cur = start;
-        seq.push(cur);
-        for (let i = 0; i < 4; i++) {
-          cur += (diff + i);
-          seq.push(cur);
+      const drawHouse = (roof, body) => {
+        const uid = `${roof}_${body}_${randInt(100, 999)}`;
+        let defs = "";
+        let roofFill = "#ffffff";
+        let bodyFill = "#0f172a";
+
+        if (roof === "stripes") {
+          defs += `<pattern id="p_r_${uid}" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#0f172a" stroke-width="4"/>
+          </pattern>`;
+          roofFill = `url(#p_r_${uid})`;
+        } else if (roof === "waves") {
+          defs += `<pattern id="p_w_${uid}" width="16" height="10" patternUnits="userSpaceOnUse">
+            <rect width="16" height="10" fill="#0f172a"/>
+            <path d="M0 5 Q4 1 8 5 T16 5" fill="none" stroke="#ffffff" stroke-width="2"/>
+          </pattern>`;
+          roofFill = `url(#p_w_${uid})`;
         }
-        answer = cur + (diff + 4);
-        explanation = `Khoảng cách giữa hai số liên tiếp tăng thêm 1 đơn vị sau mỗi bước (+${diff}, +${diff + 1}, +${diff + 2}, +${diff + 3}, +${diff + 4}). Số tiếp theo là ${cur} + ${diff + 4} = ${answer}.`;
-      } else if (type === 1) {
-        const k = randInt(1, 3);
-        let cur = start;
-        seq.push(cur);
-        for (let i = 0; i < 4; i++) {
-          cur = cur * 2 + k;
-          seq.push(cur);
+
+        if (body === "hline") {
+          defs += `<pattern id="p_b_${uid}" width="10" height="7" patternUnits="userSpaceOnUse">
+            <rect width="10" height="7" fill="#ffffff"/>
+            <line x1="0" y1="3.5" x2="10" y2="3.5" stroke="#0f172a" stroke-width="3.2"/>
+          </pattern>`;
+          bodyFill = `url(#p_b_${uid})`;
+        } else if (body === "dots") {
+          defs += `<pattern id="p_d_${uid}" width="9" height="9" patternUnits="userSpaceOnUse">
+            <rect width="9" height="9" fill="#ffffff"/>
+            <circle cx="4.5" cy="4.5" r="2" fill="#0f172a"/>
+          </pattern>`;
+          bodyFill = `url(#p_d_${uid})`;
         }
-        answer = cur * 2 + k;
-        explanation = `Quy luật: Số sau bằng số trước nhân 2 rồi cộng ${k}. Do đó số cần tìm là ${cur} × 2 + ${k} = ${answer}.`;
-      } else {
-        const a = randInt(2, 5);
-        const b = randInt(3, 7);
-        seq = [a, b, a + b, a + 2 * b, 2 * a + 3 * b];
-        answer = seq[3] + seq[4];
-        explanation = `Quy luật Fibonacci: Mỗi số kể từ số thứ ba bằng tổng hai số liền trước nó (${seq[3]} + ${seq[4]} = ${answer}).`;
+
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+          <defs>${defs}</defs>
+          <rect x="27" y="46" width="46" height="40" fill="${bodyFill}" stroke="#0f172a" stroke-width="2.6"/>
+          <polygon points="50,18 81,46 19,46" fill="${roofFill}" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+        </svg>`;
+      };
+
+      const cells = [];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const rf = roofs[(r + c + s1) % 3];
+          const bd = bodies[(r + c + s2) % 3];
+          cells.push(drawHouse(rf, bd));
+        }
       }
 
-      const opts = shuffle([answer, answer + randInt(2, 5), Math.max(1, answer - randInt(2, 4)), answer + randInt(6, 10)]);
+      const targetRoof = roofs[(4 + s1) % 3];
+      const targetBody = bodies[(4 + s2) % 3];
+
+      const combos = [
+        { roof: targetRoof, body: targetBody, ok: true },
+        { roof: roofs[(4 + s1 + 1) % 3], body: targetBody, ok: false },
+        { roof: roofs[(4 + s1 + 2) % 3], body: targetBody, ok: false },
+        { roof: targetRoof, body: bodies[(4 + s2 + 1) % 3], ok: false },
+        { roof: targetRoof, body: bodies[(4 + s2 + 2) % 3], ok: false },
+        { roof: roofs[(4 + s1 + 1) % 3], body: bodies[(4 + s2 + 1) % 3], ok: false }
+      ];
+      const mixed = shuffle(combos);
 
       return {
-        category: "Tư duy logic số học",
-        title: `Câu ${idx + 1}: Số thích hợp tiếp theo trong dãy số quy luật dưới đây là bao nhiêu?`,
-        visualHtml: `<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-slate-100 px-5 py-4 rounded-2xl border border-slate-200 font-mono text-lg sm:text-2xl font-black text-slate-900">
-          ${seq.map(n => `<span class="bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-xs">${n}</span>`).join("")}
-          <span class="bg-blue-50 text-blue-600 px-4 py-2 rounded-xl border-2 border-dashed border-blue-500">?</span>
-        </div>`,
-        options: opts.map((val, i) => ({
+        category: "Tư duy ma trận hình học",
+        title: "Hình nào hoàn thành mẫu?",
+        visualHtml: buildMatrix3x3HTML(cells),
+        options: mixed.map((item, i) => ({
           label: String.fromCharCode(65 + i),
-          html: `<span class="font-mono font-extrabold text-lg text-slate-900">${val}</span>`
+          html: drawHouse(item.roof, item.body)
         })),
-        correctIndex: opts.indexOf(answer),
-        explanation
+        correctIndex: mixed.findIndex(x => x.ok),
+        explanation: `Mỗi hàng ngang và mỗi cột dọc đều có đủ 3 kiểu mái nhà (kẻ sọc, trắng trơn, sóng đen) và 3 kiểu thân nhà (đen đặc, kẻ ngang, chấm bi) không trùng lặp.`
+      };
+    }
+
+    // DẠNG 8: CUNG PHẦN TƯ HÌNH TRÒN KHUYẾT GÓC (Giống ảnh 10)
+    function genQuarterArcsQuestion(seed) {
+      // 4 cung phần tư: 0=TR, 1=BR, 2=BL, 3=TL
+      const drawQuarterCross = (arcs) => {
+        const paths = {
+          0: "M 50 18 A 32 32 0 0 1 82 50",
+          1: "M 82 50 A 32 32 0 0 1 50 82",
+          2: "M 50 82 A 32 32 0 0 1 18 50",
+          3: "M 18 50 A 32 32 0 0 1 50 18"
+        };
+        const arcSvg = arcs.map(a => `<path d="${paths[a]}" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>`).join("");
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+          <line x1="50" y1="16" x2="50" y2="84" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+          <line x1="16" y1="50" x2="84" y2="50" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+          ${arcSvg}
+        </svg>`;
+      };
+
+      const startRot = seed % 4;
+      const cells = [];
+      for (let r = 0; r < 3; r++) {
+        const count = 3 - r; // Hàng 1: 3 cung, Hàng 2: 2 cung, Hàng 3: 1 cung
+        for (let c = 0; c < 3; c++) {
+          const rot = (startRot + r + c) % 4;
+          const arcs = [];
+          for (let k = 0; k < count; k++) arcs.push((rot + k) % 4);
+          cells.push(drawQuarterCross(arcs));
+        }
+      }
+
+      const targetArc = [(startRot + 4) % 4];
+      const candidates = shuffle([
+        { arcs: targetArc, ok: true },
+        { arcs: [(targetArc[0] + 1) % 4], ok: false },
+        { arcs: [(targetArc[0] + 2) % 4], ok: false },
+        { arcs: [(targetArc[0] + 3) % 4], ok: false },
+        { arcs: [0, 3], ok: false },
+        { arcs: [], ok: false }
+      ]);
+
+      return {
+        category: "Tư duy logic không gian",
+        title: "Hình nào hoàn thành mẫu?",
+        visualHtml: buildMatrix3x3HTML(cells),
+        options: candidates.map((item, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: drawQuarterCross(item.arcs)
+        })),
+        correctIndex: candidates.findIndex(x => x.ok),
+        explanation: `Từ hàng trên xuống hàng dưới, mỗi ô giảm đi 1 cung phần tư (3 cung → 2 cung → 1 cung) đồng thời xoay 90° theo chiều kim đồng hồ qua từng cột.`
       };
     }
 
     function buildFullExam() {
+      const generators = [
+        genPieSectorQuestion,
+        genArrowDotsQuestion,
+        genCubeStackQuestion,
+        genShapeAndDotsQuestion,
+        genVennDotQuestion,
+        genPaperGridFoldQuestion,
+        genHousePatternQuestion,
+        genQuarterArcsQuestion
+      ];
       const list = [];
-      for (let i = 0; i < 10; i++) list.push(generatePaperFoldingQuestion(i));
-      for (let i = 10; i < 18; i++) list.push(generateRavenQuestion(i));
-      for (let i = 18; i < 25; i++) list.push(generateNumberSequenceQuestion(i));
-      return list;
+      for (let i = 0; i < 25; i++) {
+        const gen = generators[i % generators.length];
+        list.push(gen(i + randInt(0, 5)));
+      }
+      return shuffle(list);
     }
 
     // =========================================================================
@@ -571,6 +974,19 @@
         document.getElementById(id).classList.add("hidden");
       });
       document.getElementById(viewId).classList.remove("hidden");
+
+      const quizBar = document.getElementById("header-quiz-bar");
+      const statusBadge = document.getElementById("header-status-badge");
+      if (viewId === "view-quiz") {
+        quizBar.classList.remove("hidden");
+        quizBar.classList.add("flex");
+        statusBadge.classList.add("hidden");
+      } else {
+        quizBar.classList.add("hidden");
+        quizBar.classList.remove("flex");
+        statusBadge.classList.remove("hidden");
+      }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -603,23 +1019,31 @@
 
     function renderQuestion() {
       const q = questions[currentIndex];
-      document.getElementById("quiz-progress-badge").textContent = `Câu ${currentIndex + 1} / ${questions.length}`;
-      document.getElementById("quiz-category-label").textContent = q.category;
-      document.getElementById("quiz-progress-bar").style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      const pct = Math.round((currentIndex / questions.length) * 100);
+
+      document.getElementById("header-pct-badge").textContent = `${pct}%`;
+      document.getElementById("header-progress-fill").style.width = `${pct}%`;
+      document.getElementById("header-q-count").textContent = `Câu hỏi ${currentIndex + 1} trong ${questions.length}`;
+
       document.getElementById("question-title").textContent = q.title;
       document.getElementById("question-visual").innerHTML = q.visualHtml;
 
       const grid = document.getElementById("options-grid");
       grid.innerHTML = q.options.map((opt, idx) => {
         const selected = userAnswers[currentIndex] === idx;
-        return `<button onclick="selectOption(${idx})" class="p-4 rounded-2xl border-2 text-left flex items-center gap-3.5 transition ${selected ? "border-blue-600 bg-blue-50/70 shadow-xs" : "border-slate-200 bg-white hover:border-blue-300"}">
-          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-sm shrink-0 ${selected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700"}">${opt.label}</span>
-          <div class="flex-1">${opt.html}</div>
+        return `<button onclick="selectOption(${idx})" class="option-card ${selected ? "selected" : ""} rounded-2xl border-2 ${selected ? "border-blue-600" : "border-slate-200/90"} bg-white p-3.5 sm:p-4 flex items-center gap-3 relative min-h-[108px] sm:min-h-[124px]">
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-xs shrink-0 ${selected ? "bg-blue-600 text-white" : "bg-blue-50 text-blue-600"}">${opt.label}</span>
+          <div class="flex-1 flex items-center justify-center">${opt.html}</div>
         </button>`;
       }).join("");
 
       document.getElementById("btn-prev").disabled = currentIndex === 0;
-      document.getElementById("btn-next").textContent = currentIndex === questions.length - 1 ? "Hoàn thành & Nộp bài ✓" : "Câu tiếp theo →";
+      const nextBtn = document.getElementById("btn-next");
+      if (currentIndex === questions.length - 1) {
+        nextBtn.innerHTML = `<span>Nộp bài & Xem kết quả</span> <span>✓</span>`;
+      } else {
+        nextBtn.innerHTML = `<span>Tiếp theo</span> <span>›</span>`;
+      }
     }
 
     function selectOption(optIdx) {
@@ -653,20 +1077,27 @@
       const examCode = "IQ" + String(randInt(100000, 999999));
       let correctCount = 0;
       const catStats = {
-        "Tư duy không gian (Gấp giấy)": { correct: 0, total: 10 },
-        "Tư duy trừu tượng (Ma trận Raven)": { correct: 0, total: 8 },
-        "Tư duy logic số học": { correct: 0, total: 7 }
+        "Tư duy ma trận hình học": { correct: 0, total: 0 },
+        "Tư duy logic không gian": { correct: 0, total: 0 },
+        "Tư duy không gian 3D & Gấp giấy": { correct: 0, total: 0 }
       };
 
       const detailedQuestions = questions.map((q, idx) => {
         const chosen = userAnswers[idx];
         const isRight = chosen === q.correctIndex;
+        let bucket = "Tư duy ma trận hình học";
+        if (q.category.includes("3D") || q.category.includes("Gấp giấy")) {
+          bucket = "Tư duy không gian 3D & Gấp giấy";
+        } else if (q.category.includes("logic")) {
+          bucket = "Tư duy logic không gian";
+        }
+        catStats[bucket].total++;
         if (isRight) {
           correctCount++;
-          catStats[q.category].correct++;
+          catStats[bucket].correct++;
         }
         return {
-          title: q.title,
+          title: `Câu ${idx + 1}: ${q.title}`,
           category: q.category,
           userAnswerLabel: chosen !== null ? q.options[chosen].label : "Chưa chọn",
           correctLabel: q.options[q.correctIndex].label,
@@ -893,7 +1324,8 @@
       const catContainer = document.getElementById("res-categories");
       const stats = record.category_stats || {};
       catContainer.innerHTML = Object.entries(stats).map(([name, val]) => {
-        const pct = Math.round((val.correct / val.total) * 100);
+        const total = val.total || 1;
+        const pct = Math.round((val.correct / total) * 100);
         return `<div>
           <div class="flex justify-between text-sm font-bold mb-1.5">
             <span class="text-slate-800">${name}</span>
