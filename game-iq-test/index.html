@@ -2,121 +2,147 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>iQtest.io.vn — Đánh Giá Chỉ Số Thông Minh Quốc Tế</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .fade-in { animation: fadeIn 0.3s ease-out forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+      max-width: 100vw;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     .pulse-ring { animation: pulseRing 2s infinite; }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
-      70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+      70% { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
       100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
     }
     .option-card {
-      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.15s ease;
     }
-    .option-card:hover {
-      border-color: #93c5fd;
-      background-color: #f8fafc;
-      transform: translateY(-1px);
+    .option-card:active {
+      transform: scale(0.97);
     }
     .option-card.selected {
       border-color: #2563eb;
       background-color: #eff6ff;
-      box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.18);
+      box-shadow: 0 3px 10px -2px rgba(37, 99, 235, 0.2);
+    }
+    /* Chế độ vừa khít màn hình điện thoại khi đang làm bài */
+    @media (max-width: 640px) {
+      body.quiz-mode {
+        height: 100dvh;
+        overflow: hidden;
+      }
+      body.quiz-mode main {
+        height: calc(100dvh - 52px);
+        padding-top: 8px;
+        padding-bottom: 8px;
+        display: flex;
+        flex-direction: column;
+      }
+      body.quiz-mode #view-quiz {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 0;
+      }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="goHome()">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-lg shadow-sm">
-          <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7zm2 14h-4v-1h4v1zm0-2.14-.5.35V14h-3v-.21l-.5-.35A4.98 4.98 0 0 1 7 9a5 5 0 0 1 10 0 4.98 4.98 0 0 1-3 4.86zM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1z"/></svg>
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shrink-0">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 h-13 sm:h-16 py-2 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="goHome()">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-base shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7zm2 14h-4v-1h4v1zm0-2.14-.5.35V14h-3v-.21l-.5-.35A4.98 4.98 0 0 1 7 9a5 5 0 0 1 10 0 4.98 4.98 0 0 1-3 4.86zM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1z"/></svg>
         </div>
-        <span class="font-extrabold text-xl tracking-tight text-slate-900">iQtest<span class="text-blue-600">.io.vn</span></span>
+        <span class="font-extrabold text-base sm:text-xl tracking-tight text-slate-900">iQtest<span class="text-blue-600">.io.vn</span></span>
       </div>
 
-      <!-- Quiz Top Progress Bar (Visible only during quiz) -->
-      <div id="header-quiz-bar" class="hidden flex-1 max-w-2xl items-center gap-4">
-        <div class="flex items-center gap-2 flex-1">
-          <span id="header-pct-badge" class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0">0%</span>
-          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+      <!-- Quiz Top Progress Bar -->
+      <div id="header-quiz-bar" class="hidden flex-1 max-w-2xl items-center gap-2 sm:gap-4">
+        <div class="flex items-center gap-1.5 flex-1">
+          <span id="header-pct-badge" class="bg-blue-600 text-white text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full shrink-0">0%</span>
+          <div class="w-full bg-slate-200 h-1.5 sm:h-2 rounded-full overflow-hidden">
             <div id="header-progress-fill" class="bg-blue-600 h-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
-        <div class="flex items-center gap-3 shrink-0">
-          <span id="header-q-count" class="text-xs sm:text-sm font-semibold text-slate-600">Câu hỏi 1 trong 25</span>
-          <div class="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full font-mono font-bold text-xs sm:text-sm">
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <span id="header-q-count" class="text-[11px] sm:text-sm font-bold text-slate-600">1/25</span>
+          <div class="flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full font-mono font-bold text-[11px] sm:text-sm">
             <span>⏱</span>
             <span id="quiz-timer">15:00</span>
           </div>
         </div>
       </div>
 
-      <div id="header-status-badge" class="flex items-center gap-3 text-xs font-medium text-slate-500">
-        <span class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Hệ thống trực tuyến
+      <div id="header-status-badge" class="flex items-center gap-2 text-xs font-medium text-slate-500">
+        <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-200 text-[11px] sm:text-xs">
+          <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse"></span> Trực tuyến
         </span>
       </div>
     </div>
   </header>
 
   <!-- Main Container -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-8">
 
     <!-- VIEW 1: LANDING & LOOKUP -->
-    <section id="view-home" class="fade-in max-w-4xl mx-auto space-y-8">
-      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center space-y-6">
-        <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-xs font-bold px-3.5 py-1.5 rounded-full">
-          CHUẨN ĐÁNH GIÁ TƯ DUY LOGIC & KHÔNG GIAN QUỐC TẾ
+    <section id="view-home" class="fade-in max-w-4xl mx-auto space-y-5 sm:space-y-8">
+      <div class="bg-white rounded-3xl p-5 sm:p-10 border border-slate-200 shadow-sm text-center space-y-4 sm:space-y-6">
+        <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full">
+          CHUẨN ĐÁNH GIÁ TƯ DUY LOGIC & KHÔNG GIAN
         </div>
-        <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+        <h1 class="text-2xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
           Khám phá chỉ số <span class="text-blue-600">IQ thực sự</span> của bạn trong 15 phút
         </h1>
-        <p class="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg">
+        <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-lg">
           Bộ đề 25 câu hỏi trực quan chuẩn Raven & Không gian 3D với 6 lựa chọn mỗi câu giúp đo lường chính xác khả năng suy luận logic của bạn.
         </p>
 
-        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
-          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
-            <div class="text-xl font-black text-slate-900">25</div>
-            <div class="text-xs text-slate-500 font-medium">Câu hỏi hình học</div>
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 max-w-lg mx-auto pt-1">
+          <div class="bg-slate-50 rounded-2xl p-2.5 sm:p-3 border border-slate-100">
+            <div class="text-lg sm:text-xl font-black text-slate-900">25</div>
+            <div class="text-[11px] sm:text-xs text-slate-500 font-medium">Câu hỏi hình học</div>
           </div>
-          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
-            <div class="text-xl font-black text-blue-600">15:00</div>
-            <div class="text-xs text-slate-500 font-medium">Thời gian làm bài</div>
+          <div class="bg-slate-50 rounded-2xl p-2.5 sm:p-3 border border-slate-100">
+            <div class="text-lg sm:text-xl font-black text-blue-600">15:00</div>
+            <div class="text-[11px] sm:text-xs text-slate-500 font-medium">Thời gian làm bài</div>
           </div>
-          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
-            <div class="text-xl font-black text-emerald-600">60–145</div>
-            <div class="text-xs text-slate-500 font-medium">Thang điểm IQ</div>
+          <div class="bg-slate-50 rounded-2xl p-2.5 sm:p-3 border border-slate-100">
+            <div class="text-lg sm:text-xl font-black text-emerald-600">60–145</div>
+            <div class="text-[11px] sm:text-xs text-slate-500 font-medium">Thang điểm IQ</div>
           </div>
         </div>
 
-        <div class="pt-2">
-          <button onclick="startTest()" class="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg rounded-2xl shadow-lg shadow-blue-600/20 transition transform active:scale-95">
+        <div class="pt-1">
+          <button onclick="startTest()" class="w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-base sm:text-lg rounded-2xl shadow-lg shadow-blue-600/20 transition transform active:scale-95">
             Bắt đầu làm bài ngay →
           </button>
         </div>
       </div>
 
       <!-- Lookup Saved Result Box -->
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Tra cứu kết quả đã thi bằng Mã số</h2>
-            <p class="text-sm text-slate-500 mt-0.5">Nhập mã bài thi gồm 8 ký tự (ví dụ: <span class="font-mono font-semibold text-slate-700">IQ849210</span>) để xem lại báo cáo và lời giải.</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Tra cứu kết quả đã thi bằng Mã số</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Nhập mã bài thi gồm 8 ký tự (ví dụ: <span class="font-mono font-semibold text-slate-700">IQ849210</span>) để xem lại báo cáo.</p>
           </div>
           <div class="flex gap-2 w-full sm:w-auto">
             <input id="lookup-code-input" type="text" maxlength="10" placeholder="Nhập mã IQxxxxxx..."
-              class="flex-1 sm:w-48 px-4 py-2.5 rounded-xl border border-slate-300 font-mono uppercase text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            <button id="lookup-btn" onclick="lookupResult()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl transition whitespace-nowrap">
+              class="flex-1 sm:w-48 px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono uppercase text-base sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button id="lookup-btn" onclick="lookupResult()" class="px-4 sm:px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl transition whitespace-nowrap">
               Tra cứu
             </button>
           </div>
@@ -125,37 +151,37 @@
       </div>
     </section>
 
-    <!-- VIEW 2: QUIZ INTERFACE (6 OPTIONS + VISUAL MATRIX) -->
-    <section id="view-quiz" class="hidden fade-in space-y-5">
+    <!-- VIEW 2: QUIZ INTERFACE (FIT TO MOBILE VIEWPORT) -->
+    <section id="view-quiz" class="hidden fade-in space-y-2 sm:space-y-5">
       <!-- Top Prompt Banner -->
-      <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-xs text-center">
-        <h2 id="question-title" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+      <div class="bg-white rounded-xl sm:rounded-2xl px-3 py-2.5 sm:p-6 border border-slate-200/90 shadow-2xs text-center shrink-0">
+        <h2 id="question-title" class="text-sm sm:text-2xl font-extrabold text-slate-900 leading-snug">
           Hình nào hoàn thành mẫu?
         </h2>
       </div>
 
-      <!-- Split 2-Column Content: Left Visual Matrix/3D, Right 6 Options (A-F) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Left Column (Matrix / Diagram) -->
-        <div class="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-xs flex items-center justify-center">
+      <!-- Split Content: Visual Matrix + 6 Options (A-F) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-5 items-stretch flex-1 min-h-0">
+        <!-- Matrix / Diagram -->
+        <div class="lg:col-span-6 bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-6 border border-slate-200/90 shadow-2xs flex items-center justify-center">
           <div id="question-visual" class="w-full flex items-center justify-center"></div>
         </div>
 
-        <!-- Right Column (6 Options Grid A-F) -->
-        <div class="lg:col-span-6 flex flex-col justify-between">
-          <div id="options-grid" class="grid grid-cols-2 gap-3.5 h-full"></div>
+        <!-- 6 Options Grid A-F -->
+        <div class="lg:col-span-6 flex flex-col justify-center">
+          <div id="options-grid" class="grid grid-cols-3 sm:grid-cols-2 gap-2 sm:gap-3.5 h-full"></div>
         </div>
       </div>
 
       <!-- Bottom Navigation Bar -->
-      <div class="flex items-center justify-between pt-2">
-        <button id="btn-prev" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl text-slate-600 font-semibold text-sm hover:bg-slate-200/60 disabled:opacity-35 transition flex items-center gap-1.5">
+      <div class="flex items-center justify-between pt-1 sm:pt-2 shrink-0">
+        <button id="btn-prev" onclick="prevQuestion()" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50 disabled:opacity-35 transition flex items-center gap-1">
           <span>‹</span> Trước
         </button>
-        <div class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
-          Chọn một đáp án (A–F) để tiếp tục
+        <div class="text-[11px] sm:text-xs text-slate-400 font-medium">
+          Chọn 1 đáp án (A–F)
         </div>
-        <button id="btn-next" onclick="nextQuestion()" class="px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-1.5">
+        <button id="btn-next" onclick="nextQuestion()" class="px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1">
           <span>Tiếp theo</span> <span>›</span>
         </button>
       </div>
@@ -163,11 +189,11 @@
 
     <!-- VIEW 3: STEP 1 - ANALYZING SCREEN -->
     <section id="view-analyzing" class="hidden fade-in max-w-2xl mx-auto">
-      <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm text-center space-y-6">
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+      <div class="bg-white rounded-3xl p-6 sm:p-12 border border-slate-200 shadow-sm text-center space-y-5">
+        <h2 class="text-xl sm:text-3xl font-black text-slate-900">
           Báo cáo <span class="text-blue-600">IQ của bạn</span> đang được tổng hợp
         </h2>
-        <p class="text-sm text-slate-500">Hệ thống đang đối chiếu độ chính xác, độ khó từng dạng bài và thời gian phản xạ.</p>
+        <p class="text-xs sm:text-sm text-slate-500">Hệ thống đang đối chiếu độ chính xác, độ khó từng dạng bài và thời gian phản xạ.</p>
 
         <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4">
           <div class="flex justify-between text-xs font-bold text-blue-700 mb-2">
@@ -179,17 +205,17 @@
           </div>
         </div>
 
-        <div class="space-y-3 text-left max-w-md mx-auto text-sm">
+        <div class="space-y-2.5 text-left max-w-md mx-auto text-xs sm:text-sm">
           <div id="step-check-1" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold">1</span>
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0">1</span>
             <span class="font-semibold text-slate-700">Kiểm tra đáp án & lưu mã hồ sơ</span>
           </div>
           <div id="step-check-2" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold">2</span>
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0">2</span>
             <span class="font-semibold text-slate-700">Phân tích 3 nhóm tư duy chuyên sâu</span>
           </div>
           <div id="step-check-3" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold">3</span>
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0">3</span>
             <span class="font-semibold text-slate-700">Chuẩn hóa chỉ số IQ theo thang quốc tế</span>
           </div>
         </div>
@@ -198,104 +224,104 @@
 
     <!-- VIEW 4: STEP 2 - GENIUS COMPARISON LOCK -->
     <section id="view-compare" class="hidden fade-in max-w-4xl mx-auto">
-      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center space-y-8">
+      <div class="bg-white rounded-3xl p-5 sm:p-10 border border-slate-200 shadow-sm text-center space-y-6 sm:space-y-8">
         <div class="space-y-2">
-          <div class="inline-block bg-slate-100 text-slate-700 font-mono text-xs font-bold px-3 py-1 rounded-full">
+          <div class="inline-block bg-slate-100 text-slate-700 font-mono text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full">
             MÃ BÀI THI CỦA BẠN: <span id="compare-exam-code" class="text-blue-600">IQ000000</span>
           </div>
-          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+          <h2 class="text-xl sm:text-4xl font-black text-slate-900 leading-tight">
             Chỉ số IQ của bạn có thể nằm trong nhóm <span class="text-blue-600">những bộ óc xuất sắc nhất</span>
           </h2>
-          <p class="text-sm text-slate-500 max-w-xl mx-auto">
+          <p class="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto">
             Xem vị trí của bạn trên thang đo trí tuệ toàn cầu cùng lời giải chi tiết từng câu hỏi.
           </p>
         </div>
 
-<div class="grid grid-cols-5 gap-2 sm:gap-4 items-end max-w-2xl mx-auto pt-4">
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-4 items-end max-w-2xl mx-auto pt-2">
           <!-- Isaac Newton -->
           <div class="flex flex-col items-center space-y-1">
-            <img src="newton.jpg"
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/GodfreyKneller-IsaacNewton-1689.jpg/240px-GodfreyKneller-IsaacNewton-1689.jpg"
                  alt="Isaac Newton"
-                 class="w-14 h-14 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-slate-200 shadow-xs" />
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Isaac<br/>Newton</div>
-            <div class="text-[11px] text-slate-500 font-medium">Toán học</div>
-            <div class="text-xs font-extrabold text-blue-600">IQ 190</div>
+                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-slate-200 shadow-xs" />
+            <div class="text-[11px] sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Isaac<br/>Newton</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Toán học</div>
+            <div class="text-[11px] sm:text-xs font-extrabold text-blue-600">IQ 190</div>
           </div>
 
           <!-- Marie Curie -->
           <div class="flex flex-col items-center space-y-1">
-            <img src="curie.jpg"
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Marie_Curie_c._1920s.jpg/240px-Marie_Curie_c._1920s.jpg"
                  alt="Marie Curie"
-                 class="w-14 h-14 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs" />
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Marie<br/>Curie</div>
-            <div class="text-[11px] text-slate-500 font-medium">Hóa học</div>
-            <div class="text-xs font-extrabold text-blue-600">IQ 180</div>
+                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs" />
+            <div class="text-[11px] sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Marie<br/>Curie</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Hóa học</div>
+            <div class="text-[11px] sm:text-xs font-extrabold text-blue-600">IQ 180</div>
           </div>
 
-          <!-- Bạn (Khóa) -->
-          <div class="flex flex-col items-center space-y-1.5 -mt-4">
-            <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-blue-50 border-4 border-blue-600 flex items-center justify-center font-black text-blue-600 text-2xl sm:text-3xl pulse-ring relative">
+          <!-- Bạn -->
+          <div class="flex flex-col items-center space-y-1 -mt-3">
+            <div class="w-14 h-14 sm:w-24 sm:h-24 rounded-full bg-blue-50 border-3 sm:border-4 border-blue-600 flex items-center justify-center font-black text-blue-600 text-xl sm:text-3xl pulse-ring relative">
               ?
-              <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center shadow-xs">🔒</span>
+              <span class="absolute -bottom-1 -right-1 w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-blue-600 text-white text-[10px] sm:text-xs flex items-center justify-center shadow-xs">🔒</span>
             </div>
-            <div class="text-sm sm:text-base font-black text-blue-600 pt-1">Bạn</div>
-            <div class="text-[11px] text-slate-500 font-medium leading-tight">Kết quả thực sự<br/>của bạn</div>
-            <div class="text-xs sm:text-sm font-black text-blue-600">IQ ???</div>
+            <div class="text-xs sm:text-base font-black text-blue-600 pt-1">Bạn</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight">Kết quả<br class="sm:hidden"/> của bạn</div>
+            <div class="text-[11px] sm:text-sm font-black text-blue-600">IQ ???</div>
           </div>
 
           <!-- Albert Einstein -->
           <div class="flex flex-col items-center space-y-1">
-            <img src="einstein.jpg"
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Einstein_1921_by_F_Schmutzer_-_restoration.jpg/240px-Einstein_1921_by_F_Schmutzer_-_restoration.jpg"
                  alt="Albert Einstein"
-                 class="w-14 h-14 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs" />
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Albert<br/>Einstein</div>
-            <div class="text-[11px] text-slate-500 font-medium">Vật lý</div>
-            <div class="text-xs font-extrabold text-blue-600">IQ 160</div>
+                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs" />
+            <div class="text-[11px] sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Albert<br/>Einstein</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Vật lý</div>
+            <div class="text-[11px] sm:text-xs font-extrabold text-blue-600">IQ 160</div>
           </div>
 
           <!-- Nikola Tesla -->
           <div class="flex flex-col items-center space-y-1">
-            <img src="tesla.jpg"
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Tesla_circa_1890.jpeg/240px-Tesla_circa_1890.jpeg"
                  alt="Nikola Tesla"
-                 class="w-14 h-14 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs" />
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Nikola<br/>Tesla</div>
-            <div class="text-[11px] text-slate-500 font-medium">Kỹ thuật</div>
-            <div class="text-xs font-extrabold text-blue-600">IQ 170</div>
+                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs" />
+            <div class="text-[11px] sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Nikola<br/>Tesla</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Kỹ thuật</div>
+            <div class="text-[11px] sm:text-xs font-extrabold text-blue-600">IQ 170</div>
           </div>
         </div>
 
-        <div class="pt-4 space-y-3">
-          <button onclick="goToPayment()" class="w-full sm:w-auto px-10 py-4 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg rounded-2xl shadow-lg shadow-blue-600/25 transition">
+        <div class="pt-2 space-y-2.5">
+          <button onclick="goToPayment()" class="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base sm:text-lg rounded-2xl shadow-lg shadow-blue-600/25 transition">
             Mở khóa kết quả của tôi →
           </button>
-          <p class="text-xs text-slate-400">Hỗ trợ kinh phí duy trì hệ thống chỉ 19.000đ • Mở khóa tự động ngay sau khi chuyển khoản</p>
+          <p class="text-[11px] sm:text-xs text-slate-400">Hỗ trợ kinh phí duy trì hệ thống chỉ 19.000đ • Mở khóa tự động ngay sau khi chuyển khoản</p>
         </div>
       </div>
     </section>
 
     <!-- VIEW 5: STEP 3 - PAYMENT QR & REALTIME SEPAY CHECK -->
     <section id="view-payment" class="hidden fade-in max-w-5xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         <!-- Left: QR Code & Account Details -->
-        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-4 sm:space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 sm:pb-4">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">VietQR Tự Động (Ngân hàng / MoMo)</span>
-              <h2 class="text-xl font-black text-slate-900 mt-1.5">Quét mã để mở khóa báo cáo IQ</h2>
+              <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">VietQR Tự Động (Ngân hàng / MoMo)</span>
+              <h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1.5">Quét mã để mở khóa báo cáo IQ</h2>
             </div>
-            <div class="text-right">
-              <div class="text-xs text-slate-400">Phí duy trì</div>
-              <div class="text-2xl font-black text-blue-600">19.000đ</div>
+            <div class="text-right shrink-0">
+              <div class="text-[11px] text-slate-400">Phí duy trì</div>
+              <div class="text-xl sm:text-2xl font-black text-blue-600">19.000đ</div>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row items-center gap-6 bg-slate-50 p-5 rounded-2xl border border-slate-200/80">
-            <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm shrink-0">
-              <img id="payment-qr-img" src="" alt="Mã VietQR Thanh Toán" class="w-44 h-44 object-contain" />
+          <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+            <div class="bg-white p-2.5 sm:p-3 rounded-2xl border border-slate-200 shadow-sm shrink-0">
+              <img id="payment-qr-img" src="" alt="Mã VietQR Thanh Toán" class="w-40 h-40 sm:w-44 sm:h-44 object-contain" />
             </div>
-            <div class="space-y-3 w-full text-sm">
+            <div class="space-y-2.5 sm:space-y-3 w-full text-xs sm:text-sm">
               <div>
-                <div class="text-xs text-slate-500">Tài khoản nhận (MB Bank — NGUYEN VAN PHUC)</div>
+                <div class="text-[11px] text-slate-500">Tài khoản nhận (MB Bank — NGUYEN VAN PHUC)</div>
                 <div class="font-bold text-slate-900 flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 mt-1">
                   <span id="pay-account-display" class="font-mono text-blue-700 font-extrabold">MB - 3199999999995</span>
                   <button onclick="copyAccountNumber(this)" class="text-xs bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg font-semibold text-slate-700">Copy</button>
@@ -303,7 +329,7 @@
               </div>
 
               <div>
-                <div class="text-xs text-slate-500">Số tiền chính xác</div>
+                <div class="text-[11px] text-slate-500">Số tiền chính xác</div>
                 <div class="font-bold text-slate-900 flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 mt-1">
                   <span class="font-mono font-extrabold text-slate-900">19.000 VND</span>
                   <button onclick="copyText('19000', this)" class="text-xs bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg font-semibold text-slate-700">Copy</button>
@@ -311,9 +337,9 @@
               </div>
 
               <div>
-                <div class="text-xs text-slate-500">Nội dung chuyển khoản <span class="text-red-500 font-semibold">(Bắt buộc đúng mã này)</span></div>
+                <div class="text-[11px] text-slate-500">Nội dung chuyển khoản <span class="text-red-500 font-semibold">(Bắt buộc đúng mã này)</span></div>
                 <div class="font-bold text-slate-900 flex items-center justify-between bg-amber-50 px-3 py-2 rounded-xl border border-amber-300 mt-1">
-                  <span id="pay-memo-display" class="font-mono text-base font-black text-blue-700">IQ000000</span>
+                  <span id="pay-memo-display" class="font-mono text-sm sm:text-base font-black text-blue-700">IQ000000</span>
                   <button onclick="copyCurrentMemo(this)" class="text-xs bg-blue-600 hover:bg-blue-700 px-2.5 py-1 rounded-lg font-semibold text-white">Copy mã</button>
                 </div>
               </div>
@@ -321,20 +347,18 @@
           </div>
 
           <!-- Realtime Polling Indicator -->
-          <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-              <div class="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin shrink-0"></div>
-              <div class="text-xs sm:text-sm text-blue-900 font-medium">
-                Đang tự động kiểm tra giao dịch từ hệ thống... Trang sẽ tự mở khóa ngay khi nhận được tiền.
-              </div>
+          <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-4 h-4 sm:w-5 sm:h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin shrink-0"></div>
+            <div class="text-xs sm:text-sm text-blue-900 font-medium">
+              Đang tự động kiểm tra giao dịch... Trang sẽ tự mở khóa ngay khi nhận được tiền.
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-3 pt-1">
-            <button id="btn-manual-check" onclick="manualVerifyPayment()" class="flex-1 py-3.5 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-sm transition">
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button id="btn-manual-check" onclick="manualVerifyPayment()" class="flex-1 py-3 sm:py-3.5 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-sm transition">
               Tôi đã chuyển khoản • Kiểm tra ngay
             </button>
-            <button onclick="goHome()" class="py-3.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">
+            <button onclick="goHome()" class="py-3 sm:py-3.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">
               Lưu mã để xem sau
             </button>
           </div>
@@ -342,22 +366,22 @@
         </div>
 
         <!-- Right: Order Summary -->
-        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
-          <div class="bg-slate-900 text-white rounded-2xl p-5 space-y-2">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4 sm:space-y-5">
+          <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 space-y-1.5">
             <div class="text-xs text-slate-400">Mã hồ sơ bài thi (hãy lưu lại để tra cứu)</div>
             <div class="flex items-center justify-between">
-              <span id="summary-exam-code" class="font-mono text-2xl font-black tracking-wider text-amber-400">IQ000000</span>
+              <span id="summary-exam-code" class="font-mono text-xl sm:text-2xl font-black tracking-wider text-amber-400">IQ000000</span>
               <button onclick="copyCurrentMemo(this)" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg font-semibold">Lưu mã</button>
             </div>
           </div>
 
-          <div class="space-y-3 text-sm">
+          <div class="space-y-2.5 text-xs sm:text-sm">
             <h3 class="font-extrabold text-slate-900">Báo cáo mở khóa bao gồm:</h3>
-            <ul class="space-y-2.5 text-slate-600">
-              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Chỉ số <strong>IQ chính xác</strong> cùng xếp hạng phần trăm dân số.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Biểu đồ phân tích 3 nhóm năng lực: Không gian, Ma trận & Trừu tượng.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span><strong>Đáp án & lời giải thích chi tiết</strong> cho toàn bộ 25 câu hỏi.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Tra cứu vĩnh viễn trên mọi thiết bị bằng mã <strong id="summary-inline-code">IQ000000</strong>.</span></li>
+            <ul class="space-y-2 text-slate-600">
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Chỉ số <strong>IQ chính xác</strong> cùng xếp hạng phần trăm dân số.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Biểu đồ phân tích 3 nhóm năng lực: Không gian, Ma trận & Trừu tượng.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Đáp án & lời giải thích chi tiết</strong> cho toàn bộ 25 câu hỏi.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Tra cứu vĩnh viễn trên mọi thiết bị bằng mã <strong id="summary-inline-code">IQ000000</strong>.</span></li>
             </ul>
           </div>
         </div>
@@ -365,46 +389,46 @@
     </section>
 
     <!-- VIEW 6: UNLOCKED FULL REPORT & EXPLANATIONS -->
-    <section id="view-result" class="hidden fade-in max-w-4xl mx-auto space-y-8">
+    <section id="view-result" class="hidden fade-in max-w-4xl mx-auto space-y-6 sm:space-y-8">
       <!-- Top Score Banner -->
-      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center space-y-4">
-        <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 text-xs font-bold px-3.5 py-1.5 rounded-full border border-emerald-200">
-          ✓ ĐÃ MỞ KHÓA BÁO CÁO • MÃ HỒ SƠ: <span id="res-exam-code" class="font-mono">IQ000000</span>
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center space-y-3 sm:space-y-4">
+        <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 text-[11px] sm:text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-200">
+          ✓ ĐÃ MỞ KHÓA BÁO CÁO • MÃ: <span id="res-exam-code" class="font-mono">IQ000000</span>
         </div>
-        <div class="text-sm font-bold text-slate-500 uppercase tracking-wider">Chỉ số IQ của bạn là</div>
-        <div id="res-iq-score" class="text-6xl sm:text-7xl font-black text-blue-600 tracking-tight">124</div>
-        <div id="res-iq-rank" class="text-lg font-extrabold text-slate-900">Tư duy xuất sắc (Top 5% dân số)</div>
-        <p id="res-iq-desc" class="text-sm text-slate-600 max-w-xl mx-auto"></p>
+        <div class="text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider">Chỉ số IQ của bạn là</div>
+        <div id="res-iq-score" class="text-5xl sm:text-7xl font-black text-blue-600 tracking-tight">124</div>
+        <div id="res-iq-rank" class="text-base sm:text-lg font-extrabold text-slate-900">Tư duy xuất sắc (Top 5% dân số)</div>
+        <p id="res-iq-desc" class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto"></p>
 
-        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-3">
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-            <div id="res-correct-count" class="text-lg font-black text-emerald-600">0/25</div>
-            <div class="text-xs text-slate-500">Số câu đúng</div>
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 max-w-lg mx-auto pt-2">
+          <div class="bg-slate-50 p-2.5 sm:p-3 rounded-2xl border border-slate-100">
+            <div id="res-correct-count" class="text-base sm:text-lg font-black text-emerald-600">0/25</div>
+            <div class="text-[11px] text-slate-500">Số câu đúng</div>
           </div>
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-            <div id="res-time-spent" class="text-lg font-black text-slate-900">00:00</div>
-            <div class="text-xs text-slate-500">Thời gian làm</div>
+          <div class="bg-slate-50 p-2.5 sm:p-3 rounded-2xl border border-slate-100">
+            <div id="res-time-spent" class="text-base sm:text-lg font-black text-slate-900">00:00</div>
+            <div class="text-[11px] text-slate-500">Thời gian làm</div>
           </div>
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-            <div id="res-percentile" class="text-lg font-black text-blue-600">95%</div>
-            <div class="text-xs text-slate-500">Vượt qua</div>
+          <div class="bg-slate-50 p-2.5 sm:p-3 rounded-2xl border border-slate-100">
+            <div id="res-percentile" class="text-base sm:text-lg font-black text-blue-600">95%</div>
+            <div class="text-[11px] text-slate-500">Vượt qua</div>
           </div>
         </div>
       </div>
 
       <!-- Category Breakdown -->
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
-        <h3 class="text-lg font-extrabold text-slate-900">Phân tích 3 nhóm năng lực tư duy</h3>
-        <div id="res-categories" class="space-y-4"></div>
+      <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Phân tích 3 nhóm năng lực tư duy</h3>
+        <div id="res-categories" class="space-y-3.5"></div>
       </div>
 
       <!-- Detailed 25 Questions & Explanations -->
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-5">
         <div class="flex items-center justify-between">
-          <h3 class="text-lg font-extrabold text-slate-900">Đáp án & Lời giải thích chi tiết (25 câu)</h3>
-          <button onclick="goHome()" class="text-xs font-bold text-blue-600 hover:underline">← Về trang chủ</button>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Đáp án & Lời giải chi tiết (25 câu)</h3>
+          <button onclick="goHome()" class="text-xs font-bold text-blue-600 hover:underline">← Trang chủ</button>
         </div>
-        <div id="res-explanations-list" class="space-y-5"></div>
+        <div id="res-explanations-list" class="space-y-4"></div>
       </div>
     </section>
 
@@ -428,7 +452,7 @@
     };
 
     // =========================================================================
-    // 2. BỘ SINH 25 CÂU HỎI TRỰC QUAN 6 ĐÁP ÁN (A-F) CHUẨN QUỐC TẾ
+    // 2. BỘ SINH 25 CÂU HỎI TRỰC QUAN 6 ĐÁP ÁN (A-F) TỐI ƯU MOBILE & DESKTOP
     // =========================================================================
     let questions = [];
     let userAnswers = [];
@@ -451,19 +475,19 @@
       return copy;
     }
 
-    // Helper dựng khung lưới 3x3 giống giao diện mẫu
+    // Khung lưới 3x3 tự co giãn gọn gàng trên màn hình điện thoại
     function buildMatrix3x3HTML(cellsHTML) {
-      return `<div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 w-full max-w-[420px] mx-auto">
+      return `<div class="grid grid-cols-3 gap-1.5 sm:gap-3.5 w-full max-w-[235px] sm:max-w-[400px] mx-auto">
         ${cellsHTML.map((inner, idx) => {
           if (idx === 8) {
-            return `<div class="aspect-square rounded-2xl bg-slate-100/90 flex items-center justify-center font-black text-blue-600 text-3xl sm:text-4xl shadow-2xs">?</div>`;
+            return `<div class="aspect-square rounded-xl sm:rounded-2xl bg-slate-100/90 flex items-center justify-center font-black text-blue-600 text-2xl sm:text-4xl">?</div>`;
           }
-          return `<div class="aspect-square rounded-2xl bg-slate-100/90 p-2 sm:p-3 flex items-center justify-center">${inner}</div>`;
+          return `<div class="aspect-square rounded-xl sm:rounded-2xl bg-slate-100/90 p-1.5 sm:p-3 flex items-center justify-center">${inner}</div>`;
         }).join("")}
       </div>`;
     }
 
-    // DẠNG 1: VÒNG TRÒN 8 MÚI XOAY CHẤM XANH (Giống ảnh 1)
+    // DẠNG 1: VÒNG TRÒN 8 MÚI XOAY CHẤM XANH
     function genPieSectorQuestion(seed) {
       const startSec = seed % 8;
       const rowStep = (seed % 2 === 0) ? 2 : 3;
@@ -475,7 +499,7 @@
         const rad = (angleDeg * Math.PI) / 180;
         const dx = 50 + 27 * Math.cos(rad);
         const dy = 50 + 27 * Math.sin(rad);
-        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[52px] max-h-[52px] sm:max-w-[76px] sm:max-h-[76px]">
           <circle cx="50" cy="50" r="40" fill="none" stroke="#0f172a" stroke-width="3.2"/>
           <line x1="50" y1="10" x2="50" y2="90" stroke="#0f172a" stroke-width="2.6"/>
           <line x1="10" y1="50" x2="90" y2="50" stroke="#0f172a" stroke-width="2.6"/>
@@ -501,33 +525,28 @@
         visualHtml: buildMatrix3x3HTML(cells),
         options: allSecs.map((sec, i) => ({ label: String.fromCharCode(65 + i), html: drawPie(sec) })),
         correctIndex: allSecs.indexOf(correctSec),
-        explanation: `Ở mỗi hàng ngang, chấm xanh di chuyển theo chiều kim đồng hồ thêm ${colStep} múi (mỗi múi 45°); ở mỗi cột dọc, chấm xanh tiến thêm ${rowStep} múi.`
+        explanation: `Ở mỗi hàng ngang, chấm xanh di chuyển theo chiều kim đồng hồ thêm ${colStep} múi; ở mỗi cột dọc, chấm xanh tiến thêm ${rowStep} múi.`
       };
     }
 
-    // DẠNG 2: MŨI TÊN XOAY + CHẤM GÓC (Giống ảnh 2)
+    // DẠNG 2: MŨI TÊN XOAY + CHẤM GÓC
     function genArrowDotsQuestion(seed) {
-      const baseAngles = [0, 45, 90]; // Lên, chéo 45, sang phải
+      const baseAngles = [0, 45, 90];
       const dotSets = [
-        [0, 2],       // 2 chấm đối diện
-        [0, 1, 3],    // 3 chấm
-        [0, 1, 2, 3]  // 4 chấm đủ 4 góc
+        [0, 2],
+        [0, 1, 3],
+        [0, 1, 2, 3]
       ];
       const shift = seed % 3;
 
       const drawArrowDots = (angleDeg, dots) => {
-        const corners = [
-          [20, 20], // TL
-          [80, 20], // TR
-          [80, 80], // BR
-          [20, 80]  // BL
-        ];
+        const corners = [[20, 20], [80, 20], [80, 80], [20, 80]];
         const dotsSvg = dots.map(idx => {
           const [cx, cy] = corners[idx];
           return `<circle cx="${cx}" cy="${cy}" r="5" fill="#0f172a"/>`;
         }).join("");
 
-        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[52px] max-h-[52px] sm:max-w-[76px] sm:max-h-[76px]">
           ${dotsSvg}
           <g transform="rotate(${angleDeg} 50 50)">
             <polygon points="50,24 68,46 57,46 57,74 43,74 43,46 32,46" fill="#2563eb"/>
@@ -545,32 +564,30 @@
 
       const targetAngle = baseAngles[2];
       const targetDots = dotSets[(2 + shift) % 3];
-      const candidates = [
+      const candidates = shuffle([
         { angle: targetAngle, dots: targetDots, ok: true },
         { angle: baseAngles[1], dots: targetDots, ok: false },
         { angle: targetAngle, dots: [0, 1], ok: false },
         { angle: targetAngle, dots: [1, 2], ok: false },
         { angle: baseAngles[0], dots: [0, 2], ok: false },
         { angle: baseAngles[1], dots: [0, 1, 2], ok: false }
-      ];
-      const mixed = shuffle(candidates);
+      ]);
 
       return {
         category: "Tư duy ma trận hình học",
         title: "Hình nào hoàn thành mẫu?",
         visualHtml: buildMatrix3x3HTML(cells),
-        options: mixed.map((item, i) => ({
+        options: candidates.map((item, i) => ({
           label: String.fromCharCode(65 + i),
           html: drawArrowDots(item.angle, item.dots)
         })),
-        correctIndex: mixed.findIndex(x => x.ok),
-        explanation: `Theo từng cột từ trái sang phải, mũi tên xoay góc 0° → 45° → 90°. Theo từng hàng ngang, số lượng chấm đen ở các góc giữ nguyên nên ô "?" có mũi tên hướng sang phải kèm ${targetDots.length} chấm góc.`
+        correctIndex: candidates.findIndex(x => x.ok),
+        explanation: `Theo từng cột từ trái sang phải, mũi tên xoay góc 0° → 45° → 90°. Theo từng hàng ngang, số chấm đen ở các góc giữ nguyên nên ô "?" có mũi tên hướng sang phải kèm ${targetDots.length} chấm góc.`
       };
     }
 
-    // DẠNG 3: ĐẾM KHỐI LẬP PHƯƠNG 3D ISOMETRIC (Giống ảnh 3)
+    // DẠNG 3: ĐẾM KHỐI LẬP PHƯƠNG 3D ISOMETRIC
     function genCubeStackQuestion(seed) {
-      // Ma trận chiều cao cột trên lưới 2x2 hoặc 3x2 (từ sau ra trước, trái sang phải)
       const configs = [
         { heights: [[2, 2], [2, 1]], total: 7, desc: "Hàng sau có 2 cột cao 2 tầng (4 khối), hàng trước bên trái cao 2 tầng (2 khối) và bên phải cao 1 tầng (1 khối). Tổng cộng: 4 + 2 + 1 = 7 khối." },
         { heights: [[3, 2], [2, 1]], total: 8, desc: "Góc sau cao 3 tầng (3 khối), hai cột kế bên cao 2 tầng (4 khối), cột trước cùng cao 1 tầng (1 khối). Tổng cộng: 3 + 2 + 2 + 1 = 8 khối." },
@@ -606,8 +623,8 @@
           }
         }
 
-        return `<div class="w-full h-full min-h-[260px] rounded-2xl bg-slate-100/90 flex items-center justify-center p-4">
-          <svg viewBox="0 0 220 185" class="w-full max-w-[270px] h-auto drop-shadow-xs">${polys}</svg>
+        return `<div class="w-full rounded-xl sm:rounded-2xl bg-slate-100/90 flex items-center justify-center p-2 sm:p-4">
+          <svg viewBox="0 0 220 185" class="w-full max-w-[175px] sm:max-w-[260px] h-auto">${polys}</svg>
         </div>`;
       };
 
@@ -620,14 +637,14 @@
         visualHtml: renderIsometricCubes(cfg.heights),
         options: optionsNums.map((num, i) => ({
           label: String.fromCharCode(65 + i),
-          html: `<span class="font-extrabold text-xl sm:text-2xl text-slate-900">${num}</span>`
+          html: `<span class="font-extrabold text-lg sm:text-2xl text-slate-900">${num}</span>`
         })),
         correctIndex: optionsNums.indexOf(ans),
         explanation: cfg.desc
       };
     }
 
-    // DẠNG 4: MA TRẬN HÌNH HỌC + SỐ CHẤM TĂNG DẦN (Giống ảnh 4)
+    // DẠNG 4: MA TRẬN HÌNH HỌC + SỐ CHẤM TĂNG DẦN
     function genShapeAndDotsQuestion(seed) {
       const shapes = ["circle", "triangle", "square"];
       const shift = seed % 3;
@@ -641,7 +658,7 @@
         if (shape === "square") shapeSvg = `<rect x="30" y="32" width="40" height="40" fill="${color}"/>`;
         if (shape === "pentagon") shapeSvg = `<polygon points="50,28 73,45 64,72 36,72 27,45" fill="#64748b"/>`;
 
-        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[52px] max-h-[52px] sm:max-w-[76px] sm:max-h-[76px]">
           ${dotsSvg}${shapeSvg}
         </svg>`;
       };
@@ -649,14 +666,11 @@
       const cells = [];
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
-          const sh = shapes[(r + c + shift) % 3];
-          const dc = c + 1;
-          cells.push(drawShapeDots(sh, dc));
+          cells.push(drawShapeDots(shapes[(r + c + shift) % 3], c + 1));
         }
       }
 
       const targetShape = shapes[(2 + 2 + shift) % 3];
-      const targetDots = 3;
       const otherShapes = shapes.filter(s => s !== targetShape);
 
       const candidates = shuffle([
@@ -677,26 +691,25 @@
           html: drawShapeDots(item.shape, item.dots, item.color)
         })),
         correctIndex: candidates.findIndex(x => x.ok),
-        explanation: `Mỗi hàng và mỗi cột đều chứa đủ 3 hình (Tròn, Tam giác, Vuông) không lặp lại. Số chấm đen tăng từ 1 → 2 → 3 theo từng cột từ trái sang phải.`
+        explanation: `Mỗi hàng và mỗi cột đều chứa đủ 3 hình (Tròn, Tam giác, Vuông) không lặp lại. Số chấm đen tăng từ 1 → 2 → 3 theo từng cột.`
       };
     }
 
-    // DẠNG 5: GIAO ĐIỂM HÌNH TRÒN & HÌNH VUÔNG (Giống ảnh 5 & 8)
+    // DẠNG 5: GIAO ĐIỂM HÌNH TRÒN & HÌNH VUÔNG
     function genVennDotQuestion(seed) {
-      // Vị trí chấm xanh: 0 = chỉ trong vuông, 1 = vùng giao nhau, 2 = chỉ trong tròn
       const colModes = [0, 1, 2];
       const shift = seed % 3;
 
       const drawVenn = (mode, variant = 0) => {
         const rOff = (variant % 2 === 0) ? 0 : 3;
-        let dot = `<circle cx="66" cy="56" r="4.5" fill="#2563eb"/>`; // chỉ trong vuông
-        if (mode === 1) dot = `<circle cx="52" cy="54" r="4.5" fill="#2563eb"/>`; // vùng giao nhau
-        if (mode === 2) dot = `<circle cx="33" cy="48" r="4.5" fill="#2563eb"/>`; // chỉ trong tròn
-        if (mode === 3) dot = `<circle cx="24" cy="82" r="4.5" fill="#2563eb"/>`; // ngoài cả 2 (nhiễu)
-        if (mode === 4) dot = `<circle cx="62" cy="20" r="4.5" fill="#2563eb"/>`; // ngoài trên (nhiễu)
-        if (mode === 5) dot = `<circle cx="36" cy="24" r="4.5" fill="#2563eb"/>`; // ngoài trái trên (nhiễu)
+        let dot = `<circle cx="66" cy="56" r="4.5" fill="#2563eb"/>`;
+        if (mode === 1) dot = `<circle cx="52" cy="54" r="4.5" fill="#2563eb"/>`;
+        if (mode === 2) dot = `<circle cx="33" cy="48" r="4.5" fill="#2563eb"/>`;
+        if (mode === 3) dot = `<circle cx="24" cy="82" r="4.5" fill="#2563eb"/>`;
+        if (mode === 4) dot = `<circle cx="62" cy="20" r="4.5" fill="#2563eb"/>`;
+        if (mode === 5) dot = `<circle cx="36" cy="24" r="4.5" fill="#2563eb"/>`;
 
-        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[52px] max-h-[52px] sm:max-w-[76px] sm:max-h-[76px]">
           <circle cx="${42 + rOff}" cy="46" r="24" fill="none" stroke="#0f172a" stroke-width="3.2"/>
           <rect x="44" y="38" width="36" height="36" fill="none" stroke="#0f172a" stroke-width="3.2"/>
           ${dot}
@@ -706,8 +719,7 @@
       const cells = [];
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
-          const m = colModes[(c + shift) % 3];
-          cells.push(drawVenn(m, r + c));
+          cells.push(drawVenn(colModes[(c + shift) % 3], r + c));
         }
       }
 
@@ -723,15 +735,14 @@
           html: drawVenn(m, 0)
         })),
         correctIndex: allModes.indexOf(targetMode),
-        explanation: `Quy luật dựa trên miền chứa chấm xanh: ở mỗi hàng ngang, chấm xanh lần lượt nằm ở 3 vùng phân biệt (chỉ trong hình vuông, vùng giao nhau giữa hai hình, và chỉ trong hình tròn).`
+        explanation: `Ở mỗi hàng ngang, chấm xanh lần lượt nằm ở 3 vùng phân biệt: chỉ trong hình vuông, vùng giao nhau giữa hai hình, và chỉ trong hình tròn.`
       };
     }
 
-    // DẠNG 6: GẤP GIẤY 2 LẦN & ĐỤC LỖ LƯỚI 4x4 (Giống ảnh 6)
+    // DẠNG 6: GẤP GIẤY 2 LẦN & ĐỤC LỖ LƯỚI 4x4
     function genPaperGridFoldQuestion(seed) {
       const holePatterns = [
         {
-          // Đục góc trên trái ô 2x2 sau khi gấp đôi ngang + dọc -> 4 lỗ giữa lưới 4x4
           punch: [0, 0],
           correct: [[1, 1], [2, 1], [1, 2], [2, 2]],
           distractors: [
@@ -744,7 +755,6 @@
           exp: "Tờ giấy vuông 4×4 gấp đôi từ trái sang phải rồi gấp đôi từ trên xuống dưới tạo thành 4 lớp chồng khít. Đục 1 lỗ ở góc trong cùng sẽ tạo 4 lỗ đối xứng quanh tâm tờ giấy."
         },
         {
-          // Đục góc ngoài cùng -> 4 lỗ ở 4 góc tờ giấy
           punch: [1, 0],
           correct: [[0, 1], [3, 1], [0, 2], [3, 2]],
           distractors: [
@@ -754,7 +764,7 @@
             [[0, 0], [3, 0], [0, 3], [3, 3]],
             [[3, 1], [3, 2]]
           ],
-          exp: "Gấp đôi 2 lần theo hai trục đối xứng vuông góc. Lỗ đục ở mép ngoài của phần gấp sẽ nhân lên thành 4 lỗ đối xứng ở hai biên trái – phải khi mở ra hoàn toàn."
+          exp: "Gấp đôi 2 lần theo hai trục đối xứng vuông góc. Lỗ đục ở mép ngoài sẽ nhân lên thành 4 lỗ đối xứng ở hai biên trái – phải khi mở ra."
         }
       ];
 
@@ -773,16 +783,15 @@
           return `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#0f172a"/>`;
         }).join("");
 
-        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[82px] max-h-[82px]">
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[54px] max-h-[54px] sm:max-w-[80px] sm:max-h-[80px]">
           ${gridLines}
           <rect x="14" y="14" width="72" height="72" rx="3" fill="none" stroke="#0f172a" stroke-width="2.8"/>
           ${circles}
         </svg>`;
       };
 
-      const visualDiagram = `<div class="w-full h-full min-h-[260px] rounded-2xl bg-slate-100/90 flex items-center justify-center p-4">
-        <svg viewBox="0 0 320 120" class="w-full max-w-[340px] h-auto">
-          <!-- Step 1: 4x4 grid with fold right arrow -->
+      const visualDiagram = `<div class="w-full rounded-xl sm:rounded-2xl bg-slate-100/90 flex items-center justify-center p-2.5 sm:p-4">
+        <svg viewBox="0 0 320 120" class="w-full max-w-[270px] sm:max-w-[340px] h-auto">
           <rect x="14" y="24" width="36" height="72" fill="#dbeafe"/>
           <line x1="32" y1="24" x2="32" y2="96" stroke="#94a3b8" stroke-width="1.2"/>
           <line x1="68" y1="24" x2="68" y2="96" stroke="#94a3b8" stroke-width="1.2"/>
@@ -792,11 +801,7 @@
           <rect x="14" y="24" width="72" height="72" rx="3" fill="none" stroke="#0f172a" stroke-width="2.6"/>
           <line x1="50" y1="14" x2="50" y2="106" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4,3"/>
           <path d="M32 60 H66 M58 52 L68 60 L58 68" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Arrow 1 -->
           <path d="M98 60 H116 M110 54 L117 60 L110 66" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Step 2: 2x4 grid with fold down arrow -->
           <rect x="132" y="24" width="36" height="36" fill="#dbeafe"/>
           <line x1="150" y1="24" x2="150" y2="96" stroke="#94a3b8" stroke-width="1.2"/>
           <line x1="132" y1="42" x2="168" y2="42" stroke="#94a3b8" stroke-width="1.2"/>
@@ -804,11 +809,7 @@
           <rect x="132" y="24" width="36" height="72" rx="3" fill="none" stroke="#0f172a" stroke-width="2.6"/>
           <line x1="122" y1="60" x2="178" y2="60" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4,3"/>
           <path d="M150 42 V76 M142 68 L150 78 L158 68" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Arrow 2 -->
           <path d="M188 60 H206 M200 54 L207 60 L200 66" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Step 3: 2x2 folded square with punch hole -->
           <line x1="240" y1="42" x2="240" y2="78" stroke="#94a3b8" stroke-width="1.2"/>
           <line x1="222" y1="60" x2="258" y2="60" stroke="#94a3b8" stroke-width="1.2"/>
           <rect x="222" y="42" width="36" height="36" rx="3" fill="none" stroke="#0f172a" stroke-width="2.6"/>
@@ -823,7 +824,7 @@
 
       return {
         category: "Tư duy không gian (Gấp giấy)",
-        title: "Giấy được gập lại rồi một lỗ được đục. Hình dạng của các lỗ xuất hiện khi nó được mở ra là gì?",
+        title: "Giấy được gập lại rồi đục 1 lỗ. Hình dạng khi mở ra là gì?",
         visualHtml: visualDiagram,
         options: optionsRaw.map((o, i) => ({
           label: String.fromCharCode(65 + i),
@@ -834,7 +835,7 @@
       };
     }
 
-    // DẠNG 7: MA TRẬN NGÔI NHÀ HỌA TIẾT MÁI & THÂN (Giống ảnh 7)
+    // DẠNG 7: MA TRẬN NGÔI NHÀ HỌA TIẾT MÁI & THÂN
     function genHousePatternQuestion(seed) {
       const roofs = ["stripes", "white", "waves"];
       const bodies = ["solid", "hline", "dots"];
@@ -874,7 +875,7 @@
           bodyFill = `url(#p_d_${uid})`;
         }
 
-        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[52px] max-h-[52px] sm:max-w-[76px] sm:max-h-[76px]">
           <defs>${defs}</defs>
           <rect x="27" y="46" width="46" height="40" fill="${bodyFill}" stroke="#0f172a" stroke-width="2.6"/>
           <polygon points="50,18 81,46 19,46" fill="${roofFill}" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
@@ -884,41 +885,37 @@
       const cells = [];
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
-          const rf = roofs[(r + c + s1) % 3];
-          const bd = bodies[(r + c + s2) % 3];
-          cells.push(drawHouse(rf, bd));
+          cells.push(drawHouse(roofs[(r + c + s1) % 3], bodies[(r + c + s2) % 3]));
         }
       }
 
       const targetRoof = roofs[(4 + s1) % 3];
       const targetBody = bodies[(4 + s2) % 3];
 
-      const combos = [
+      const combos = shuffle([
         { roof: targetRoof, body: targetBody, ok: true },
         { roof: roofs[(4 + s1 + 1) % 3], body: targetBody, ok: false },
         { roof: roofs[(4 + s1 + 2) % 3], body: targetBody, ok: false },
         { roof: targetRoof, body: bodies[(4 + s2 + 1) % 3], ok: false },
         { roof: targetRoof, body: bodies[(4 + s2 + 2) % 3], ok: false },
         { roof: roofs[(4 + s1 + 1) % 3], body: bodies[(4 + s2 + 1) % 3], ok: false }
-      ];
-      const mixed = shuffle(combos);
+      ]);
 
       return {
         category: "Tư duy ma trận hình học",
         title: "Hình nào hoàn thành mẫu?",
         visualHtml: buildMatrix3x3HTML(cells),
-        options: mixed.map((item, i) => ({
+        options: combos.map((item, i) => ({
           label: String.fromCharCode(65 + i),
           html: drawHouse(item.roof, item.body)
         })),
-        correctIndex: mixed.findIndex(x => x.ok),
-        explanation: `Mỗi hàng ngang và mỗi cột dọc đều có đủ 3 kiểu mái nhà (kẻ sọc, trắng trơn, sóng đen) và 3 kiểu thân nhà (đen đặc, kẻ ngang, chấm bi) không trùng lặp.`
+        correctIndex: combos.findIndex(x => x.ok),
+        explanation: `Mỗi hàng ngang và mỗi cột dọc đều có đủ 3 kiểu mái nhà và 3 kiểu thân nhà không trùng lặp.`
       };
     }
 
-    // DẠNG 8: CUNG PHẦN TƯ HÌNH TRÒN KHUYẾT GÓC (Giống ảnh 10)
+    // DẠNG 8: CUNG PHẦN TƯ HÌNH TRÒN KHUYẾT GÓC
     function genQuarterArcsQuestion(seed) {
-      // 4 cung phần tư: 0=TR, 1=BR, 2=BL, 3=TL
       const drawQuarterCross = (arcs) => {
         const paths = {
           0: "M 50 18 A 32 32 0 0 1 82 50",
@@ -927,7 +924,7 @@
           3: "M 18 50 A 32 32 0 0 1 50 18"
         };
         const arcSvg = arcs.map(a => `<path d="${paths[a]}" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>`).join("");
-        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[78px] max-h-[78px]">
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[52px] max-h-[52px] sm:max-w-[76px] sm:max-h-[76px]">
           <line x1="50" y1="16" x2="50" y2="84" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
           <line x1="16" y1="50" x2="84" y2="50" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
           ${arcSvg}
@@ -937,7 +934,7 @@
       const startRot = seed % 4;
       const cells = [];
       for (let r = 0; r < 3; r++) {
-        const count = 3 - r; // Hàng 1: 3 cung, Hàng 2: 2 cung, Hàng 3: 1 cung
+        const count = 3 - r;
         for (let c = 0; c < 3; c++) {
           const rot = (startRot + r + c) % 4;
           const arcs = [];
@@ -965,7 +962,7 @@
           html: drawQuarterCross(item.arcs)
         })),
         correctIndex: candidates.findIndex(x => x.ok),
-        explanation: `Từ hàng trên xuống hàng dưới, mỗi ô giảm đi 1 cung phần tư (3 cung → 2 cung → 1 cung) đồng thời xoay 90° theo chiều kim đồng hồ qua từng cột.`
+        explanation: `Từ hàng trên xuống hàng dưới, mỗi ô giảm đi 1 cung phần tư (3 → 2 → 1) đồng thời xoay 90° theo chiều kim đồng hồ qua từng cột.`
       };
     }
 
@@ -1000,10 +997,12 @@
       const quizBar = document.getElementById("header-quiz-bar");
       const statusBadge = document.getElementById("header-status-badge");
       if (viewId === "view-quiz") {
+        document.body.classList.add("quiz-mode");
         quizBar.classList.remove("hidden");
         quizBar.classList.add("flex");
         statusBadge.classList.add("hidden");
       } else {
+        document.body.classList.remove("quiz-mode");
         quizBar.classList.add("hidden");
         quizBar.classList.remove("flex");
         statusBadge.classList.remove("hidden");
@@ -1045,7 +1044,7 @@
 
       document.getElementById("header-pct-badge").textContent = `${pct}%`;
       document.getElementById("header-progress-fill").style.width = `${pct}%`;
-      document.getElementById("header-q-count").textContent = `Câu hỏi ${currentIndex + 1} trong ${questions.length}`;
+      document.getElementById("header-q-count").textContent = `${currentIndex + 1}/${questions.length}`;
 
       document.getElementById("question-title").textContent = q.title;
       document.getElementById("question-visual").innerHTML = q.visualHtml;
@@ -1053,8 +1052,8 @@
       const grid = document.getElementById("options-grid");
       grid.innerHTML = q.options.map((opt, idx) => {
         const selected = userAnswers[currentIndex] === idx;
-        return `<button onclick="selectOption(${idx})" class="option-card ${selected ? "selected" : ""} rounded-2xl border-2 ${selected ? "border-blue-600" : "border-slate-200/90"} bg-white p-3.5 sm:p-4 flex items-center gap-3 relative min-h-[108px] sm:min-h-[124px]">
-          <span class="w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-xs shrink-0 ${selected ? "bg-blue-600 text-white" : "bg-blue-50 text-blue-600"}">${opt.label}</span>
+        return `<button onclick="selectOption(${idx})" class="option-card ${selected ? "selected" : ""} rounded-xl sm:rounded-2xl border-2 ${selected ? "border-blue-600" : "border-slate-200/90"} bg-white p-2 sm:p-4 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 relative min-h-[76px] sm:min-h-[120px]">
+          <span class="w-5 h-5 sm:w-7 sm:h-7 rounded-md sm:rounded-lg flex items-center justify-center font-extrabold text-[10px] sm:text-xs shrink-0 self-start sm:self-center ${selected ? "bg-blue-600 text-white" : "bg-blue-50 text-blue-600"}">${opt.label}</span>
           <div class="flex-1 flex items-center justify-center">${opt.html}</div>
         </button>`;
       }).join("");
@@ -1062,7 +1061,7 @@
       document.getElementById("btn-prev").disabled = currentIndex === 0;
       const nextBtn = document.getElementById("btn-next");
       if (currentIndex === questions.length - 1) {
-        nextBtn.innerHTML = `<span>Nộp bài & Xem kết quả</span> <span>✓</span>`;
+        nextBtn.innerHTML = `<span>Nộp bài</span> <span>✓</span>`;
       } else {
         nextBtn.innerHTML = `<span>Tiếp theo</span> <span>›</span>`;
       }
@@ -1349,7 +1348,7 @@
         const total = val.total || 1;
         const pct = Math.round((val.correct / total) * 100);
         return `<div>
-          <div class="flex justify-between text-sm font-bold mb-1.5">
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
             <span class="text-slate-800">${name}</span>
             <span class="text-blue-600">${val.correct}/${val.total} câu (${pct}%)</span>
           </div>
@@ -1362,18 +1361,18 @@
       const expContainer = document.getElementById("res-explanations-list");
       const qList = record.questions_data || [];
       expContainer.innerHTML = qList.map((item) => `
-        <div class="p-4 rounded-2xl border ${item.isCorrect ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30"} space-y-2">
-          <div class="flex items-start justify-between gap-3">
-            <div class="font-bold text-sm text-slate-900">${item.title}</div>
-            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0 ${item.isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">
+        <div class="p-3.5 sm:p-4 rounded-2xl border ${item.isCorrect ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30"} space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-xs sm:text-sm text-slate-900">${item.title}</div>
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg shrink-0 ${item.isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">
               ${item.isCorrect ? "Đúng" : "Sai"}
             </span>
           </div>
-          <div class="text-xs text-slate-600 flex flex-wrap gap-4">
+          <div class="text-xs text-slate-600 flex flex-wrap gap-3">
             <span>Bạn chọn: <strong>${item.userAnswerLabel}</strong></span>
             <span>Đáp án đúng: <strong class="text-emerald-700">${item.correctLabel}</strong></span>
           </div>
-          <div class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80">
+          <div class="text-xs sm:text-sm text-slate-700 bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200/80">
             <strong>Giải thích:</strong> ${item.explanation}
           </div>
         </div>
