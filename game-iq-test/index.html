@@ -34,7 +34,6 @@
       background-color: #eff6ff;
       box-shadow: 0 3px 10px -2px rgba(37, 99, 235, 0.2);
     }
-    /* Chế độ vừa khít màn hình điện thoại khi đang làm bài */
     @media (max-width: 640px) {
       body.quiz-mode {
         height: 100dvh;
@@ -101,19 +100,19 @@
     <section id="view-home" class="fade-in max-w-4xl mx-auto space-y-5 sm:space-y-8">
       <div class="bg-white rounded-3xl p-5 sm:p-10 border border-slate-200 shadow-sm text-center space-y-4 sm:space-y-6">
         <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full">
-          CHUẨN ĐÁNH GIÁ TƯ DUY LOGIC & KHÔNG GIAN
+          CHUẨN ĐÁNH GIÁ TƯ DUY LOGIC, SỐ HỌC & KHÔNG GIAN
         </div>
         <h1 class="text-2xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
           Khám phá chỉ số <span class="text-blue-600">IQ thực sự</span> của bạn trong 15 phút
         </h1>
         <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-lg">
-          Bộ đề 25 câu hỏi trực quan chuẩn Raven & Không gian 3D với 6 lựa chọn mỗi câu giúp đo lường chính xác khả năng suy luận logic của bạn.
+          Bộ đề 25 câu hỏi tổng hợp 15 dạng tư duy chuẩn Raven, Ma trận số học, Đếm hình đa giác và Không gian 3D với 6 lựa chọn mỗi câu.
         </p>
 
         <div class="grid grid-cols-3 gap-2 sm:gap-3 max-w-lg mx-auto pt-1">
           <div class="bg-slate-50 rounded-2xl p-2.5 sm:p-3 border border-slate-100">
             <div class="text-lg sm:text-xl font-black text-slate-900">25</div>
-            <div class="text-[11px] sm:text-xs text-slate-500 font-medium">Câu hỏi hình học</div>
+            <div class="text-[11px] sm:text-xs text-slate-500 font-medium">Câu hỏi chuẩn</div>
           </div>
           <div class="bg-slate-50 rounded-2xl p-2.5 sm:p-3 border border-slate-100">
             <div class="text-lg sm:text-xl font-black text-blue-600">15:00</div>
@@ -156,7 +155,7 @@
       <!-- Top Prompt Banner -->
       <div class="bg-white rounded-xl sm:rounded-2xl px-3 py-2.5 sm:p-6 border border-slate-200/90 shadow-2xs text-center shrink-0">
         <h2 id="question-title" class="text-sm sm:text-2xl font-extrabold text-slate-900 leading-snug">
-          Hình nào hoàn thành mẫu?
+          Hình nào còn thiếu?
         </h2>
       </div>
 
@@ -240,9 +239,9 @@
         <div class="grid grid-cols-5 gap-1.5 sm:gap-4 items-end max-w-2xl mx-auto pt-2">
           <!-- Isaac Newton -->
           <div class="flex flex-col items-center space-y-1">
-            <img src="newton.jpg"
+            <img src="./newton.jpg"
                  alt="Isaac Newton"
-                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-slate-200 shadow-xs" />
+                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-slate-200 shadow-xs bg-slate-100" />
             <div class="text-[11px] sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Isaac<br/>Newton</div>
             <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Toán học</div>
             <div class="text-[11px] sm:text-xs font-extrabold text-blue-600">IQ 190</div>
@@ -250,9 +249,9 @@
 
           <!-- Marie Curie -->
           <div class="flex flex-col items-center space-y-1">
-            <img src="curie.jpg"
+            <img src="./curie.jpg"
                  alt="Marie Curie"
-                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs" />
+                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs bg-slate-100" />
             <div class="text-[11px] sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Marie<br/>Curie</div>
             <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Hóa học</div>
             <div class="text-[11px] sm:text-xs font-extrabold text-blue-600">IQ 180</div>
@@ -271,9 +270,9 @@
 
           <!-- Albert Einstein -->
           <div class="flex flex-col items-center space-y-1">
-            <img src="einstein.jpg"
+            <img src="./einstein.jpg"
                  alt="Albert Einstein"
-                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs" />
+                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs bg-slate-100" />
             <div class="text-[11px] sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Albert<br/>Einstein</div>
             <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Vật lý</div>
             <div class="text-[11px] sm:text-xs font-extrabold text-blue-600">IQ 160</div>
@@ -281,9 +280,9 @@
 
           <!-- Nikola Tesla -->
           <div class="flex flex-col items-center space-y-1">
-            <img src="tesla.jpg"
+            <img src="./tesla.jpg"
                  alt="Nikola Tesla"
-                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs" />
+                 class="w-12 h-12 sm:w-20 sm:h-20 rounded-full object-cover object-top grayscale border-2 border-slate-200 shadow-xs bg-slate-100" />
             <div class="text-[11px] sm:text-sm font-extrabold text-slate-900 leading-tight pt-1">Nikola<br/>Tesla</div>
             <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Kỹ thuật</div>
             <div class="text-[11px] sm:text-xs font-extrabold text-blue-600">IQ 170</div>
@@ -379,7 +378,7 @@
             <h3 class="font-extrabold text-slate-900">Báo cáo mở khóa bao gồm:</h3>
             <ul class="space-y-2 text-slate-600">
               <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Chỉ số <strong>IQ chính xác</strong> cùng xếp hạng phần trăm dân số.</span></li>
-              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Biểu đồ phân tích 3 nhóm năng lực: Không gian, Ma trận & Trừu tượng.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Biểu đồ phân tích 3 nhóm năng lực: Hình học, Số học & Không gian.</span></li>
               <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Đáp án & lời giải thích chi tiết</strong> cho toàn bộ 25 câu hỏi.</span></li>
               <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Tra cứu vĩnh viễn trên mọi thiết bị bằng mã <strong id="summary-inline-code">IQ000000</strong>.</span></li>
             </ul>
@@ -425,7 +424,7 @@
       <!-- Detailed 25 Questions & Explanations -->
       <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-5">
         <div class="flex items-center justify-between">
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Đáp án & Lời giải chi tiết (25 câu)</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Đáp án & Lời giải thích chi tiết (25 câu)</h3>
           <button onclick="goHome()" class="text-xs font-bold text-blue-600 hover:underline">← Trang chủ</button>
         </div>
         <div id="res-explanations-list" class="space-y-4"></div>
@@ -452,7 +451,7 @@
     };
 
     // =========================================================================
-    // 2. BỘ SINH 25 CÂU HỎI TRỰC QUAN 6 ĐÁP ÁN (A-F) TỐI ƯU MOBILE & DESKTOP
+    // 2. BỘ SINH 25 CÂU HỎI ĐA DẠNG (15 DẠNG BÀI CHUẨN QUỐC TẾ)
     // =========================================================================
     let questions = [];
     let userAnswers = [];
@@ -475,7 +474,6 @@
       return copy;
     }
 
-    // Khung lưới 3x3 tự co giãn gọn gàng trên màn hình điện thoại
     function buildMatrix3x3HTML(cellsHTML) {
       return `<div class="grid grid-cols-3 gap-1.5 sm:gap-3.5 w-full max-w-[235px] sm:max-w-[400px] mx-auto">
         ${cellsHTML.map((inner, idx) => {
@@ -487,7 +485,7 @@
       </div>`;
     }
 
-    // DẠNG 1: VÒNG TRÒN 8 MÚI XOAY CHẤM XANH
+    // --- DẠNG 1: VÒNG TRÒN 8 MÚI XOAY CHẤM XANH ---
     function genPieSectorQuestion(seed) {
       const startSec = seed % 8;
       const rowStep = (seed % 2 === 0) ? 2 : 3;
@@ -521,7 +519,7 @@
 
       return {
         category: "Tư duy ma trận hình học",
-        title: "Hình nào hoàn thành mẫu?",
+        title: "Hình nào còn thiếu?",
         visualHtml: buildMatrix3x3HTML(cells),
         options: allSecs.map((sec, i) => ({ label: String.fromCharCode(65 + i), html: drawPie(sec) })),
         correctIndex: allSecs.indexOf(correctSec),
@@ -529,23 +527,15 @@
       };
     }
 
-    // DẠNG 2: MŨI TÊN XOAY + CHẤM GÓC
+    // --- DẠNG 2: MŨI TÊN XOAY + CHẤM GÓC ---
     function genArrowDotsQuestion(seed) {
       const baseAngles = [0, 45, 90];
-      const dotSets = [
-        [0, 2],
-        [0, 1, 3],
-        [0, 1, 2, 3]
-      ];
+      const dotSets = [[0, 2], [0, 1, 3], [0, 1, 2, 3]];
       const shift = seed % 3;
 
       const drawArrowDots = (angleDeg, dots) => {
         const corners = [[20, 20], [80, 20], [80, 80], [20, 80]];
-        const dotsSvg = dots.map(idx => {
-          const [cx, cy] = corners[idx];
-          return `<circle cx="${cx}" cy="${cy}" r="5" fill="#0f172a"/>`;
-        }).join("");
-
+        const dotsSvg = dots.map(idx => `<circle cx="${corners[idx][0]}" cy="${corners[idx][1]}" r="5" fill="#0f172a"/>`).join("");
         return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[52px] max-h-[52px] sm:max-w-[76px] sm:max-h-[76px]">
           ${dotsSvg}
           <g transform="rotate(${angleDeg} 50 50)">
@@ -575,7 +565,7 @@
 
       return {
         category: "Tư duy ma trận hình học",
-        title: "Hình nào hoàn thành mẫu?",
+        title: "Hình nào còn thiếu?",
         visualHtml: buildMatrix3x3HTML(cells),
         options: candidates.map((item, i) => ({
           label: String.fromCharCode(65 + i),
@@ -586,22 +576,20 @@
       };
     }
 
-    // DẠNG 3: ĐẾM KHỐI LẬP PHƯƠNG 3D ISOMETRIC
+    // --- DẠNG 3: ĐẾM KHỐI LẬP PHƯƠNG 3D ISOMETRIC ---
     function genCubeStackQuestion(seed) {
       const configs = [
-        { heights: [[2, 2], [2, 1]], total: 7, desc: "Hàng sau có 2 cột cao 2 tầng (4 khối), hàng trước bên trái cao 2 tầng (2 khối) và bên phải cao 1 tầng (1 khối). Tổng cộng: 4 + 2 + 1 = 7 khối." },
-        { heights: [[3, 2], [2, 1]], total: 8, desc: "Góc sau cao 3 tầng (3 khối), hai cột kế bên cao 2 tầng (4 khối), cột trước cùng cao 1 tầng (1 khối). Tổng cộng: 3 + 2 + 2 + 1 = 8 khối." },
-        { heights: [[2, 1], [2, 1]], total: 6, desc: "Hai cột bên trái đều cao 2 tầng (4 khối), hai cột bên phải cao 1 tầng (2 khối). Tổng cộng: 4 + 2 = 6 khối." },
-        { heights: [[3, 3], [2, 1]], total: 9, desc: "Hai cột hàng sau đều cao 3 tầng (6 khối), hàng trước gồm 1 cột 2 tầng và 1 cột 1 tầng (3 khối). Tổng cộng: 6 + 3 = 9 khối." },
-        { heights: [[3, 2], [3, 2]], total: 10, desc: "Hai cột bên trái đều cao 3 tầng (6 khối), hai cột bên phải đều cao 2 tầng (4 khối). Tổng cộng: 6 + 4 = 10 khối." }
+        { heights: [[2, 2], [2, 1]], total: 7, desc: "Hàng sau có 2 cột cao 2 tầng (4 khối), hàng trước bên trái cao 2 tầng (2 khối) và bên phải cao 1 tầng (1 khối). Tổng cộng: 7 khối." },
+        { heights: [[3, 2], [2, 1]], total: 8, desc: "Góc sau cao 3 tầng (3 khối), hai cột kế bên cao 2 tầng (4 khối), cột trước cùng cao 1 tầng (1 khối). Tổng cộng: 8 khối." },
+        { heights: [[2, 1], [2, 1]], total: 6, desc: "Hai cột bên trái đều cao 2 tầng (4 khối), hai cột bên phải cao 1 tầng (2 khối). Tổng cộng: 6 khối." },
+        { heights: [[3, 3], [2, 1]], total: 9, desc: "Hai cột hàng sau đều cao 3 tầng (6 khối), hàng trước gồm 1 cột 2 tầng và 1 cột 1 tầng (3 khối). Tổng cộng: 9 khối." },
+        { heights: [[3, 2], [3, 2]], total: 10, desc: "Hai cột bên trái đều cao 3 tầng (6 khối), hai cột bên phải đều cao 2 tầng (4 khối). Tổng cộng: 10 khối." }
       ];
       const cfg = configs[seed % configs.length];
 
       const renderIsometricCubes = (heights) => {
-        const w = 24, h = 14, zH = 24;
-        const ox = 110, oy = 52;
+        const w = 24, h = 14, zH = 24, ox = 110, oy = 52;
         let polys = "";
-
         const drawCube = (gx, gy, gz) => {
           const cx = ox + (gx - gy) * w;
           const cy = oy + (gx + gy) * h - gz * zH;
@@ -614,15 +602,11 @@
             <polygon points="${top}" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
           `;
         };
-
         for (let gy = 0; gy < heights.length; gy++) {
           for (let gx = 0; gx < heights[gy].length; gx++) {
-            for (let gz = 0; gz < heights[gy][gx]; gz++) {
-              polys += drawCube(gx, gy, gz);
-            }
+            for (let gz = 0; gz < heights[gy][gx]; gz++) polys += drawCube(gx, gy, gz);
           }
         }
-
         return `<div class="w-full rounded-xl sm:rounded-2xl bg-slate-100/90 flex items-center justify-center p-2 sm:p-4">
           <svg viewBox="0 0 220 185" class="w-full max-w-[175px] sm:max-w-[260px] h-auto">${polys}</svg>
         </div>`;
@@ -644,7 +628,7 @@
       };
     }
 
-    // DẠNG 4: MA TRẬN HÌNH HỌC + SỐ CHẤM TĂNG DẦN
+    // --- DẠNG 4: MA TRẬN HÌNH HỌC + SỐ CHẤM TĂNG DẦN ---
     function genShapeAndDotsQuestion(seed) {
       const shapes = ["circle", "triangle", "square"];
       const shift = seed % 3;
@@ -684,7 +668,7 @@
 
       return {
         category: "Tư duy ma trận hình học",
-        title: "Hình nào hoàn thành mẫu?",
+        title: "Hình nào còn thiếu?",
         visualHtml: buildMatrix3x3HTML(cells),
         options: candidates.map((item, i) => ({
           label: String.fromCharCode(65 + i),
@@ -695,7 +679,7 @@
       };
     }
 
-    // DẠNG 5: GIAO ĐIỂM HÌNH TRÒN & HÌNH VUÔNG
+    // --- DẠNG 5: GIAO ĐIỂM HÌNH TRÒN & HÌNH VUÔNG ---
     function genVennDotQuestion(seed) {
       const colModes = [0, 1, 2];
       const shift = seed % 3;
@@ -728,7 +712,7 @@
 
       return {
         category: "Tư duy logic không gian",
-        title: "Hình nào hoàn thành mẫu?",
+        title: "Hình nào còn thiếu?",
         visualHtml: buildMatrix3x3HTML(cells),
         options: allModes.map((m, i) => ({
           label: String.fromCharCode(65 + i),
@@ -739,7 +723,7 @@
       };
     }
 
-    // DẠNG 6: GẤP GIẤY 2 LẦN & ĐỤC LỖ LƯỚI 4x4
+    // --- DẠNG 6: GẤP GIẤY 2 LẦN & ĐỤC LỖ LƯỚI 4x4 ---
     function genPaperGridFoldQuestion(seed) {
       const holePatterns = [
         {
@@ -835,7 +819,7 @@
       };
     }
 
-    // DẠNG 7: MA TRẬN NGÔI NHÀ HỌA TIẾT MÁI & THÂN
+    // --- DẠNG 7: MA TRẬN NGÔI NHÀ HỌA TIẾT MÁI & THÂN ---
     function genHousePatternQuestion(seed) {
       const roofs = ["stripes", "white", "waves"];
       const bodies = ["solid", "hline", "dots"];
@@ -903,7 +887,7 @@
 
       return {
         category: "Tư duy ma trận hình học",
-        title: "Hình nào hoàn thành mẫu?",
+        title: "Hình nào còn thiếu?",
         visualHtml: buildMatrix3x3HTML(cells),
         options: combos.map((item, i) => ({
           label: String.fromCharCode(65 + i),
@@ -914,7 +898,7 @@
       };
     }
 
-    // DẠNG 8: CUNG PHẦN TƯ HÌNH TRÒN KHUYẾT GÓC
+    // --- DẠNG 8: CUNG PHẦN TƯ HÌNH TRÒN KHUYẾT GÓC ---
     function genQuarterArcsQuestion(seed) {
       const drawQuarterCross = (arcs) => {
         const paths = {
@@ -955,7 +939,7 @@
 
       return {
         category: "Tư duy logic không gian",
-        title: "Hình nào hoàn thành mẫu?",
+        title: "Hình nào còn thiếu?",
         visualHtml: buildMatrix3x3HTML(cells),
         options: candidates.map((item, i) => ({
           label: String.fromCharCode(65 + i),
@@ -966,8 +950,382 @@
       };
     }
 
+    // --- DẠNG 9 (MỚI - ẢNH 1): MẢNH GHÉP ĐỐI XỨNG TÂM ĐA LỚP ---
+    function genConcentricSymmetryQuestion(seed) {
+      // Vẽ 1 góc phần tư (0: TL, 1: TR, 2: BR, 3: BL) của cấu trúc vuông lồng thoi đồng tâm
+      const drawQuadrantTile = (quadIdx, variant = 0) => {
+        // Mặc định vẽ góc phần tư Top-Left (tâm ở 85, 85), sau đó xoay theo góc phần tư
+        const rot = quadIdx * 90;
+        let inner = `
+          <rect x="10" y="10" width="75" height="75" fill="none" stroke="#0f172a" stroke-width="3"/>
+          <polyline points="10,28 28,28 28,10" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          <polyline points="10,46 46,46 46,10" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          <line x1="46" y1="85" x2="85" y2="46" stroke="#0f172a" stroke-width="2.6"/>
+          <polyline points="63,85 63,63 85,63" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        `;
+        if (variant === 1) {
+          // Nhiễu: thiếu ô vuông nhỏ góc tâm
+          inner = `
+            <rect x="10" y="10" width="75" height="75" fill="none" stroke="#0f172a" stroke-width="3"/>
+            <polyline points="10,28 28,28 28,10" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+            <polyline points="10,46 46,46 46,10" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="46" y1="85" x2="85" y2="46" stroke="#0f172a" stroke-width="2.6"/>
+          `;
+        } else if (variant === 2) {
+          // Nhiễu: thừa đường chéo ngoài
+          inner = `
+            <rect x="10" y="10" width="75" height="75" fill="none" stroke="#0f172a" stroke-width="3"/>
+            <polyline points="10,34 34,34 34,10" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="34" y1="85" x2="85" y2="34" stroke="#0f172a" stroke-width="2.6"/>
+            <polyline points="60,85 60,60 85,60" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          `;
+        }
+        return `<svg viewBox="0 0 95 95" class="w-full h-full max-w-[54px] max-h-[54px] sm:max-w-[78px] sm:max-h-[78px]">
+          <g transform="rotate(${rot} 47.5 47.5)">${inner}</g>
+        </svg>`;
+      };
+
+      // Góc khuyết là Top-Right (quadIdx = 1)
+      const visualBoard = `<div class="w-full rounded-xl sm:rounded-2xl bg-slate-100/90 flex items-center justify-center p-2.5 sm:p-4">
+        <svg viewBox="0 0 200 200" class="w-full max-w-[185px] sm:max-w-[260px] h-auto bg-white">
+          <!-- Khung ngoài -->
+          <rect x="10" y="10" width="180" height="180" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+          <!-- Lớp vuông 2 & 3 -->
+          <rect x="26" y="26" width="148" height="148" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          <rect x="44" y="44" width="112" height="112" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          <!-- Hình thoi xoay 45 độ -->
+          <polygon points="100,44 156,100 100,156 44,100" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+          <!-- Hình vuông lõi tâm -->
+          <rect x="76" y="76" width="48" height="48" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          <!-- Trục chữ thập chia 4 phần -->
+          <line x1="100" y1="10" x2="100" y2="190" stroke="#0f172a" stroke-width="2.8"/>
+          <line x1="10" y1="100" x2="190" y2="100" stroke="#0f172a" stroke-width="2.8"/>
+          <!-- Ô khuyết góc trên bên phải -->
+          <rect x="100" y="10" width="90" height="90" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+          <text x="145" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="34" fill="#0f172a">?</text>
+        </svg>
+      </div>`;
+
+      const optionsList = shuffle([
+        { q: 1, v: 0, ok: true },
+        { q: 0, v: 0, ok: false },
+        { q: 2, v: 0, ok: false },
+        { q: 3, v: 0, ok: false },
+        { q: 1, v: 1, ok: false },
+        { q: 1, v: 2, ok: false }
+      ]);
+
+      return {
+        category: "Tư duy đối xứng hình học",
+        title: "Hình nào còn thiếu?",
+        visualHtml: visualBoard,
+        options: optionsList.map((o, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: drawQuadrantTile(o.q, o.v)
+        })),
+        correctIndex: optionsList.findIndex(x => x.ok),
+        explanation: "Toàn bộ hình lớn có tính đối xứng tâm qua giao điểm hai trục vuông góc. Góc phần tư trên bên phải cần có 2 đường viền vuông góc ngoài cùng, đường chéo nối cạnh hình thoi và góc vuông lõi ở góc dưới bên trái."
+      };
+    }
+
+    // --- DẠNG 10 (MỚI - ẢNH 2): ĐẾM SỐ HÌNH TAM GIÁC ---
+    function genTriangleCountQuestion(seed) {
+      const variants = [
+        {
+          // Mẫu giống hệt ảnh 2: Tam giác lớn có 2 đường từ đỉnh xuống đáy bên trong + thanh ngang + chữ V ngược ở đáy = 11 tam giác
+          svg: `<svg viewBox="0 0 220 185" class="w-full max-w-[185px] sm:max-w-[260px] h-auto">
+            <polygon points="110,18 24,162 196,162" fill="none" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="110" y1="18" x2="82" y2="128" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="110" y1="18" x2="138" y2="128" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="86" y1="112" x2="134" y2="112" stroke="#0f172a" stroke-width="2.6"/>
+            <polyline points="24,162 110,112 196,162" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+          </svg>`,
+          ans: 11,
+          exp: "Đếm theo từng tầng: Phần chóp trên thanh ngang có 3 tam giác (2 đơn + 1 ghép); phần mở rộng xuống chân chữ V có thêm 4 tam giác; hai cánh bên đối xứng có 4 tam giác nữa. Tổng cộng: 3 + 4 + 4 = 11 hình tam giác."
+        },
+        {
+          // Tam giác lớn chia 3 phần từ đỉnh + 2 đường cắt ngang -> 3 * 6 = 18 tam giác
+          svg: `<svg viewBox="0 0 220 185" class="w-full max-w-[185px] sm:max-w-[260px] h-auto">
+            <polygon points="110,18 24,162 196,162" fill="none" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="110" y1="18" x2="82" y2="162" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="110" y1="18" x2="138" y2="162" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="67" y1="90" x2="153" y2="90" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="45" y1="126" x2="175" y2="126" stroke="#0f172a" stroke-width="2.6"/>
+          </svg>`,
+          ans: 18,
+          exp: "Đáy được chia thành 3 đoạn tạo nên 1 + 2 + 3 = 6 tam giác trên mỗi tầng ngang. Có tất cả 3 tầng ngang nên tổng số hình tam giác là 6 × 3 = 18."
+        },
+        {
+          // Tam giác lớn chia 4 phần từ đỉnh + 1 đường cắt ngang -> 2 * 10 = 20 tam giác
+          svg: `<svg viewBox="0 0 220 185" class="w-full max-w-[185px] sm:max-w-[260px] h-auto">
+            <polygon points="110,18 24,162 196,162" fill="none" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="110" y1="18" x2="67" y2="162" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="110" y1="18" x2="110" y2="162" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="110" y1="18" x2="153" y2="162" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="67" y1="90" x2="153" y2="90" stroke="#0f172a" stroke-width="2.6"/>
+          </svg>`,
+          ans: 20,
+          exp: "Mỗi tầng ngang được chia thành 4 tam giác nhỏ, tạo nên 1 + 2 + 3 + 4 = 10 tam giác mỗi tầng. Nhân với 2 tầng ngang cho tổng cộng 20 hình tam giác."
+        }
+      ];
+
+      const v = variants[seed % variants.length];
+      const opts = shuffle([v.ans, v.ans - 1, v.ans + 1, v.ans - 2, v.ans + 2, v.ans - 3]);
+
+      const renderCircleOption = (num) => `<div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full border-2 border-slate-900 flex items-center justify-center font-extrabold text-base sm:text-xl text-slate-900">${num}</div>`;
+
+      return {
+        category: "Tư duy đếm hình học",
+        title: "Có bao nhiêu hình tam giác trong bức hình?",
+        visualHtml: `<div class="w-full rounded-xl sm:rounded-2xl bg-slate-100/90 flex items-center justify-center p-2.5 sm:p-4">${v.svg}</div>`,
+        options: opts.map((n, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: renderCircleOption(n)
+        })),
+        correctIndex: opts.indexOf(v.ans),
+        explanation: v.exp
+      };
+    }
+
+    // --- DẠNG 11 (MỚI - ẢNH 3): MA TRẬN SỐ HỌC PHÉP NHÂN THEO HÀNG ---
+    function genNumberGridMultiplyQuestion(seed) {
+      const r1a = randInt(4, 7), r1b = randInt(2, 4);
+      const r2a = randInt(3, 6), r2b = randInt(3, 5);
+      const r3a = randInt(4, 8), r3b = randInt(2, 5);
+      const ans = r3a * r3b;
+
+      const rows = [
+        [r1a, r1b, r1a * r1b],
+        [r2a, r2b, r2a * r2b],
+        [r3a, r3b, "?"]
+      ];
+
+      const boardHtml = `<div class="grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-[235px] sm:max-w-[360px] mx-auto py-2">
+        ${rows.flat().map(val => {
+          if (val === "?") {
+            return `<div class="aspect-square rounded-full bg-slate-900 text-white flex items-center justify-center font-black text-xl sm:text-3xl shadow-xs">?</div>`;
+          }
+          return `<div class="aspect-square rounded-full bg-white border-2 border-slate-900 flex items-center justify-center font-extrabold text-lg sm:text-2xl text-slate-900">${val}</div>`;
+        }).join("")}
+      </div>`;
+
+      const opts = shuffle([ans, ans + 2, Math.max(2, ans - 2), ans + 4, ans + 6, r3a + r3b]);
+      const renderCircleOption = (num) => `<div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full border-2 border-slate-900 flex items-center justify-center font-extrabold text-base sm:text-xl text-slate-900">${num}</div>`;
+
+      return {
+        category: "Tư duy logic số học",
+        title: "Số nào còn thiếu?",
+        visualHtml: `<div class="w-full rounded-xl sm:rounded-2xl bg-slate-100/90 flex items-center justify-center p-3 sm:p-5">${boardHtml}</div>`,
+        options: opts.map((n, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: renderCircleOption(n)
+        })),
+        correctIndex: opts.indexOf(ans),
+        explanation: `Quy luật theo từng hàng ngang: Số thứ nhất nhân với số thứ hai bằng số thứ ba (${r1a} × ${r1b} = ${r1a * r1b}; ${r2a} × ${r2b} = ${r2a * r2b}). Do đó ở hàng cuối: ${r3a} × ${r3b} = ${ans}.`
+      };
+    }
+
+    // --- DẠNG 12 (MỚI - ẢNH 4): MA TRẬN CỘNG/GỘP KHỐI PIXEL CHỮ L ---
+    function genPixelMergeQuestion(seed) {
+      // Lưới 2 hàng x 3 cột = 6 ô nhỏ (indices 0..5)
+      // Quy luật: Ô 1 + Ô 2 = Ô 3 (gộp các ô vuông đen lại)
+      const presets = [
+        {
+          r1: [[0, 3], [3, 4], [0, 3, 4]],
+          r2: [[0, 1, 3], [0, 1, 3, 4], [0, 1, 3, 4]],
+          r3: [[0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]],
+          distractors: [[0, 1, 2, 3, 5], [0, 1, 2, 3, 4, 5], [0, 2, 3, 4, 5], [1, 3, 4], [3, 4, 5]]
+        },
+        {
+          r1: [[0], [3, 4], [0, 3, 4]],
+          r2: [[1, 4], [2, 5], [1, 2, 4, 5]],
+          r3: [[0, 3], [1, 2, 5], [0, 1, 2, 3, 5]],
+          distractors: [[0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5], [0, 2, 3, 4], [1, 3, 4, 5], [0, 1, 4, 5]]
+        }
+      ];
+      const p = presets[seed % presets.length];
+
+      const drawCluster = (activeCells) => {
+        let rects = "";
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 3; c++) {
+            const id = r * 3 + c;
+            if (activeCells.includes(id)) {
+              rects += `<rect x="${20 + c * 20}" y="${30 + r * 20}" width="18" height="18" fill="#0f172a"/>`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[54px] max-h-[54px] sm:max-w-[78px] sm:max-h-[78px]">${rects}</svg>`;
+      };
+
+      const cells = [
+        drawCluster(p.r1[0]), drawCluster(p.r1[1]), drawCluster(p.r1[2]),
+        drawCluster(p.r2[0]), drawCluster(p.r2[1]), drawCluster(p.r2[2]),
+        drawCluster(p.r3[0]), drawCluster(p.r3[1]), ""
+      ];
+
+      const allOpts = shuffle([
+        { cells: p.r3[2], ok: true },
+        ...p.distractors.map(d => ({ cells: d, ok: false }))
+      ]);
+
+      return {
+        category: "Tư duy ma trận hình học",
+        title: "Hình nào còn thiếu?",
+        visualHtml: buildMatrix3x3HTML(cells),
+        options: allOpts.map((o, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: drawCluster(o.cells)
+        })),
+        correctIndex: allOpts.findIndex(x => x.ok),
+        explanation: "Ở mỗi hàng ngang, hình ở cột thứ ba là phép hợp (chồng khít) toàn bộ các ô vuông đen của cột thứ nhất và cột thứ hai."
+      };
+    }
+
+    // --- DẠNG 13 (MỚI - ẢNH 5): MA TRẬN BÌNH PHƯƠNG & CHIA ĐÔI ---
+    function genSquareHalfNumberQuestion(seed) {
+      const start = (seed % 2 === 0) ? 4 : 2;
+      const n1 = start;
+      const n2 = start + 2;
+      const n3 = start + 4;
+      const ans = (n3 * n3) / 2;
+
+      const rows = [
+        [n1, n1 * n1, (n1 * n1) / 2],
+        [n2, n2 * n2, (n2 * n2) / 2],
+        [n3, n3 * n3, "?"]
+      ];
+
+      const boardHtml = `<div class="grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-[235px] sm:max-w-[360px] mx-auto py-2">
+        ${rows.flat().map(val => {
+          if (val === "?") {
+            return `<div class="aspect-square rounded-full bg-slate-900 text-white flex items-center justify-center font-black text-xl sm:text-3xl shadow-xs">?</div>`;
+          }
+          return `<div class="aspect-square rounded-full bg-white border-2 border-slate-900 flex items-center justify-center font-extrabold text-lg sm:text-2xl text-slate-900">${val}</div>`;
+        }).join("")}
+      </div>`;
+
+      const opts = shuffle([ans, ans + 2, ans - 2, ans - 4, ans + 4, ans - 6]);
+      const renderCircleOption = (num) => `<div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full border-2 border-slate-900 flex items-center justify-center font-extrabold text-base sm:text-xl text-slate-900">${num}</div>`;
+
+      return {
+        category: "Tư duy logic số học",
+        title: "Số nào còn thiếu?",
+        visualHtml: `<div class="w-full rounded-xl sm:rounded-2xl bg-slate-100/90 flex items-center justify-center p-3 sm:p-5">${boardHtml}</div>`,
+        options: opts.map((n, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: renderCircleOption(n)
+        })),
+        correctIndex: opts.indexOf(ans),
+        explanation: `Ở mỗi hàng ngang: Số ở giữa bằng bình phương số đầu tiên (${n1}² = ${n1 * n1}, ${n2}² = ${n2 * n2}, ${n3}² = ${n3 * n3}), và số cuối cùng bằng một nửa số ở giữa (${n3 * n3} ÷ 2 = ${ans}).`
+      };
+    }
+
+    // --- DẠNG 14 (MỚI - ẢNH 6): ĐẾM SỐ HÌNH VUÔNG TRONG LƯỚI ---
+    function genSquareCountQuestion(seed) {
+      const configs = [
+        { n: 3, ans: 14, exp: "Lưới 3×3 gồm: 9 hình vuông đơn (1×1) + 4 hình vuông ghép (2×2) + 1 hình vuông lớn ngoài cùng (3×3) = 14 hình vuông." },
+        { n: 4, ans: 30, exp: "Lưới 4×4 gồm: 16 hình (1×1) + 9 hình (2×2) + 4 hình (3×3) + 1 hình (4×4) = 30 hình vuông." },
+        { n: 2, ans: 5, exp: "Lưới 2×2 gồm: 4 hình vuông đơn (1×1) + 1 hình vuông lớn ngoài cùng (2×2) = 5 hình vuông." }
+      ];
+      const cfg = configs[seed % configs.length];
+      const n = cfg.n;
+      const step = 150 / n;
+      let lines = "";
+      for (let i = 0; i <= n; i++) {
+        const pos = 25 + i * step;
+        lines += `<line x1="${pos}" y1="25" x2="${pos}" y2="175" stroke="#0f172a" stroke-width="3"/>`;
+        lines += `<line x1="25" y1="${pos}" x2="175" y2="${pos}" stroke="#0f172a" stroke-width="3"/>`;
+      }
+
+      const opts = shuffle([cfg.ans, cfg.ans - 1, cfg.ans - 2, cfg.ans - 3, cfg.ans - 4, cfg.ans - 5].map(x => Math.max(1, x)));
+      const renderCircleOption = (num) => `<div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full border-2 border-slate-900 flex items-center justify-center font-extrabold text-base sm:text-xl text-slate-900">${num}</div>`;
+
+      return {
+        category: "Tư duy đếm hình học",
+        title: "Có bao nhiêu hình vuông trong bức hình?",
+        visualHtml: `<div class="w-full rounded-xl sm:rounded-2xl bg-slate-100/90 flex items-center justify-center p-2.5 sm:p-4">
+          <svg viewBox="0 0 200 200" class="w-full max-w-[180px] sm:max-w-[250px] h-auto bg-white">${lines}</svg>
+        </div>`,
+        options: opts.map((num, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: renderCircleOption(num)
+        })),
+        correctIndex: opts.indexOf(cfg.ans),
+        explanation: cfg.exp
+      };
+    }
+
+    // --- DẠNG 15 (MỚI - ẢNH 7): MA TRẬN CHỒNG LỚP Ô ĐEN TRONG LƯỚI 3x3 ---
+    function genMiniGridOverlayQuestion(seed) {
+      // Lưới 3x3 (indices 0..8):
+      // A: góc dưới phải [8]
+      // B: 2 ô cột trái [3, 6]
+      // C: 3 ô hàng trên [0, 1, 2]
+      // D: 3 ô cột phải + 2 ô đáy [2, 5, 7, 8]
+      const states = [
+        [8],
+        [3, 6],
+        [0, 1, 2],
+        [2, 5, 7, 8]
+      ];
+      const shift = seed % 4;
+
+      const drawMini3x3 = (filled) => {
+        let cells = "";
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const idx = r * 3 + c;
+            const x = 17 + c * 22;
+            const y = 17 + r * 22;
+            cells += `<rect x="${x}" y="${y}" width="22" height="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>`;
+            if (filled.includes(idx)) {
+              cells += `<rect x="${x + 3.5}" y="${y + 3.5}" width="15" height="15" fill="#0f172a"/>`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 100 100" class="w-full h-full max-w-[54px] max-h-[54px] sm:max-w-[78px] sm:max-h-[78px]">${cells}</svg>`;
+      };
+
+      const gridCells = [];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          gridCells.push(drawMini3x3(states[(r + c + shift) % 4]));
+        }
+      }
+
+      const targetState = states[(4 + shift) % 4];
+      const candidates = shuffle([
+        { s: targetState, ok: true },
+        { s: [0, 1, 2, 7, 8], ok: false },
+        { s: [0, 3, 6, 7, 8], ok: false },
+        { s: [4, 5, 7, 8], ok: false },
+        { s: [6, 7, 8], ok: false },
+        { s: [3, 4, 5, 6, 7, 8], ok: false }
+      ]);
+
+      return {
+        category: "Tư duy ma trận hình học",
+        title: "Hình nào còn thiếu?",
+        visualHtml: buildMatrix3x3HTML(gridCells),
+        options: candidates.map((item, i) => ({
+          label: String.fromCharCode(65 + i),
+          html: drawMini3x3(item.s)
+        })),
+        correctIndex: candidates.findIndex(x => x.ok),
+        explanation: "Các mẫu hình vuông đen dịch chuyển tiến 1 bước theo đường chéo từ phải trên xuống trái dưới qua từng hàng và từng cột."
+      };
+    }
+
     function buildFullExam() {
       const generators = [
+        genConcentricSymmetryQuestion,
+        genTriangleCountQuestion,
+        genNumberGridMultiplyQuestion,
+        genPixelMergeQuestion,
+        genSquareHalfNumberQuestion,
+        genSquareCountQuestion,
+        genMiniGridOverlayQuestion,
         genPieSectorQuestion,
         genArrowDotsQuestion,
         genCubeStackQuestion,
@@ -980,7 +1338,7 @@
       const list = [];
       for (let i = 0; i < 25; i++) {
         const gen = generators[i % generators.length];
-        list.push(gen(i + randInt(0, 5)));
+        list.push(gen(i + randInt(0, 7)));
       }
       return shuffle(list);
     }
@@ -1098,19 +1456,19 @@
       const examCode = "IQ" + String(randInt(100000, 999999));
       let correctCount = 0;
       const catStats = {
-        "Tư duy ma trận hình học": { correct: 0, total: 0 },
-        "Tư duy logic không gian": { correct: 0, total: 0 },
-        "Tư duy không gian 3D & Gấp giấy": { correct: 0, total: 0 }
+        "Tư duy ma trận & đối xứng": { correct: 0, total: 0 },
+        "Tư duy logic số học": { correct: 0, total: 0 },
+        "Tư duy không gian & đếm hình": { correct: 0, total: 0 }
       };
 
       const detailedQuestions = questions.map((q, idx) => {
         const chosen = userAnswers[idx];
         const isRight = chosen === q.correctIndex;
-        let bucket = "Tư duy ma trận hình học";
-        if (q.category.includes("3D") || q.category.includes("Gấp giấy")) {
-          bucket = "Tư duy không gian 3D & Gấp giấy";
-        } else if (q.category.includes("logic")) {
-          bucket = "Tư duy logic không gian";
+        let bucket = "Tư duy ma trận & đối xứng";
+        if (q.category.includes("số học")) {
+          bucket = "Tư duy logic số học";
+        } else if (q.category.includes("không gian") || q.category.includes("3D") || q.category.includes("Gấp giấy") || q.category.includes("đếm hình")) {
+          bucket = "Tư duy không gian & đếm hình";
         }
         catStats[bucket].total++;
         if (isRight) {
